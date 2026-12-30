@@ -1,3 +1,5 @@
+[简体中文](README.zh-CN.md)
+
 ## Supported devices
 
 **Selected iPhones on iOS 27.0 – 27.2.1, through the Terminus ANE primitive.** Each model and build needs its own offsets, so only the ones listed here work.
