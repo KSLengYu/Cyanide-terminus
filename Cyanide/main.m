@@ -65,8 +65,8 @@
         ? @"\n\nCyanide can't run on this device yet."
         : @"\n\nCyanide can't run here. Please uninstall it.";
     if (legacy) outcome = @"\n\nInstalling it replaces this app.";   // same bundle identifier
-    message.text = [settings_unsupported_message()
-        stringByAppendingString:experimental ? @"" : outcome];
+    message.text = [CyanideLocalized(settings_unsupported_message())
+        stringByAppendingString:experimental ? @"" : CyanideLocalized(outcome)];
     message.font = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
     message.adjustsFontForContentSizeCategory = YES;
     message.textColor = UIColor.secondaryLabelColor;
@@ -77,7 +77,7 @@
     if (experimental) {
         UIButton *enable = [UIButton buttonWithType:UIButtonTypeSystem];
         UIButtonConfiguration *cfg = [UIButtonConfiguration filledButtonConfiguration];
-        cfg.title = @"Enable Experimental Mode";
+        cfg.title = CyanideLocalized(@"Enable Experimental Mode");
         enable.configuration = cfg;
         [enable addTarget:self action:@selector(enableExperimental:)
          forControlEvents:UIControlEventTouchUpInside];
@@ -86,7 +86,7 @@
     if (legacy) {
         UIButton *get = [UIButton buttonWithType:UIButtonTypeSystem];
         UIButtonConfiguration *cfg = [UIButtonConfiguration filledButtonConfiguration];
-        cfg.title = @"Get Cyanide 1.x";
+        cfg.title = CyanideLocalized(@"Get Cyanide 1.x");
         get.configuration = cfg;
         [get addTarget:self action:@selector(openLegacyRelease:)
       forControlEvents:UIControlEventTouchUpInside];
@@ -98,7 +98,7 @@
         // (model, build, kernel version). Reads sysctls only; no kernel access.
         UIButton *share = [UIButton buttonWithType:UIButtonTypeSystem];
         UIButtonConfiguration *cfg = [UIButtonConfiguration tintedButtonConfiguration];
-        cfg.title = @"Share Device Info";
+        cfg.title = CyanideLocalized(@"Share Device Info");
         cfg.image = [UIImage systemImageNamed:@"square.and.arrow.up"];
         cfg.imagePadding = 6;
         share.configuration = cfg;

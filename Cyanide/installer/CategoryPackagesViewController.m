@@ -182,14 +182,16 @@ static NSString * const kCatPkgCellID = @"CatPkgCell";
     config.textProperties.font = [UIFont systemFontOfSize:16.0 weight:UIFontWeightSemibold];
     if (disabledForInstall) config.textProperties.color = UIColor.secondaryLabelColor;
     if (pkg.isInstallDisabled && installed && pkg.installDisabledReason.length > 0 && pkg.shortDescription.length > 0) {
-        config.secondaryText = [NSString stringWithFormat:@"Installed, unsupported here · %@ · %@",
-                                pkg.installDisabledReason,
-                                pkg.shortDescription];
+        config.secondaryText = [NSString stringWithFormat:@"%@ · %@ · %@",
+                                CyanideLocalized(@"Installed, unsupported here"),
+                                CyanideLocalized(pkg.installDisabledReason),
+                                CyanideLocalized(pkg.shortDescription)];
     } else if (pkg.isInstallDisabled && installed && pkg.installDisabledReason.length > 0) {
-        config.secondaryText = [NSString stringWithFormat:@"Installed, unsupported here · %@",
-                                pkg.installDisabledReason];
+        config.secondaryText = [NSString stringWithFormat:@"%@ · %@",
+                                CyanideLocalized(@"Installed, unsupported here"),
+                                CyanideLocalized(pkg.installDisabledReason)];
     } else {
-        config.secondaryText = pkg.shortDescription;
+        config.secondaryText = CyanideLocalized(pkg.shortDescription);
     }
     config.secondaryTextProperties.font = [UIFont systemFontOfSize:14.0 weight:UIFontWeightRegular];
     config.secondaryTextProperties.color = (pkg.isInstallDisabled && pkg.installDisabledReason.length > 0)

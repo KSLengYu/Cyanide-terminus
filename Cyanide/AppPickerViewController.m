@@ -6,6 +6,7 @@
 //
 
 #import "AppPickerViewController.h"
+#import "Localization/CyanideLanguage.h"
 #import "FBAppContainers.h"
 #import "SettingsViewController.h"
 
@@ -224,7 +225,7 @@ typedef NS_ENUM(NSInteger, CYPickerSection) {
     CYPickerApp *app = self.rows[indexPath.section][indexPath.row];
     UIListContentConfiguration *config = [UIListContentConfiguration subtitleCellConfiguration];
     config.text = app.name;
-    config.secondaryText = app.installed ? app.bundleID : @"Not installed";
+    config.secondaryText = app.installed ? app.bundleID : CyanideLocalized(@"Not installed");
     config.secondaryTextProperties.color = UIColor.secondaryLabelColor;
     config.image = app.icon ?: [UIImage systemImageNamed:app.installed ? @"app" : @"questionmark.app"];
     config.imageProperties.maximumSize = CGSizeMake(32, 32);

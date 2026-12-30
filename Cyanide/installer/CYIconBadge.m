@@ -4,6 +4,7 @@
 //
 
 #import "CYIconBadge.h"
+#import "../Localization/CyanideLanguage.h"
 
 UIImage *CYIconBadgeCached(NSString *style, NSString *sfSymbol, UIColor *color, CGFloat size,
                            UIImage * (NS_NOESCAPE ^render)(void))
@@ -114,7 +115,7 @@ UIButtonConfiguration *CYMainButtonConfiguration(NSString *title, BOOL floating)
 {
     UIButtonConfiguration *config = [UIButtonConfiguration filledButtonConfiguration];
     if (@available(iOS 26.0, *)) if (floating) config = [UIButtonConfiguration prominentGlassButtonConfiguration];
-    config.title = title;
+    config.title = CyanideLocalized(title);
     config.baseForegroundColor = CYMainButtonTextColor();
     config.cornerStyle = UIButtonConfigurationCornerStyleCapsule;
     config.titleTextAttributesTransformer = ^NSDictionary<NSAttributedStringKey, id> *(NSDictionary<NSAttributedStringKey, id> *incoming) {

@@ -4,6 +4,7 @@
 //
 
 #import "DaemonsViewController.h"
+#import "Localization/CyanideLanguage.h"
 #import "SettingsViewController.h"
 #import "tweaks/daemon_catalog.h"
 #import "kexploit/persistence.h"
@@ -192,7 +193,7 @@ static void daemons_invalidate_snapshot(NSDictionary * __strong *disabled,
     c.textProperties.minimumScaleFactor = 0.7;
     c.textProperties.numberOfLines = 1;
     BOOL warning = NO;
-    c.secondaryText = [self.owner statusForLabel:label warning:&warning];
+    c.secondaryText = CyanideLocalized([self.owner statusForLabel:label warning:&warning]);
     c.secondaryTextProperties.color = warning ? UIColor.systemOrangeColor : UIColor.secondaryLabelColor;
     c.secondaryTextProperties.numberOfLines = 0;
     cell.contentConfiguration = c;
@@ -668,7 +669,7 @@ static void daemons_invalidate_snapshot(NSDictionary * __strong *disabled,
     UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:@"advanced"];
     if (!cell) cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"advanced"];
     UIListContentConfiguration *c = cell.defaultContentConfiguration;
-    c.text = @"Show Advanced";
+    c.text = CyanideLocalized(@"Show Advanced");
     cell.contentConfiguration = c;
     cell.selectionStyle = UITableViewCellSelectionStyleNone;
     UISwitch *sw = [UISwitch new];
@@ -721,7 +722,7 @@ static void daemons_invalidate_snapshot(NSDictionary * __strong *disabled,
     UIListContentConfiguration *c = [UIListContentConfiguration subtitleCellConfiguration];
     c.image = [UIImage systemImageNamed:g.symbol] ?: [UIImage systemImageNamed:@"gearshape"];
     c.imageProperties.tintColor = (g.caution || g.advanced) ? UIColor.systemOrangeColor : UIColor.systemBlueColor;
-    c.text = g.title;
+    c.text = CyanideLocalized(g.title);
     NSUInteger running = 0;
     BOOL anyWarning = NO;
     for (NSString *label in g.labels) {
@@ -752,7 +753,9 @@ static void daemons_invalidate_snapshot(NSDictionary * __strong *disabled,
     }
     if (unsaved) [facts insertObject:@"unsaved" atIndex:0];
     [facts addObject:g.summary];
-    c.secondaryText = [facts componentsJoinedByString:@" · "];
+    NSMutableArray<NSString *> *localizedFacts = [NSMutableArray arrayWithCapacity:facts.count];
+    for (NSString *fact in facts) [localizedFacts addObject:CyanideLocalized(fact)];
+    c.secondaryText = [localizedFacts componentsJoinedByString:@" · "];
     c.secondaryTextProperties.color = anyWarning ? UIColor.systemOrangeColor : UIColor.secondaryLabelColor;
     c.secondaryTextProperties.numberOfLines = 0;
     cell.contentConfiguration = c;

@@ -4,6 +4,7 @@
 //
 
 #import "SystemInfoViewController.h"
+#import "Localization/CyanideLanguage.h"
 #import "SettingsViewController.h"
 #import "utils/file_access.h"
 #import "kexploit/terminus_backend.h"
@@ -549,10 +550,10 @@ static NSString * const kSIAppSortKey = @"SystemInfoAppSort";
     if (!cell) cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:@"value"];
     UIListContentConfiguration *c = [UIListContentConfiguration valueCellConfiguration];
     if (row[0].length) {
-        c.text = row[0];
-        c.secondaryText = row[1];
+        c.text = CyanideLocalized(row[0]);
+        c.secondaryText = CyanideLocalized(row[1]);
     } else {
-        c.text = row[1];   // a full-width note
+        c.text = CyanideLocalized(row[1]);   // a full-width note
         c.textProperties.color = UIColor.secondaryLabelColor;
         c.textProperties.font = [UIFont preferredFontForTextStyle:UIFontTextStyleFootnote];
     }
@@ -568,7 +569,7 @@ static NSString * const kSIAppSortKey = @"SystemInfoAppSort";
     UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:@"action"];
     if (!cell) cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"action"];
     UIListContentConfiguration *c = cell.defaultContentConfiguration;
-    c.text = text;
+    c.text = CyanideLocalized(text);
     c.textProperties.color = busy ? UIColor.secondaryLabelColor : self.view.tintColor;
     c.textProperties.numberOfLines = 0;
     cell.contentConfiguration = c;
@@ -590,7 +591,7 @@ static NSString * const kSIAppSortKey = @"SystemInfoAppSort";
     if (!cell) {
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"terminus-switch"];
         UIListContentConfiguration *c = cell.defaultContentConfiguration;
-        c.text = @"Experimental mode";
+        c.text = CyanideLocalized(@"Experimental mode");
         c.textProperties.numberOfLines = 0;
         cell.contentConfiguration = c;
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
@@ -659,8 +660,8 @@ static NSString * const kSIAppSortKey = @"SystemInfoAppSort";
             c.imageProperties.tintColor = UIColor.tertiaryLabelColor;
             c.text = app.name;
             c.textProperties.numberOfLines = 1;
-            c.secondaryText = [NSString stringWithFormat:@"App %@ · Data %@%@", si_bytes(app.appBytes), si_bytes(app.dataBytes),
-                               app.incomplete ? @" · partly unreadable" : @""];
+            c.secondaryText = CyanideLocalized([NSString stringWithFormat:@"App %@ · Data %@%@", si_bytes(app.appBytes), si_bytes(app.dataBytes),
+                               app.incomplete ? @" · partly unreadable" : @""]);
             c.secondaryTextProperties.color = UIColor.secondaryLabelColor;
             c.secondaryTextProperties.numberOfLines = 1;
             cell.contentConfiguration = c;

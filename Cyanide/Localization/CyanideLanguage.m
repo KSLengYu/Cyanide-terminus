@@ -141,7 +141,15 @@ NSString *CyanideLocalized(NSString *english) {
     NSString *exact = gStrings[english];
     if (exact.length) return exact;
 
-    NSRange full = NSMakeRange(0, english.length);
+    BOOL hasASCII = NO;
+    NSUInteger len = english.length;
+    for (NSUInteger i = 0; i < len; i++) {
+        unichar c = [english characterAtIndex:i];
+        if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) { hasASCII = YES; break; }
+    }
+    if (!hasASCII) return english;
+
+    NSRange full = NSMakeRange(0, len);
     for (NSDictionary *item in gPatterns) {
         NSRegularExpression *regex = item[@"regex"];
         NSString *template = item[@"template"];
@@ -324,6 +332,16 @@ static void CYSwizzleClass(Class cls, SEL original, SEL replacement) {
 }
 @end
 
+@implementation UIContextualAction (CyanideLanguage)
++ (instancetype)cy_language_contextualActionWithStyle:(UIContextualActionStyle)style
+                                                title:(NSString *)title
+                                              handler:(UIContextualActionHandler)handler {
+    return [self cy_language_contextualActionWithStyle:style
+                                                 title:CyanideLocalized(title)
+                                               handler:handler];
+}
+@end
+
 void CyanideLanguageInstall(void) {
     static dispatch_once_t once;
     dispatch_once(&once, ^{
@@ -359,6 +377,9 @@ void CyanideLanguageInstall(void) {
         CYSwizzleClass(UIAlertController.class,
                        @selector(alertControllerWithTitle:message:preferredStyle:),
                        @selector(cy_language_alertControllerWithTitle:message:preferredStyle:));
+        CYSwizzleClass(UIContextualAction.class,
+                       @selector(contextualActionWithStyle:title:handler:),
+                       @selector(cy_language_contextualActionWithStyle:title:handler:));
         CYSwizzleClass(UIAction.class, @selector(actionWithTitle:image:identifier:handler:),
                        @selector(cy_language_actionWithTitle:image:identifier:handler:));
         CYSwizzleClass(UIMenu.class, @selector(menuWithTitle:children:),

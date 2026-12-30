@@ -242,19 +242,19 @@ static UIColor *category_color(NSString *cat)
         config.textProperties.color = UIColor.secondaryLabelColor;
     }
     if (installed && unsupportedReason.length && desc.length) {
-        config.secondaryText = [NSString stringWithFormat:@"Installed, unsupported here · %@ · %@", unsupportedReason, desc];
+        config.secondaryText = [NSString stringWithFormat:@"%@ · %@ · %@", CyanideLocalized(@"Installed, unsupported here"), CyanideLocalized(unsupportedReason), CyanideLocalized(desc)];
     } else if (installed && unsupportedReason.length) {
-        config.secondaryText = [NSString stringWithFormat:@"Installed, unsupported here · %@", unsupportedReason];
+        config.secondaryText = [NSString stringWithFormat:@"%@ · %@", CyanideLocalized(@"Installed, unsupported here"), CyanideLocalized(unsupportedReason)];
     } else if (version.length && compatibility.length && desc.length) {
-        config.secondaryText = [NSString stringWithFormat:@"v%@ · %@ · %@", version, compatibility, desc];
+        config.secondaryText = [NSString stringWithFormat:@"v%@ · %@ · %@", version, CyanideLocalized(compatibility), CyanideLocalized(desc)];
     } else if (version.length && compatibility.length) {
-        config.secondaryText = [NSString stringWithFormat:@"v%@ · %@", version, compatibility];
+        config.secondaryText = [NSString stringWithFormat:@"v%@ · %@", version, CyanideLocalized(compatibility)];
     } else if (version.length) {
-        config.secondaryText = [NSString stringWithFormat:@"v%@ · %@", version, desc];
+        config.secondaryText = [NSString stringWithFormat:@"v%@ · %@", version, CyanideLocalized(desc)];
     } else if (compatibility.length && desc.length) {
-        config.secondaryText = [NSString stringWithFormat:@"%@ · %@", compatibility, desc];
+        config.secondaryText = [NSString stringWithFormat:@"%@ · %@", CyanideLocalized(compatibility), CyanideLocalized(desc)];
     } else {
-        config.secondaryText = desc;
+        config.secondaryText = CyanideLocalized(desc);
     }
     config.secondaryTextProperties.color = unsupportedReason.length
         ? UIColor.systemOrangeColor
@@ -491,7 +491,7 @@ static UIColor *category_color(NSString *cat)
     config.imageProperties.reservedLayoutSize = CGSizeMake(32.0, 32.0);
     config.imageProperties.maximumSize = CGSizeMake(32.0, 32.0);
     config.imageToTextPadding = 12.0;
-    config.text = cat;
+    config.text = CyanideLocalized(cat);
     config.textProperties.font = [UIFont systemFontOfSize:16.0 weight:UIFontWeightSemibold];
     config.secondaryText = CyanideLocalized([NSString stringWithFormat:@"%lu package%@",
                                              (unsigned long)count, count == 1 ? @"" : @"s"]);
@@ -529,12 +529,12 @@ static UIColor *category_color(NSString *cat)
 
     if (row == 0) {
         config.image = CYIconBadgeImage(@"hammer.fill", UIColor.systemOrangeColor, 32.0);
-        config.text = @"Build Your Own JS Tweak";
-        config.secondaryText = @"Write scripts, declare parameters, use the RemoteCall API";
+        config.text = CyanideLocalized(@"Build Your Own JS Tweak");
+        config.secondaryText = CyanideLocalized(@"Write scripts, declare parameters, use the RemoteCall API");
     } else {
         config.image = CYIconBadgeImage(@"server.rack", UIColor.systemIndigoColor, 32.0);
-        config.text = @"Set Up a Tweak Repository";
-        config.secondaryText = @"Host a JSON feed on GitHub Pages or any HTTPS server";
+        config.text = CyanideLocalized(@"Set Up a Tweak Repository");
+        config.secondaryText = CyanideLocalized(@"Host a JSON feed on GitHub Pages or any HTTPS server");
     }
 
     cell.contentConfiguration = config;
@@ -699,7 +699,7 @@ static UIColor *category_color(NSString *cat)
     config.imageProperties.reservedLayoutSize = CGSizeMake(32.0, 32.0);
     config.imageProperties.maximumSize = CGSizeMake(32.0, 32.0);
     config.imageToTextPadding = 12.0;
-    config.text = repoName.length ? repoName : @"Unknown Source";
+    config.text = repoName.length ? repoName : CyanideLocalized(@"Unknown Source");
     config.textProperties.font = [UIFont systemFontOfSize:16.0 weight:UIFontWeightSemibold];
 
     NSUInteger updates = sources_update_count_for_url(url);

@@ -4,6 +4,7 @@
 //
 
 #import "DocsViewController.h"
+#import "../Localization/CyanideLanguage.h"
 
 #pragma mark - DocsSectionHeader
 
@@ -204,7 +205,7 @@
     NSMutableParagraphStyle *para = [[NSMutableParagraphStyle alloc] init];
     para.lineSpacing = 3.0;
     para.paragraphSpacing = 10.0;
-    _body.attributedText = [[NSAttributedString alloc] initWithString:text attributes:@{
+    _body.attributedText = [[NSAttributedString alloc] initWithString:CyanideLocalized(text) attributes:@{
         NSFontAttributeName: [UIFont preferredFontForTextStyle:UIFontTextStyleBody],
         NSForegroundColorAttributeName: UIColor.labelColor,
         NSParagraphStyleAttributeName: para,

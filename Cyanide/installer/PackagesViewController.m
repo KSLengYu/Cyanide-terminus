@@ -4,6 +4,7 @@
 //
 
 #import "PackagesViewController.h"
+#import "../Localization/CyanideLanguage.h"
 #import "CYIconBadge.h"
 #import "PackageCatalog.h"
 #import "PackageDetailViewController.h"
@@ -214,16 +215,18 @@ static NSString * const kSearchCellID = @"SearchPkgCell";
     if (disabledForInstall) config.textProperties.color = UIColor.secondaryLabelColor;
 
     if (unsupported && installed && pkg.shortDescription.length > 0) {
-        config.secondaryText = [NSString stringWithFormat:@"Installed, unsupported here · %@ · %@",
-                                pkg.installDisabledReason,
-                                pkg.shortDescription];
+        config.secondaryText = [NSString stringWithFormat:@"%@ · %@ · %@",
+                                CyanideLocalized(@"Installed, unsupported here"),
+                                CyanideLocalized(pkg.installDisabledReason),
+                                CyanideLocalized(pkg.shortDescription)];
     } else if (unsupported && installed) {
-        config.secondaryText = [NSString stringWithFormat:@"Installed, unsupported here · %@",
-                                pkg.installDisabledReason];
+        config.secondaryText = [NSString stringWithFormat:@"%@ · %@",
+                                CyanideLocalized(@"Installed, unsupported here"),
+                                CyanideLocalized(pkg.installDisabledReason)];
     } else if (unsupported && pkg.shortDescription.length > 0) {
-        config.secondaryText = [NSString stringWithFormat:@"%@ · %@", pkg.installDisabledReason, pkg.shortDescription];
+        config.secondaryText = [NSString stringWithFormat:@"%@ · %@", CyanideLocalized(pkg.installDisabledReason), CyanideLocalized(pkg.shortDescription)];
     } else if (unsupported) {
-        config.secondaryText = pkg.installDisabledReason;
+        config.secondaryText = CyanideLocalized(pkg.installDisabledReason);
     } else {
         config.secondaryText = pkg.shortDescription;
     }

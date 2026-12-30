@@ -8,6 +8,7 @@
 //
 
 #import "TendiesViewController.h"
+#import "Localization/CyanideLanguage.h"
 #import "SettingsViewController.h"
 #import "tweaks/tendies.h"
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
@@ -153,13 +154,13 @@ typedef NS_ENUM(NSInteger, TDSection) {
     UIListContentConfiguration *c = cell.defaultContentConfiguration;
     if (indexPath.section == TDSectionActions) {
         BOOL import = indexPath.row == 0;
-        c.text = import ? @"Install .tendies Files…" : @"Remove All Added";
+        c.text = CyanideLocalized(import ? @"Install .tendies Files…" : @"Remove All Added");
         c.image = [UIImage systemImageNamed:import ? @"square.and.arrow.down" : @"trash"];
         c.textProperties.color = self.busy ? UIColor.secondaryLabelColor
                                            : (import ? self.view.tintColor : UIColor.systemRedColor);
         c.imageProperties.tintColor = c.textProperties.color;
     } else if (self.added.count == 0) {
-        c.text = @"None yet";
+        c.text = CyanideLocalized(@"None yet");
         c.textProperties.color = UIColor.secondaryLabelColor;
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
     } else {

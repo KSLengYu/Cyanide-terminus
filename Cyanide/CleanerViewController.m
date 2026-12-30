@@ -2213,7 +2213,7 @@ static unsigned long long cleaner_clear_crash_logs_terminus(NSUInteger *removed,
     NSUInteger count = [self itemsInSection:section].count;
     if (!count) return nil;
     UIButtonConfiguration *cfg = [UIButtonConfiguration plainButtonConfiguration];
-    cfg.title = [NSString stringWithFormat:@"%@ (%lu)", self.processListAvailable ? @"Skipped — In Use" : @"Not Checked",
+    cfg.title = [NSString stringWithFormat:@"%@ (%lu)", CyanideLocalized(self.processListAvailable ? @"Skipped — In Use" : @"Not Checked"),
                  (unsigned long)count];
     cfg.image = [UIImage systemImageNamed:self.skippedExpanded ? @"chevron.down" : @"chevron.right"];
     cfg.imagePlacement = NSDirectionalRectEdgeTrailing;

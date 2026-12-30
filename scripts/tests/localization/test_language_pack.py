@@ -74,11 +74,34 @@ for code, pack_path in PACKS.items():
     assert len(compiled) == len(set(compiled)), f"{code}: duplicate pattern"
     pattern_sets[code] = compiled
 
+FORMAT = re.compile(r"%(?:[0-9]+\$)?[-+#0]*[0-9]*(?:\.[0-9]+)?(?:hh|h|ll|l|z|t|j)?[@dDuUxXoOfeEgGcCsSpaAn%]")
+
+
+def placeholders(text):
+    return sorted(
+        m.group(0) for m in FORMAT.finditer(text)
+        if m.group(0) != "%%" and not (
+            len(m.group(0)) == 2 and m.group(0)[1] == "s"
+            and text[max(0, m.start() - 1):m.start()].isdigit()
+        )
+    )
+
+
 for code in PACKS:
     missing = catalogs["de"] - catalogs[code]
     extra = catalogs[code] - catalogs["de"]
-    assert not (missing or extra), f"{code}: missing {sorted(missing)}; extra {sorted(extra)}"
-    assert pattern_sets[code] == pattern_sets["de"], f"{code}: pattern coverage or order differs"
+    if code == "zh-Hans":
+        # Simplified Chinese carries the full UI/docs/changelog pack as a superset.
+        assert not missing, f"{code}: missing {sorted(missing)}"
+        assert pattern_sets[code][:len(pattern_sets["de"])] == pattern_sets["de"], (
+            f"{code}: base pattern prefix or order differs"
+        )
+        zh_strings = plistlib.loads(PACKS[code].read_bytes())["strings"]
+        for key, value in zh_strings.items():
+            assert placeholders(key) == placeholders(value), f"{code}: placeholder mismatch for {key!r}"
+    else:
+        assert not (missing or extra), f"{code}: missing {sorted(missing)}; extra {sorted(extra)}"
+        assert pattern_sets[code] == pattern_sets["de"], f"{code}: pattern coverage or order differs"
 
 impl = IMPL.read_text(encoding="utf-8")
 for symbol in ("CyanideLanguageInstall", "CyanideLocalized",

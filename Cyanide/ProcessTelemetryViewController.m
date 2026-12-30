@@ -1,4 +1,5 @@
 #import "ProcessTelemetryViewController.h"
+#import "Localization/CyanideLanguage.h"
 
 #import "ProcessTelemetry.h"
 #import "SettingsViewController.h"
@@ -385,7 +386,7 @@ typedef NS_ENUM(NSInteger, CNProcSort) {
     self.emptyButton = [UIButton buttonWithType:UIButtonTypeSystem];
     self.emptyButton.translatesAutoresizingMaskIntoConstraints = NO;
     UIButtonConfiguration *configuration = [UIButtonConfiguration filledButtonConfiguration];
-    configuration.title = @"Capture Snapshot";
+    configuration.title = CyanideLocalized(@"Capture Snapshot");
     self.emptyButton.configuration = configuration;
     [self.emptyButton addTarget:self
                          action:@selector(captureSnapshot)

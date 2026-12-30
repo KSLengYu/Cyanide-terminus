@@ -8,6 +8,7 @@
 //
 
 #import "LaraViewController.h"
+#import "Localization/CyanideLanguage.h"
 #import "AppDecryptProgressViewController.h"
 #import "utils/file_access.h"
 #import "kexploit/terminus_sbx.h"
@@ -560,21 +561,21 @@ static const NSInteger kLaraHUDModeCount = sizeof(kLaraHUDModes) / sizeof(kLaraH
     switch (self.tool) {
         case LaraToolPerformanceHUD: {
             LaraHUDMode m = kLaraHUDModes[indexPath.row];
-            c.text = [NSString stringWithUTF8String:m.title];
+            c.text = CyanideLocalized([NSString stringWithUTF8String:m.title]);
             if (m.mode == self.hudMode) cell.accessoryType = UITableViewCellAccessoryCheckmark;
             break;
         }
         case LaraToolDebugOverlay:
-            c.text = @"Enable Debug Overlay";
+            c.text = CyanideLocalized(@"Enable Debug Overlay");
             c.textProperties.color = self.busy ? UIColor.secondaryLabelColor : UIColor.systemBlueColor;
             break;
         case LaraToolUpsideDown:
-            c.text = @"Enable Upside Down";
+            c.text = CyanideLocalized(@"Enable Upside Down");
             c.textProperties.color = self.busy ? UIColor.secondaryLabelColor : UIColor.systemBlueColor;
             break;
         case LaraToolFonts: {
             if (indexPath.section == 0 && indexPath.row == (NSInteger)self.fonts.count) {
-                c.text = @"Import Font…";
+                c.text = CyanideLocalized(@"Import Font…");
                 c.image = [UIImage systemImageNamed:@"plus.circle.fill"];
                 c.textProperties.color = self.busy ? UIColor.secondaryLabelColor : UIColor.systemBlueColor;
                 break;
@@ -592,17 +593,17 @@ static const NSInteger kLaraHUDModeCount = sizeof(kLaraHUDModes) / sizeof(kLaraH
             }
             FontOWTarget t = (FontOWTarget)indexPath.row;
             bool replaced = fontow_is_replaced(t);
-            c.text = fontow_target_title(t);
-            c.secondaryText = !fontow_target_size(t) ? @"Not on this iOS version"
-                            : replaced ? @"Replaced — tap to restore the original" : @"Original";
+            c.text = CyanideLocalized(fontow_target_title(t));
+            c.secondaryText = CyanideLocalized(!fontow_target_size(t) ? @"Not on this iOS version"
+                            : replaced ? @"Replaced — tap to restore the original" : @"Original");
             c.secondaryTextProperties.color = replaced ? UIColor.systemOrangeColor : UIColor.secondaryLabelColor;
             if (!replaced) cell.selectionStyle = UITableViewCellSelectionStyleNone;
             break;
         }
         case LaraToolSpringBoard: {
             if (indexPath.section == 0 && indexPath.row == 2) {
-                c.text = @"Apply with Tweaks";
-                c.secondaryText = @"Applies this look in every Apply Tweaks run too, e.g. after a respring.";
+                c.text = CyanideLocalized(@"Apply with Tweaks");
+                c.secondaryText = CyanideLocalized(@"Applies this look in every Apply Tweaks run too, e.g. after a respring.");
                 c.secondaryTextProperties.color = UIColor.secondaryLabelColor;
                 UISwitch *sw = [UISwitch new];
                 sw.on = [NSUserDefaults.standardUserDefaults boolForKey:kSettingsSBToolsWithTweaks];
@@ -612,7 +613,7 @@ static const NSInteger kLaraHUDModeCount = sizeof(kLaraHUDModes) / sizeof(kLaraH
                 break;
             }
             if (indexPath.section == 0) {
-                c.text = indexPath.row == 0 ? @"Apply" : @"Reset All";
+                c.text = CyanideLocalized(indexPath.row == 0 ? @"Apply" : @"Reset All");
                 c.textProperties.color = self.busy ? UIColor.secondaryLabelColor
                                        : indexPath.row == 0 ? UIColor.systemBlueColor : UIColor.systemRedColor;
                 break;
@@ -639,7 +640,7 @@ static const NSInteger kLaraHUDModeCount = sizeof(kLaraHUDModes) / sizeof(kLaraH
                 return cell;
             }
             if (indexPath.row == 1) {
-                c.text = @"Tint";
+                c.text = CyanideLocalized(@"Tint");
                 UIColorWell *well = [UIColorWell new];
                 well.supportsAlpha = YES;
                 well.selectedColor = [self sbColorFor:item];
@@ -648,7 +649,7 @@ static const NSInteger kLaraHUDModeCount = sizeof(kLaraHUDModes) / sizeof(kLaraH
                 [well sizeToFit];
                 cell.accessoryView = well;
             } else {
-                c.text = @"Blur";
+                c.text = CyanideLocalized(@"Blur");
                 c.secondaryText = [NSString stringWithFormat:@"%.0f", [self sbBlurFor:item]];
                 c.secondaryTextProperties.color = UIColor.secondaryLabelColor;
                 UISlider *slider = [[UISlider alloc] initWithFrame:CGRectMake(0, 0, 180, 30)];
@@ -663,8 +664,8 @@ static const NSInteger kLaraHUDModeCount = sizeof(kLaraHUDModes) / sizeof(kLaraH
         }
         case LaraToolHiddenSettings: {
             const LaraPrefToggle *t = &lara_pref_toggles()[indexPath.row];
-            c.text = [NSString stringWithUTF8String:t->title];
-            c.secondaryText = [NSString stringWithUTF8String:t->detail];
+            c.text = CyanideLocalized([NSString stringWithUTF8String:t->title]);
+            c.secondaryText = CyanideLocalized([NSString stringWithUTF8String:t->detail]);
             c.secondaryTextProperties.color = UIColor.secondaryLabelColor;
             UISwitch *sw = [UISwitch new];
             NSNumber *state = self.prefStates[@(indexPath.row)];
@@ -681,9 +682,9 @@ static const NSInteger kLaraHUDModeCount = sizeof(kLaraHUDModes) / sizeof(kLaraH
                 NSUInteger n = 0;
                 for (NSString *f in [NSFileManager.defaultManager contentsOfDirectoryAtPath:app_decrypt_output_dir() error:nil])
                     if ([f.pathExtension isEqualToString:@"ipa"]) n++;
-                c.text = @"Decrypted IPAs";
-                c.secondaryText = n ? [NSString stringWithFormat:@"%lu IPA%@ — open to share or delete", (unsigned long)n, n == 1 ? @"" : @"s"]
-                                    : @"None yet";
+                c.text = CyanideLocalized(@"Decrypted IPAs");
+                c.secondaryText = CyanideLocalized(n ? [NSString stringWithFormat:@"%lu IPA%@ — open to share or delete", (unsigned long)n, n == 1 ? @"" : @"s"]
+                                    : @"None yet");
                 c.secondaryTextProperties.color = UIColor.secondaryLabelColor;
                 c.image = [UIImage systemImageNamed:@"shippingbox.fill"];
                 cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
@@ -701,7 +702,7 @@ static const NSInteger kLaraHUDModeCount = sizeof(kLaraHUDModes) / sizeof(kLaraH
         case LaraToolCards: {
             NSDictionary *card = self.jitApps[indexPath.row];
             c.text = card[@"name"];
-            c.secondaryText = [card[@"hasBackup"] boolValue] ? @"Custom image — tap to change or restore" : @"Original image";
+            c.secondaryText = CyanideLocalized([card[@"hasBackup"] boolValue] ? @"Custom image — tap to change or restore" : @"Original image");
             c.secondaryTextProperties.color = UIColor.secondaryLabelColor;
             c.image = card[@"preview"] ?: [UIImage systemImageNamed:@"creditcard"];
             c.imageProperties.maximumSize = CGSizeMake(64, 41);
@@ -711,15 +712,15 @@ static const NSInteger kLaraHUDModeCount = sizeof(kLaraHUDModes) / sizeof(kLaraH
         case LaraToolAppLimit: {
             if (indexPath.section == 0) {
                 NSUInteger marked = [self markedAppCount];
-                c.text = marked ? [NSString stringWithFormat:@"Remove Limit Marks (%lu)", (unsigned long)marked]
-                                : @"No App Counts Toward the Limit";
+                c.text = CyanideLocalized(marked ? [NSString stringWithFormat:@"Remove Limit Marks (%lu)", (unsigned long)marked]
+                                : @"No App Counts Toward the Limit");
                 c.textProperties.color = (marked && !self.busy) ? UIColor.systemBlueColor : UIColor.secondaryLabelColor;
                 break;
             }
             NSDictionary *app = self.jitApps[indexPath.row];
             int marked = [app[@"marked"] intValue];
             c.text = app[@"name"];
-            c.secondaryText = marked == 1 ? @"Counts toward the limit" : marked == 0 ? @"Not counted" : @"Unknown";
+            c.secondaryText = CyanideLocalized(marked == 1 ? @"Counts toward the limit" : marked == 0 ? @"Not counted" : @"Unknown");
             c.secondaryTextProperties.color = marked == 1 ? UIColor.systemOrangeColor : UIColor.secondaryLabelColor;
             c.image = app[@"icon"] ?: [UIImage systemImageNamed:@"app.dashed"];
             c.imageProperties.maximumSize = CGSizeMake(36, 36);

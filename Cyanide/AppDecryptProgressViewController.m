@@ -4,6 +4,7 @@
 //
 
 #import "AppDecryptProgressViewController.h"
+#import "Localization/CyanideLanguage.h"
 
 enum { kStepCount = AppDecryptPhaseDisconnect + 1 };
 
@@ -286,7 +287,7 @@ static UILabel *adp_label(UIFontTextStyle style, UIFontWeight weight, UIColor *c
 - (UIButton *)addButton:(NSString *)title filled:(BOOL)filled action:(void (^)(UIButton *))action
 {
     UIButtonConfiguration *c = filled ? [UIButtonConfiguration filledButtonConfiguration] : [UIButtonConfiguration grayButtonConfiguration];
-    c.title = title;
+    c.title = CyanideLocalized(title);
     c.buttonSize = UIButtonConfigurationSizeLarge;
     c.cornerStyle = UIButtonConfigurationCornerStyleLarge;
     UIButton *b = [UIButton buttonWithConfiguration:c primaryAction:nil];

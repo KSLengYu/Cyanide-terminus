@@ -18754,7 +18754,7 @@ static NSString *settings_bundle_row_unavailable(NSDictionary *row)
     for (NSUInteger i = 0; i < lines.count; i++) {
         if (i > 0) [body appendAttributedString:[[NSAttributedString alloc] initWithString:@"\n"]];
         [body appendAttributedString:[[NSAttributedString alloc] initWithString:@"›  " attributes:dotAttrs]];
-        [body appendAttributedString:[[NSAttributedString alloc] initWithString:lines[i] attributes:bulletAttrs]];
+        [body appendAttributedString:[[NSAttributedString alloc] initWithString:CyanideLocalized(lines[i]) attributes:bulletAttrs]];
     }
 
     UILabel *bodyLabel = [[UILabel alloc] init];
@@ -21221,12 +21221,12 @@ void cyanide_present_contact(UIViewController *host)
         BOOL stepperEnabled = supported && ![row[@"disabled"] boolValue];
         cell.textLabel.textColor = stepperEnabled ? UIColor.labelColor : UIColor.tertiaryLabelColor;
         NSInteger value = [d integerForKey:row[@"key"]];
-        NSString *combined = [NSString stringWithFormat:@"%@: %ld", row[@"title"], (long)value];
+        NSString *combined = [NSString stringWithFormat:@"%@: %ld", CyanideLocalized(row[@"title"]), (long)value];
         NSString *subtitle = row[@"subtitle"];
         if (subtitle.length > 0) {
             UIListContentConfiguration *config = [UIListContentConfiguration cellConfiguration];
-            config.text = combined;
-            config.secondaryText = subtitle;
+            config.text = CyanideLocalized(combined);
+            config.secondaryText = CyanideLocalized(subtitle);
             config.textToSecondaryTextVerticalPadding = 3;
             config.textProperties.color = stepperEnabled ? UIColor.labelColor : UIColor.tertiaryLabelColor;
             config.secondaryTextProperties.color = stepperEnabled ? UIColor.secondaryLabelColor : UIColor.tertiaryLabelColor;
@@ -21462,11 +21462,11 @@ void cyanide_present_contact(UIViewController *host)
         config.imageProperties.reservedLayoutSize = CGSizeMake(36.0, 36.0);
         config.imageProperties.maximumSize = CGSizeMake(36.0, 36.0);
         config.imageToTextPadding = 14.0;
-        config.text = row[@"title"];
+        config.text = CyanideLocalized(row[@"title"]);
         config.textProperties.font = [UIFont systemFontOfSize:17.0 weight:UIFontWeightSemibold];
         config.secondaryText = active
-            ? [NSString stringWithFormat:@"%@ · Active", row[@"subtitle"]]
-            : row[@"subtitle"];
+            ? [NSString stringWithFormat:@"%@ · %@", row[@"subtitle"], CyanideLocalized(@"Active")]
+            : CyanideLocalized(row[@"subtitle"]);
         config.secondaryTextProperties.color = active ? UIColor.systemGreenColor : UIColor.secondaryLabelColor;
         config.textToSecondaryTextVerticalPadding = 2.0;
         NSDirectionalEdgeInsets m = config.directionalLayoutMargins;
@@ -21484,11 +21484,11 @@ void cyanide_present_contact(UIViewController *host)
         config.imageProperties.reservedLayoutSize = CGSizeMake(36.0, 36.0);
         config.imageProperties.maximumSize = CGSizeMake(36.0, 36.0);
         config.imageToTextPadding = 14.0;
-        config.text = @"No tweak loaded";
+        config.text = CyanideLocalized(@"No tweak loaded");
         config.textProperties.font = [UIFont systemFontOfSize:17.0 weight:UIFontWeightMedium];
         config.textProperties.color = UIColor.tertiaryLabelColor;
-        config.secondaryText = repotweaks_sources_enabled() ? @"Select a .js file or install from Sources"
-                                                            : @"Select a .js file to run";
+        config.secondaryText = CyanideLocalized(repotweaks_sources_enabled() ? @"Select a .js file or install from Sources"
+                                                            : @"Select a .js file to run");
         config.secondaryTextProperties.color = UIColor.tertiaryLabelColor;
         config.textToSecondaryTextVerticalPadding = 2.0;
         NSDirectionalEdgeInsets m = config.directionalLayoutMargins;
@@ -21654,8 +21654,8 @@ void cyanide_present_contact(UIViewController *host)
     NSString *subtitle = row[@"subtitle"];
     if (subtitle.length > 0) {
         UIListContentConfiguration *config = [UIListContentConfiguration cellConfiguration];
-        config.text = row[@"title"];
-        config.secondaryText = subtitle;
+        config.text = CyanideLocalized(row[@"title"]);
+        config.secondaryText = CyanideLocalized(subtitle);
         config.textToSecondaryTextVerticalPadding = 3;
         config.textProperties.color = rowEnabled ? UIColor.labelColor : UIColor.tertiaryLabelColor;
         config.secondaryTextProperties.color = rowEnabled ? UIColor.secondaryLabelColor : UIColor.tertiaryLabelColor;
@@ -22671,11 +22671,11 @@ void cyanide_present_contact(UIViewController *host)
     while (v && ![v isKindOfClass:UITableViewCell.class]) v = v.superview;
     UITableViewCell *cell = (UITableViewCell *)v;
     if (cell) {
-        NSString *combined = [NSString stringWithFormat:@"%@: %ld", row[@"title"], (long)value];
+        NSString *combined = [NSString stringWithFormat:@"%@: %ld", CyanideLocalized(row[@"title"]), (long)value];
         NSString *subtitle = row[@"subtitle"];
         if (subtitle.length > 0 && [cell.contentConfiguration isKindOfClass:UIListContentConfiguration.class]) {
             UIListContentConfiguration *config = (UIListContentConfiguration *)[(id<NSCopying>)cell.contentConfiguration copyWithZone:nil];
-            config.text = combined;
+            config.text = CyanideLocalized(combined);
             cell.contentConfiguration = config;
         } else {
             cell.textLabel.text = combined;
