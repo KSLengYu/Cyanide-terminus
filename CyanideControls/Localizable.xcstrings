@@ -1,6 +1,66 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "${action} Location Services": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${action}定位服务"
+          }
+        }
+      }
+    },
+    "${applicationName} CarPlay": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} CarPlay"
+          }
+        }
+      }
+    },
+    "${applicationName} Location Services": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} 定位服务"
+          }
+        }
+      }
+    },
+    "${applicationName} Reboot": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} 重启"
+          }
+        }
+      }
+    },
+    "${applicationName} Respring": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} 注销主屏幕"
+          }
+        }
+      }
+    },
+    "Action": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "操作"
+          }
+        }
+      }
+    },
     "Cancelled.": {
       "localizations": {
         "ar": {
@@ -617,90 +677,12 @@
         }
       }
     },
-    "Location Services is taking longer than expected.": {
+    "Location Services Action": {
       "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تستغرق خدمات الموقع وقتًا أطول من المتوقع."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die Ortungsdienste brauchen länger als erwartet."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La localización está tardando más de lo esperado."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les services de localisation prennent plus de temps que prévu."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La localizzazione sta impiegando più tempo del previsto."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "位置情報サービスの処理に予想より時間がかかっています。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "위치 서비스가 예상보다 오래 걸리고 있습니다."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usługi lokalizacji trwają dłużej niż oczekiwano."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Os Serviços de Localização estão demorando mais do que o esperado."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Службы геолокации отвечают дольше, чем ожидалось."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "บริการหาตำแหน่งที่ตั้งใช้เวลานานกว่าที่คาดไว้"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Konum Servisleri beklenenden uzun sürüyor."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dịch vụ định vị đang mất nhiều thời gian hơn dự kiến."
-          }
-        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "定位服务用时比预期更长。"
+            "value": "定位服务操作"
           }
         }
       }
@@ -789,6 +771,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "خدمات الموقع قيد التشغيل"
+          }
+        }
+      }
+    },
+    "Location Services is taking longer than expected.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تستغرق خدمات الموقع وقتًا أطول من المتوقع."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Ortungsdienste brauchen länger als erwartet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La localización está tardando más de lo esperado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les services de localisation prennent plus de temps que prévu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La localizzazione sta impiegando più tempo del previsto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置情報サービスの処理に予想より時間がかかっています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "위치 서비스가 예상보다 오래 걸리고 있습니다."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usługi lokalizacji trwają dłużej niż oczekiwano."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os Serviços de Localização estão demorando mais do que o esperado."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Службы геолокации отвечают дольше, чем ожидалось."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บริการหาตำแหน่งที่ตั้งใช้เวลานานกว่าที่คาดไว้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konum Servisleri beklenenden uzun sürüyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dịch vụ định vị đang mất nhiều thời gian hơn dự kiến."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "定位服务用时比预期更长。"
           }
         }
       }
@@ -1323,6 +1393,16 @@
         }
       }
     },
+    "Opens Cyanide to turn Location Services on, off, or toggle it.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 Cyanide 以开启、关闭或切换定位服务。"
+          }
+        }
+      }
+    },
     "Reboot": {
       "localizations": {
         "de": {
@@ -1407,6 +1487,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "إعادة تشغيل الجهاز"
+          }
+        }
+      }
+    },
+    "Reboot with ${applicationName}": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用 ${applicationName} 重启"
           }
         }
       }
@@ -1583,6 +1673,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "إعادة تشغيل SpringBoard"
+          }
+        }
+      }
+    },
+    "Respring with ${applicationName}": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用 ${applicationName} 注销主屏幕"
           }
         }
       }
@@ -1939,6 +2039,46 @@
         }
       }
     },
+    "Toggle": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换"
+          }
+        }
+      }
+    },
+    "Toggle Location Services with ${applicationName}": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用 ${applicationName} 切换定位服务"
+          }
+        }
+      }
+    },
+    "Turn Off": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭"
+          }
+        }
+      }
+    },
+    "Turn On": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启"
+          }
+        }
+      }
+    },
     "Turns Location Services on or off through Cyanide.": {
       "localizations": {
         "de": {
@@ -2023,6 +2163,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "يشغّل خدمات الموقع أو يوقفها عبر Cyanide."
+          }
+        }
+      }
+    },
+    "Unlock CarPlay with ${applicationName}": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用 ${applicationName} 解锁 CarPlay"
           }
         }
       }

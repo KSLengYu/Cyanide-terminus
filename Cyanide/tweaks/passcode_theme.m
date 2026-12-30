@@ -17,6 +17,7 @@
 #import "file_protection.h"
 
 #import "../LogTextView.h"
+#import "../Localization/CyanideLanguage.h"
 #import "../SBLArchiveExtractor.h"
 #import "../kexploit/kernel_session.h"
 #import "../kexploit/vnode.h"
@@ -1680,7 +1681,8 @@ bool settings_passcode_apply_digits(NSDictionary<NSString *, NSData *> *digits)
                             (unsigned long)applied,
                             CFAbsoluteTimeGetCurrent() - startedAt,
                             backupNote];
-        pt_set_summary([NSString stringWithFormat:@"Passcode style applied. %@", detail]);
+        pt_set_summary([NSString stringWithFormat:@"%@ %@",
+                        CyanideLocalized(@"Passcode style applied."), CyanideLocalized(detail)]);
         log_user("[OK] Passcode style applied. %s\n", detail.UTF8String);
         return applied > 0;
     }
@@ -1692,7 +1694,19 @@ bool settings_passcode_apply_digits(NSDictionary<NSString *, NSData *> *digits)
         backupNote,
         rollbackNote,
         [details componentsJoinedByString:@", "]];
-    pt_set_summary([NSString stringWithFormat:@"Passcode style did not apply cleanly. %@", detail]);
+    NSMutableArray<NSString *> *locDetails = [NSMutableArray arrayWithCapacity:details.count];
+    for (NSString *d in details) [locDetails addObject:CyanideLocalized(d)];
+    NSString *locBase = CyanideLocalized([NSString stringWithFormat:@"%lu file(s) written, %lu failed in %.1fs",
+                                          (unsigned long)applied, (unsigned long)failed,
+                                          CFAbsoluteTimeGetCurrent() - startedAt]);
+    NSString *locSummary = [NSString stringWithFormat:@"%@ %@%@.%@%@%@",
+                            CyanideLocalized(@"Passcode style did not apply cleanly."),
+                            locBase,
+                            backupNote.length ? CyanideLocalized(backupNote) : @"",
+                            rollbackNote.length ? CyanideLocalized(rollbackNote) : @"",
+                            CyanideLocalized(@" Failures: "),
+                            [[locDetails componentsJoinedByString:@", "] stringByAppendingString:@"."]];
+    pt_set_summary(locSummary);
     log_user("[WARN] Passcode style did not apply cleanly. %s\n", detail.UTF8String);
     // A partial apply counts as a failure: this flag drives the completion
     // banner, and a banner reading "Complete" above a summary that lists failed
@@ -1809,7 +1823,8 @@ bool settings_passcode_restore_originals(NSString *basePath)
         NSString *detail = [NSString stringWithFormat:@"%lu file(s) in %.1fs.",
                             (unsigned long)restored,
                             CFAbsoluteTimeGetCurrent() - startedAt];
-        pt_set_summary([NSString stringWithFormat:@"Original digits restored. %@", detail]);
+        pt_set_summary([NSString stringWithFormat:@"%@ %@",
+                        CyanideLocalized(@"Original digits restored."), CyanideLocalized(detail)]);
         log_user("[OK] Original digits restored. %s\n", detail.UTF8String);
         return true;
     }
@@ -1819,7 +1834,15 @@ bool settings_passcode_restore_originals(NSString *basePath)
         (unsigned long)restored, (unsigned long)failed,
         CFAbsoluteTimeGetCurrent() - startedAt,
         [details componentsJoinedByString:@", "]];
-    pt_set_summary([NSString stringWithFormat:@"Originals did not restore cleanly. %@", detail]);
+    NSMutableArray<NSString *> *locDetails = [NSMutableArray arrayWithCapacity:details.count];
+    for (NSString *d in details) [locDetails addObject:CyanideLocalized(d)];
+    NSString *locDetail = CyanideLocalized([NSString stringWithFormat:
+        @"%lu file(s) restored, %lu failed in %.1fs: %@. Original backups are retained.",
+        (unsigned long)restored, (unsigned long)failed,
+        CFAbsoluteTimeGetCurrent() - startedAt,
+        [locDetails componentsJoinedByString:@", "]]);
+    pt_set_summary([NSString stringWithFormat:@"%@ %@",
+                    CyanideLocalized(@"Originals did not restore cleanly."), locDetail]);
     log_user("[WARN] Originals did not restore cleanly. %s\n", detail.UTF8String);
     // Same rule as apply: a partial restore is reported as a failure, with the
     // per-file detail carried in the summary.

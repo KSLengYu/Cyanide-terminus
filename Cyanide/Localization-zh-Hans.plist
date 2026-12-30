@@ -2554,7 +2554,7 @@ Reported sizes are logical file sizes; actual recovered storage can differ. Apps
 		<key>App</key>
 		<string>应用</string>
 		<key> CrashReporter logs.</key>
-		<string> 份 CrashReporter 日志。</string>
+		<string> 崩溃日志（CrashReporter）。</string>
 		<key> Apps may need to redownload content.</key>
 		<string> 部分应用可能需要重新下载内容。</string>
 		<key>All crash logs Cyanide can reach are deleted and can't be recovered. If you want to report a crash or a restart, save its log first. Apps, documents and settings are not touched.</key>
@@ -3632,7 +3632,7 @@ Only add what the app can do without: anything it keeps there (drafts, downloads
 		<key>binary</key>
 		<string>二进制</string>
 		<key>, read as root</key>
-		<string>（以 root 读取）</string>
+		<string>，以 root 只读</string>
 		<key>Changes are locked. Unlock them in the File Browser to edit.</key>
 		<string>更改已锁定，请在文件浏览器中解锁后再编辑。</string>
 		<key>Not Changed</key>
@@ -5381,6 +5381,84 @@ Credits: abooodix0 for the SysMetricMeasurement research.</key>
 		<string>IP --</string>
 		<key>Disk --</key>
 		<string>磁盘 --</string>
+		<key>Ported from lara by rooootdev.</key>
+		<string>移植自 rooootdev 的 lara。</string>
+		<key>The .tendies format is Nugget's, by leminlimez. Installing follows Nugget and mond by rooootdev.</key>
+		<string>.tendies 格式源自 leminlimez 的 Nugget，安装流程参考 Nugget 与 rooootdev 的 mond。</string>
+		<key>Ported from lara by rooootdev. Keys from Nugget by leminlimez and SparseBox by khanhduytran0; China restrictions from GestaltX by huamidev.</key>
+		<string>移植自 rooootdev 的 lara。键值来自 leminlimez 的 Nugget 与 khanhduytran0 的 SparseBox；国行限制项来自 huamidev 的 GestaltX。</string>
+		<key>Watch pairing override was written. Respring before pairing so the system reloads it — until then the old values are still cached and may overwrite it.</key>
+		<string>手表配对覆盖已写入。配对前请先注销主屏幕以重新加载，否则系统缓存的旧值可能将其覆盖。</string>
+		<key>Root access isn't available on iOS 27 yet.</key>
+		<string>iOS 27 暂不支持 root 访问。</string>
+		<key>A call into launchd did not complete. Try again.</key>
+		<string>调用 launchd 未完成，请重试。</string>
+		<key>2436 · notch (iPhone X style; hides the Dynamic Island)</key>
+		<string>2436 · 刘海屏（iPhone X 风格，隐藏灵动岛）</string>
+		<key>iPad Pro 11-inch (M4)</key>
+		<string>iPad Pro 11 英寸 (M4)</string>
+		<key>iPad Pro 11-inch (M4, Cellular)</key>
+		<string>iPad Pro 11 英寸 (M4，蜂窝网络)</string>
+		<key>iPad Pro 11-inch (4th generation)</key>
+		<string>iPad Pro 11 英寸（第 4 代）</string>
+		<key>iPad Pro 11-inch (4th generation, Cellular)</key>
+		<string>iPad Pro 11 英寸（第 4 代，蜂窝网络）</string>
+		<key>Marks the device as supervised, with "Cyanide" as the organization, so configuration profiles with supervised-only restrictions can be installed. Only the flag is set: no device management is involved and nothing is restricted by itself. Activate and Deactivate are written right away, take effect without a restart (reopen Settings) and persist across reboots. Deactivate puts the previous values back; a device supervised by a real organization is left alone. Uses saved kernel access; a full exploit run is only offered when there is none.</key>
+		<string>将设备标记为受监管状态，监管组织设为“Cyanide”，以便安装仅限受监管设备的描述文件。仅设置标志位，不涉及设备管理，也不会自行添加限制。启用和停用会立即写入，重新打开设置即可生效，重启后仍保留。停用会恢复原值；若设备已被真实组织监管则不会改动。优先复用已保存的内核访问，仅在缺失时才提示完整运行。</string>
+		<key>Supervised by Cyanide (set by Cyanide).</key>
+		<string>由 Cyanide 监管（由 Cyanide 设置）。</string>
+		<key>Adds extra padding around the home grid and the dock, and scales icons up or down. Stacks on top of SBCustomizer.
+
+Dial in left/right/top/bottom padding for the home screen, horizontal padding for the dock, and home/dock icon scale in the Settings tab. Defaults match stock (zero padding, 100% scale).
+
+Applied at Run; not persisted across respring.
+
+iOS 18: mutates the SBIconController layout configuration directly (upstream kolbicz path).
+iOS 26: walks the live SBIconListView/SBIconView hierarchy and adjusts frames + iconImageInfo per icon (the iOS 26 layout class is read-only). One-shot at Run on iOS 26 — rotation/page swipe may force iOS 26's auto-layout to re-fit, so re-Run if that happens.</key>
+		<string>在主屏幕网格和程序坞周围增加额外边距，并缩放图标大小，可与 SBCustomizer 叠加使用。
+
+可在“设置”页调整主屏幕上下左右边距、程序坞水平边距以及主屏幕/程序坞图标缩放比例。默认值与系统一致（0 边距、100% 缩放）。
+
+点击运行后生效，注销主屏幕后不保留。
+
+iOS 18：直接修改 SBIconController 布局配置（kolbicz 上游路径）。
+iOS 26：遍历实时 SBIconListView/SBIconView 层级并逐个调整 frame 与 iconImageInfo（iOS 26 布局类为只读）。在 iOS 26 上仅单次生效——旋转或翻页可能触发自动布局重算，届时请重新运行。</string>
+		<key>Dynamic Stage Lite</key>
+		<string>Dynamic Stage Lite</string>
+		<key>Target: </key>
+		<string>目标：</string>
+		<key>
+
+What's new:
+</key>
+		<string>
+
+更新内容：
+</string>
+		<key>digits</key>
+		<string>个数字</string>
+		<key>Run Terminus now? No tweaks are applied, and the log is shown while it runs. It takes a minute; keep Cyanide open in the foreground.</key>
+		<string>现在运行 Terminus 吗？不会应用插件，运行期间将显示日志，大约需要 1 分钟，请保持 Cyanide 在前台。</string>
+		<key>Run the exploit now? No tweaks are applied, and the log is shown while it runs. It takes a minute; keep Cyanide open in the foreground.</key>
+		<string>现在运行漏洞利用吗？不会应用插件，运行期间将显示日志，大约需要 1 分钟，请保持 Cyanide 在前台。</string>
+		<key>Location Services on.</key>
+		<string>定位服务已开启。</string>
+		<key>Location Services off.</key>
+		<string>定位服务已关闭。</string>
+		<key>Location Services already on.</key>
+		<string>定位服务已经是开启状态。</string>
+		<key>Location Services already off.</key>
+		<string>定位服务已经是关闭状态。</string>
+		<key>Passcode style applied.</key>
+		<string>密码样式已应用。</string>
+		<key>Passcode style did not apply cleanly.</key>
+		<string>密码样式未能完全应用。</string>
+		<key>Originals did not restore cleanly.</key>
+		<string>原始备份未能完全恢复。</string>
+		<key> Failures: </key>
+		<string> 失败项：</string>
+		<key>unknown</key>
+		<string>未知</string>
 	</dict>
 	<key>patterns</key>
 	<array>
@@ -5464,6 +5542,138 @@ Credits: abooodix0 for the SysMetricMeasurement research.</key>
 		</dict>
 		<dict>
 			<key>pattern</key>
+			<string>^Not tested yet on this device and build \((.+)\)\.\n\nCyanide has a kernel profile for it from the ios-offsets-db project, so Experimental mode can try\. It may fail or restart the phone; please send the log either way\.$</string>
+			<key>template</key>
+			<string>尚未在此设备和构建号（$1）上测试。
+
+Cyanide 已从 ios-offsets-db 项目获取到该内核配置，可通过实验模式尝试。运行可能失败或导致重启，无论结果如何请反馈日志。</string>
+		</dict>
+		<dict>
+			<key>pattern</key>
+			<string>^Not tested yet on this device and build \((.+)\)\.\n\nCyanide has an untested kernel profile for it, so Experimental mode can try\. It may fail or restart the phone; please send the log either way\.$</string>
+			<key>template</key>
+			<string>尚未在此设备和构建号（$1）上测试。
+
+Cyanide 已有该设备未测试的内核配置，可通过实验模式尝试。运行可能失败或导致重启，无论结果如何请反馈日志。</string>
+		</dict>
+		<dict>
+			<key>pattern</key>
+			<string>^Cyanide has a kernel profile for this device and build \((.+)\) from the ios-offsets-db project, but it has not been tested on a phone yet\. A run may fail or restart the phone\. Please send the log either way\. You can turn this off here at any time\.$</string>
+			<key>template</key>
+			<string>Cyanide 已从 ios-offsets-db 项目获取该设备与构建号（$1）的内核配置，但尚未实机测试，可能失败或重启。无论结果如何请反馈日志，可随时在此关闭。</string>
+		</dict>
+		<dict>
+			<key>pattern</key>
+			<string>^Cyanide has a kernel profile for this device and build \((.+)\), but it has not been tested on a phone yet\. A run may fail or restart the phone\. Please send the log either way\. You can turn this off here at any time\.$</string>
+			<key>template</key>
+			<string>Cyanide 已有该设备与构建号（$1）的内核配置，但尚未实机测试，可能失败或重启。无论结果如何请反馈日志，可随时在此关闭。</string>
+		</dict>
+		<dict>
+			<key>pattern</key>
+			<string>^Copy \"(.+)\" Here$</string>
+			<key>template</key>
+			<string>将“$1”复制到此处</string>
+		</dict>
+		<dict>
+			<key>pattern</key>
+			<string>^Move \"(.+)\" Here$</string>
+			<key>template</key>
+			<string>将“$1”移动到此处</string>
+		</dict>
+		<dict>
+			<key>pattern</key>
+			<string>^&lt;([0-9]+) bytes&gt;$</string>
+			<key>template</key>
+			<string>&lt;$1 字节&gt;</string>
+		</dict>
+		<dict>
+			<key>pattern</key>
+			<string>^([0-9]+) ops · (.+)$</string>
+			<key>template</key>
+			<string>$1 次操作 · $2</string>
+		</dict>
+		<dict>
+			<key>pattern</key>
+			<string>^([-0-9.]+), ([-0-9.]+) via (.+) \(([-0-9]+)m alt, ([0-9]+)m acc\)$</string>
+			<key>template</key>
+			<string>$1, $2（经由 $3，海拔 $4 米，精度 $5 米）</string>
+		</dict>
+		<dict>
+			<key>pattern</key>
+			<string>^([\s\S]+)\nTarget: (.+)$</string>
+			<key>template</key>
+			<string>$1
+目标：$2</string>
+		</dict>
+		<dict>
+			<key>pattern</key>
+			<string>^([0-9]+) of ([0-9]+)$</string>
+			<key>template</key>
+			<string>$1 / $2</string>
+		</dict>
+		<dict>
+			<key>pattern</key>
+			<string>^(.+) · ([0-9]+)/10 digits · (.+)$</string>
+			<key>template</key>
+			<string>$1 · $2/10 个数字 · $3</string>
+		</dict>
+		<dict>
+			<key>pattern</key>
+			<string>^([0-9.]+%) \((.+) of (.+) mAh\)$</string>
+			<key>template</key>
+			<string>$1（$2 / $3 mAh）</string>
+		</dict>
+		<dict>
+			<key>pattern</key>
+			<string>^Cyanide (.+) — Contact$</string>
+			<key>template</key>
+			<string>Cyanide $1 — 联系反馈</string>
+		</dict>
+		<dict>
+			<key>pattern</key>
+			<string>^Cyanide diagnostic log\nCyanide (.+) · iOS (.+) · (.+)$</string>
+			<key>template</key>
+			<string>Cyanide 诊断日志
+Cyanide $1 · iOS $2 · $3</string>
+		</dict>
+		<dict>
+			<key>pattern</key>
+			<string>^Delete becomes available in ([0-9]+)s…$</string>
+			<key>template</key>
+			<string>$1 秒后可确认删除…</string>
+		</dict>
+		<dict>
+			<key>pattern</key>
+			<string>^Run (.+) now\? No tweaks are applied, and the log is shown while it runs\. It takes a minute; keep Cyanide open in the foreground\.$</string>
+			<key>template</key>
+			<string>现在运行 $1 吗？不会应用插件，运行期间将显示日志，大约需要 1 分钟，请保持 Cyanide 在前台。</string>
+		</dict>
+		<dict>
+			<key>pattern</key>
+			<string>^([0-9]+) file\(s\) written, ([0-9]+) failed in ([0-9.]+s)(.*)\. Failures: (.+)\.$</string>
+			<key>template</key>
+			<string>已写入 $1 个文件，失败 $2 个（耗时 $3）$4。失败项：$5。</string>
+		</dict>
+		<dict>
+			<key>pattern</key>
+			<string>^(.+) folders? could not be read \(turn on Root Access in ⋯ to include them\)\.$</string>
+			<key>template</key>
+			<string>有 $1 个文件夹无法读取（在 ⋯ 中开启 Root 访问以包含它们）。</string>
+		</dict>
+		<dict>
+			<key>pattern</key>
+			<string>^, ([0-9]+) original\(s\) saved$</string>
+			<key>template</key>
+			<string>，已备份 $1 个原文件</string>
+		</dict>
+		<dict>
+			<key>pattern</key>
+			<string>^([0-9]+) file\(s\) written, ([0-9]+) failed in ([0-9.]+s)$</string>
+			<key>template</key>
+			<string>已写入 $1 个文件，失败 $2 个（耗时 $3）</string>
+		</dict>
+		<dict>
+			<key>pattern</key>
 			<string>^Decrypting (.+)…$</string>
 			<key>template</key>
 			<string>正在砸壳 $1…</string>
@@ -5476,7 +5686,7 @@ Credits: abooodix0 for the SysMetricMeasurement research.</key>
 		</dict>
 		<dict>
 			<key>pattern</key>
-			<string>^([0-9]+:[0-9]{2}) · Keep Cyanide open until it's done\.$</string>
+			<string>^([0-9]+:[0-9]{1,2}) · Keep Cyanide open until it's done\.$</string>
 			<key>template</key>
 			<string>$1 · 完成前请保持 Cyanide 打开。</string>
 		</dict>

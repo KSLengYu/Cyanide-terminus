@@ -57,13 +57,13 @@ static NSString *CNQoSName(uint32_t qos)
 static NSString *CNThreadStateName(uint32_t state)
 {
     NSMutableArray<NSString *> *parts = [NSMutableArray array];
-    if (state & 0x01) [parts addObject:@"Waiting"];
-    if (state & 0x02) [parts addObject:@"Suspended"];
-    if (state & 0x04) [parts addObject:@"Running"];
-    if (state & 0x08) [parts addObject:@"Uninterruptible"];
-    if (state & 0x30) [parts addObject:@"Terminating"];
-    if (state & 0x80) [parts addObject:@"Idle"];
-    return parts.count ? [parts componentsJoinedByString:@" · "] : @"Unknown";
+    if (state & 0x01) [parts addObject:CyanideLocalized(@"Waiting")];
+    if (state & 0x02) [parts addObject:CyanideLocalized(@"Suspended")];
+    if (state & 0x04) [parts addObject:CyanideLocalized(@"Running")];
+    if (state & 0x08) [parts addObject:CyanideLocalized(@"Uninterruptible")];
+    if (state & 0x30) [parts addObject:CyanideLocalized(@"Terminating")];
+    if (state & 0x80) [parts addObject:CyanideLocalized(@"Idle")];
+    return parts.count ? [parts componentsJoinedByString:@" · "] : CyanideLocalized(@"Unknown");
 }
 
 static NSString *CNCountAndBytes(uint64_t count, uint64_t bytes)
@@ -558,10 +558,10 @@ typedef NS_ENUM(NSInteger, CNProcSort) {
 
     for (NSNumber *option in options) {
         NSTimeInterval seconds = option.doubleValue;
-        NSString *title = (seconds <= 0.0)
+        NSString *title = CyanideLocalized((seconds <= 0.0)
             ? @"Off"
             : [NSString stringWithFormat:@"Every %d second%@", (int)seconds,
-                                        ((int)seconds == 1) ? @"" : @"s"];
+                                        ((int)seconds == 1) ? @"" : @"s"]);
         if (seconds == current) title = [title stringByAppendingString:@" ✓"];
         __weak typeof(self) weakSelf = self;
         [ac addAction:[UIAlertAction actionWithTitle:title

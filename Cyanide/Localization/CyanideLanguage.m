@@ -279,6 +279,18 @@ static void CYSwizzleClass(Class cls, SEL original, SEL replacement) {
 - (void)cy_language_setPlaceholder:(NSString *)placeholder {
     [self cy_language_setPlaceholder:CyanideLocalized(placeholder)];
 }
+- (void)cy_language_setScopeButtonTitles:(NSArray<NSString *> *)titles {
+    if (!titles) {
+        [self cy_language_setScopeButtonTitles:nil];
+        return;
+    }
+    NSMutableArray<NSString *> *translated = [NSMutableArray arrayWithCapacity:titles.count];
+    for (id item in titles) {
+        [translated addObject:[item isKindOfClass:NSString.class]
+                               ? CyanideLocalized(item) : item];
+    }
+    [self cy_language_setScopeButtonTitles:translated];
+}
 @end
 
 @implementation UITextField (CyanideLanguage)
@@ -303,6 +315,12 @@ static void CYSwizzleClass(Class cls, SEL original, SEL replacement) {
     return [self cy_language_alertControllerWithTitle:CyanideLocalized(title)
                                               message:CyanideLocalized(message)
                                        preferredStyle:preferredStyle];
+}
+- (void)cy_language_setTitle:(NSString *)title {
+    [self cy_language_setTitle:CyanideLocalized(title)];
+}
+- (void)cy_language_setMessage:(NSString *)message {
+    [self cy_language_setMessage:CyanideLocalized(message)];
 }
 @end
 
@@ -370,6 +388,8 @@ void CyanideLanguageInstall(void) {
                           @selector(cy_language_setTitle:forSegmentAtIndex:));
         CYSwizzleInstance(UISearchBar.class, @selector(setPlaceholder:),
                           @selector(cy_language_setPlaceholder:));
+        CYSwizzleInstance(UISearchBar.class, @selector(setScopeButtonTitles:),
+                          @selector(cy_language_setScopeButtonTitles:));
         CYSwizzleInstance(UITextField.class, @selector(setPlaceholder:),
                           @selector(cy_language_setPlaceholder:));
         CYSwizzleClass(UIAlertAction.class, @selector(actionWithTitle:style:handler:),
@@ -377,6 +397,10 @@ void CyanideLanguageInstall(void) {
         CYSwizzleClass(UIAlertController.class,
                        @selector(alertControllerWithTitle:message:preferredStyle:),
                        @selector(cy_language_alertControllerWithTitle:message:preferredStyle:));
+        CYSwizzleInstance(UIAlertController.class, @selector(setTitle:),
+                          @selector(cy_language_setTitle:));
+        CYSwizzleInstance(UIAlertController.class, @selector(setMessage:),
+                          @selector(cy_language_setMessage:));
         CYSwizzleClass(UIContextualAction.class,
                        @selector(contextualActionWithStyle:title:handler:),
                        @selector(cy_language_contextualActionWithStyle:title:handler:));

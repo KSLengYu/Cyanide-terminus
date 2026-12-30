@@ -14,6 +14,7 @@
 #import "app_decrypt.h"
 #import "../FBAppContainers.h"
 #import "../LogTextView.h"
+#import "../Localization/CyanideLanguage.h"
 #import "../SettingsViewController.h"
 #import "remote_objc.h"
 #import "../TaskRop/RemoteCall.h"
@@ -646,7 +647,7 @@ static BOOL ad_decrypt_file(NSString *src, NSString *dst, BOOL useSpringBoard, A
                    !useSpringBoard ? "not available" : sbOK ? "ok" : sbWhy.UTF8String);
             if (!sbOK) {
                 *errorOut = [NSString stringWithFormat:@"%@: iOS refused to decrypt it (Cyanide: %@%@)", src.lastPathComponent,
-                             localWhy, useSpringBoard ? [@"; " stringByAppendingString:sbWhy ?: @"SpringBoard failed"] : @""];
+                             CyanideLocalized(localWhy), useSpringBoard ? [@"; " stringByAppendingString:CyanideLocalized(sbWhy ?: @"SpringBoard failed")] : @""];
                 ok = NO; break;
             }
         }

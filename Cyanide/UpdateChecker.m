@@ -4,6 +4,7 @@
 //
 
 #import "UpdateChecker.h"
+#import "Localization/CyanideLanguage.h"
 #import "LogTextView.h"   // mirror printf into the chain log
 
 static NSString * const kReleasesAPI             = @"https://api.github.com/repos/kolbicz/Cyanide-terminus/releases?per_page=20";
@@ -371,9 +372,8 @@ static NSString *update_http_failure(NSURLResponse *response)
     UIViewController *top = presenter;
     while (top.presentedViewController) top = top.presentedViewController;
 
-    NSMutableString *message = [NSMutableString string];
-    [message appendFormat:@"A new release of Cyanide is available.\n\nLatest: %@\nInstalled: %@",
-                          latest, current];
+    NSMutableString *message = [CyanideLocalized([NSString stringWithFormat:@"A new release of Cyanide is available.\n\nLatest: %@\nInstalled: %@",
+                          latest, current]) mutableCopy];
 
     NSString *trimmed = [notes stringByTrimmingCharactersInSet:
                          [NSCharacterSet whitespaceAndNewlineCharacterSet]];
@@ -397,9 +397,10 @@ static NSString *update_http_failure(NSURLResponse *response)
         if (body.length > kMaxNotesChars) {
             body = [[body substringToIndex:kMaxNotesChars - 1] stringByAppendingString:@"…"];
         }
-        [message appendFormat:@"\n\nWhat's new:\n%@", body];
+        [message appendString:CyanideLocalized(@"\n\nWhat's new:\n")];
+        [message appendString:body];
     } else {
-        [message appendString:@"\n\nUpdates ship as sideloadable IPAs on GitHub Releases."];
+        [message appendString:CyanideLocalized(@"\n\nUpdates ship as sideloadable IPAs on GitHub Releases.")];
     }
 
     UIAlertController *ac = [UIAlertController alertControllerWithTitle:@"Update Available"

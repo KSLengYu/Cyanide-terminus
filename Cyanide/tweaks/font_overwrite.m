@@ -12,6 +12,7 @@
 #import "remote_objc.h"
 #import <signal.h>
 #import "../LogTextView.h"
+#import "../Localization/CyanideLanguage.h"
 #import "../TaskRop/RemoteCall.h"
 #import "../TaskRop/VM.h"
 #import "../kexploit/kutils.h"
@@ -299,7 +300,7 @@ bool fontow_apply(FontOWTarget target, NSString *fontPath, NSString **result)
         printf("[FONTOW] %s is now '%s'\n", path.UTF8String, (family ?: @"?").UTF8String);
         if (!fontow_is_apple_font(current, family)) {
             *result = [NSString stringWithFormat:@"%@ is '%@'%@ right now, not Apple's font, so it isn't backed up as the original. Restart the device, then try again.",
-                       path.lastPathComponent, family ?: @"unknown", fontpatch_is_adapted(current) ? @" from Cyanide" : @""];
+                       path.lastPathComponent, family ?: CyanideLocalized(@"unknown"), fontpatch_is_adapted(current) ? CyanideLocalized(@" from Cyanide") : @""];
             log_user("[FONTOW] %s\n", (*result).UTF8String);
             return false;
         }
@@ -324,7 +325,7 @@ bool fontow_apply(FontOWTarget target, NSString *fontPath, NSString **result)
     NSString *sourceError = nil;
     if (originalForPatch && !fontpatch_source_usable(originalForPatch, font, &sourceError)) {
         *result = [NSString stringWithFormat:@"%@ can't be used as the %@: %@", fontPath.lastPathComponent,
-                   fontow_target_title(target).lowercaseString, sourceError];
+                   [CyanideLocalized(fontow_target_title(target)) lowercaseString], CyanideLocalized(sourceError)];
         log_user("[FONTOW] %s\n", (*result).UTF8String);
         return false;
     }
@@ -333,7 +334,7 @@ bool fontow_apply(FontOWTarget target, NSString *fontPath, NSString **result)
         NSData *adapted = fontpatch_adapt(originalForPatch, font, &patchError, &note);
         if (!adapted) {
             *result = [NSString stringWithFormat:@"%@ can't be used as the %@: %@", fontPath.lastPathComponent,
-                       fontow_target_title(target).lowercaseString, patchError];
+                       [CyanideLocalized(fontow_target_title(target)) lowercaseString], CyanideLocalized(patchError)];
             log_user("[FONTOW] %s\n", (*result).UTF8String);
             return false;
         }
@@ -358,12 +359,12 @@ bool fontow_apply(FontOWTarget target, NSString *fontPath, NSString **result)
                       (original.length && (fontow_write_file_cache(path, original, &ignored, &undoStopped) ||
                                            (undoStopped && undoStopped >= stopped)));
         printf("[FONTOW] after the failure, original written back: %s\n", undone ? "yes" : "partly");
-        why = [why stringByAppendingString:undone ? @" Nothing was changed."
-                                                  : @" Restart the device before respringing, to be safe."];
+        why = [CyanideLocalized(why) stringByAppendingString:CyanideLocalized(undone ? @" Nothing was changed."
+                                                  : @" Restart the device before respringing, to be safe.")];
     }
     *result = ok ? [NSString stringWithFormat:@"%@ replaced with %@%@. Respring to see it; restart or Restore to undo.",
-                    fontow_target_title(target), fontPath.lastPathComponent,
-                    note ? [NSString stringWithFormat:@" (%@)", note] : @""]
+                    CyanideLocalized(fontow_target_title(target)), fontPath.lastPathComponent,
+                    note ? [NSString stringWithFormat:@" (%@)", CyanideLocalized(note)] : @""]
                  : why;
     log_user("[FONTOW] %s\n", (*result).UTF8String);
     return ok;
@@ -396,7 +397,7 @@ bool fontow_restore(FontOWTarget target, NSString **result)
         fontow_set_replaced(target, false);
         fontow_restart_font_users();
     }
-    *result = ok ? [NSString stringWithFormat:@"%@ restored. Respring to see it.", fontow_target_title(target)] : why;
+    *result = ok ? [NSString stringWithFormat:@"%@ restored. Respring to see it.", CyanideLocalized(fontow_target_title(target))] : why;
     log_user("[FONTOW] %s\n", (*result).UTF8String);
     return ok;
 }

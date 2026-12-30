@@ -5,6 +5,7 @@
 
 #import "QueuePopupBar.h"
 #import "PackageQueue.h"
+#import "../Localization/CyanideLanguage.h"
 #import "../SettingsViewController.h"
 
 @interface QueuePopupBar ()
@@ -178,8 +179,8 @@
     self.titleLabel.text = (count == 1) ? @"1 pending change" : [NSString stringWithFormat:@"%ld pending changes", (long)count];
 
     NSMutableArray<NSString *> *parts = [NSMutableArray array];
-    if (installs > 0)   [parts addObject:[NSString stringWithFormat:@"%ld activate", (long)installs]];
-    if (uninstalls > 0) [parts addObject:[NSString stringWithFormat:@"%ld deactivate", (long)uninstalls]];
+    if (installs > 0)   [parts addObject:CyanideLocalized([NSString stringWithFormat:@"%ld activate", (long)installs])];
+    if (uninstalls > 0) [parts addObject:CyanideLocalized([NSString stringWithFormat:@"%ld deactivate", (long)uninstalls])];
     self.subtitleLabel.text = [parts componentsJoinedByString:@" · "];
 
     [self setVisible:YES animated:animated];

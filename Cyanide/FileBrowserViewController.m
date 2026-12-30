@@ -1656,21 +1656,21 @@ static NSUInteger fb_hex_line_chars(NSUInteger digits, NSUInteger per)
 {
     FBEntry *e = self.entry;
     NSMutableString *s = [NSMutableString string];
-    [s appendFormat:@"Path\n%@\n\n", e.path];
-    if (e.linkTarget) [s appendFormat:@"Link target\n%@\n\n", e.linkTarget];
-    [s appendFormat:@"Size\n%@ (%lld bytes)\n\n", fb_size_string(e.size), (long long)e.size];
-    [s appendFormat:@"Modified\n%@\n\n", fb_date_string(e.modified)];
-    [s appendFormat:@"Permissions\n%@  %@:%@\n\n", fb_mode_string(e.mode, e.isSymlink),
-                    fb_user_name(e.uid), fb_group_name(e.gid)];
+    [s appendString:CyanideLocalized([NSString stringWithFormat:@"Path\n%@\n\n", e.path])];
+    if (e.linkTarget) [s appendString:CyanideLocalized([NSString stringWithFormat:@"Link target\n%@\n\n", e.linkTarget])];
+    [s appendString:CyanideLocalized([NSString stringWithFormat:@"Size\n%@ (%lld bytes)\n\n", fb_size_string(e.size), (long long)e.size])];
+    [s appendString:CyanideLocalized([NSString stringWithFormat:@"Modified\n%@\n\n", fb_date_string(e.modified)])];
+    [s appendString:CyanideLocalized([NSString stringWithFormat:@"Permissions\n%@  %@:%@\n\n", fb_mode_string(e.mode, e.isSymlink),
+                    fb_user_name(e.uid), fb_group_name(e.gid)])];
     if (self.notRegular)
-        [s appendString:@"This is a special file (FIFO, device or socket). Its contents are not read, "
-                        @"because opening it could block or have side effects.\n"];
+        [s appendString:CyanideLocalized(@"This is a special file (FIFO, device or socket). Its contents are not read, "
+                        @"because opening it could block or have side effects.\n")];
     else if (self.readFailure.length)
-        [s appendFormat:@"Reading the contents failed: %@\n", self.readFailure];
+        [s appendString:CyanideLocalized([NSString stringWithFormat:@"Reading the contents failed: %@\n", self.readFailure])];
     else if (!self.data && self.readError)
-        [s appendFormat:@"Reading the contents failed: %s.\n", strerror(self.readError)];
+        [s appendString:CyanideLocalized([NSString stringWithFormat:@"Reading the contents failed: %s.\n", strerror(self.readError)])];
     else if (!self.data)
-        [s appendString:@"The contents could not be read (permission denied or data protection).\n"];
+        [s appendString:CyanideLocalized(@"The contents could not be read (permission denied or data protection).\n")];
     return s;
 }
 
@@ -1690,10 +1690,10 @@ static NSUInteger fb_hex_line_chars(NSUInteger digits, NSUInteger per)
     self.textView.font = [UIFont monospacedSystemFontOfSize:kFBHexBaseFont weight:UIFontWeightRegular];
     switch (mode) {
         case FBViewText:
-            if (self.data) text = [self plistText] ?: [self utf8Text] ?: @"Not a text file. Try Hex.";
-            if (self.truncated) text = [text stringByAppendingFormat:@"\n\n… first %@ shown", fb_size_string(kFBMaxTextBytes)];
+            if (self.data) text = [self plistText] ?: [self utf8Text] ?: CyanideLocalized(@"Not a text file. Try Hex.");
+            if (self.truncated) text = [text stringByAppendingString:CyanideLocalized([NSString stringWithFormat:@"\n\n… first %@ shown", fb_size_string(kFBMaxTextBytes)])];
             break;
-        case FBViewImage: if (self.data) text = @"Not an image (or too large to show)."; break;
+        case FBViewImage: if (self.data) text = CyanideLocalized(@"Not an image (or too large to show)."); break;
         case FBViewHex:   if (self.data) text = [self hexText]; break;
         case FBViewInfo:  text = [self infoText]; break;
     }
@@ -2358,17 +2358,17 @@ static NSString *fb_size_notes(FBSizeJob *job, BOOL rootOn)
 {
     NSMutableArray<NSString *> *notes = [NSMutableArray array];
     if (job.unreadable)
-        [notes addObject:[NSString stringWithFormat:@"%@ folder%@ could not be read%@.", fb_count_string(job.unreadable),
+        [notes addObject:CyanideLocalized([NSString stringWithFormat:@"%@ folder%@ could not be read%@.", fb_count_string(job.unreadable),
                           job.unreadable == 1 ? @"" : @"s",
-                          rootOn ? @"" : @" (turn on Root Access in ⋯ to include them)"]];
+                          rootOn ? @"" : @" (turn on Root Access in ⋯ to include them)"])];
     if (job.viaRoot && job.estimated)
-        [notes addObject:[NSString stringWithFormat:@"%@ folder%@ read as root; the on-disk size of %@ file%@ is estimated.",
+        [notes addObject:CyanideLocalized([NSString stringWithFormat:@"%@ folder%@ read as root; the on-disk size of %@ file%@ is estimated.",
                           fb_count_string(job.viaRoot), job.viaRoot == 1 ? @"" : @"s",
-                          fb_count_string(job.estimated), job.estimated == 1 ? @"" : @"s"]];
+                          fb_count_string(job.estimated), job.estimated == 1 ? @"" : @"s"])];
     else if (job.viaRoot)
-        [notes addObject:[NSString stringWithFormat:@"%@ folder%@ read as root.", fb_count_string(job.viaRoot),
-                          job.viaRoot == 1 ? @"" : @"s"]];
-    if (job.incomplete) [notes addObject:@"Some folders could not be listed completely; the real size is larger."];
+        [notes addObject:CyanideLocalized([NSString stringWithFormat:@"%@ folder%@ read as root.", fb_count_string(job.viaRoot),
+                          job.viaRoot == 1 ? @"" : @"s"])];
+    if (job.incomplete) [notes addObject:CyanideLocalized(@"Some folders could not be listed completely; the real size is larger.")];
     return [notes componentsJoinedByString:@"\n"];
 }
 
@@ -2539,19 +2539,19 @@ static const NSUInteger kFBSizeShownItems = 100;
 
 - (void)copyResult
 {
-    NSMutableString *text = [NSMutableString stringWithFormat:@"%@\n%@ on disk\n%@ of data\n%@ files in %@ folders",
+    NSMutableString *text = [CyanideLocalized([NSString stringWithFormat:@"%@\n%@ on disk\n%@ of data\n%@ files in %@ folders",
         _path, fb_size_string((off_t)_job.allocated), fb_size_string((off_t)_job.logical),
-        fb_count_string(_job.files), fb_count_string(_job.folders)];
+        fb_count_string(_job.files), fb_count_string(_job.folders)]) mutableCopy];
     NSString *notes = fb_size_notes(_job, _rootOn);
     if (notes.length) [text appendFormat:@"\n\n%@", notes];
     if (_items.count) {
-        [text appendString:@"\n\nLargest items:"];
+        [text appendString:CyanideLocalized(@"\n\nLargest items:")];
         for (NSUInteger i = 0; i < MIN(_items.count, 15u); i++)
             [text appendFormat:@"\n%@  %@%@", fb_size_string((off_t)_items[i].allocated), _items[i].name,
              _items[i].isDirectory ? @"/" : @""];
     }
     if (_files.count) {
-        [text appendString:@"\n\nLargest files:"];
+        [text appendString:CyanideLocalized(@"\n\nLargest files:")];
         for (NSUInteger i = 0; i < MIN(_files.count, 15u); i++)
             [text appendFormat:@"\n%@  %@", fb_size_string((off_t)_files[i].allocated), _files[i].path];
     }
@@ -2826,7 +2826,7 @@ static const NSUInteger kFBSizeShownItems = 100;
     if (!left.count) return;
     NSMutableString *list = [NSMutableString string];
     for (NSUInteger i = 0; i < left.count && i < 3; i++) [list appendFormat:@"\n• %@", left[i]];
-    if (left.count > 3) [list appendFormat:@"\n…and %lu more", (unsigned long)(left.count - 3)];
+    if (left.count > 3) [list appendString:CyanideLocalized([NSString stringWithFormat:@"\n…and %lu more", (unsigned long)(left.count - 3)])];
     UIAlertController *ac = [UIAlertController
         alertControllerWithTitle:@"Unfinished Saves"
                          message:[NSString stringWithFormat:@"A save didn't finish (for example because the app or the device stopped mid-write), so these files may be incomplete:%@\n\nTheir previous contents were backed up.", list]
@@ -3126,19 +3126,19 @@ static const NSUInteger kFBSizeShownItems = 100;
 
 - (void)confirmDelete:(FBEntry *)e
 {
-    NSString *what = e.isDirectory && !e.isSymlink
+    NSString *what = CyanideLocalized(e.isDirectory && !e.isSymlink
         ? [NSString stringWithFormat:@"The folder \"%@\" and everything in it will be deleted.", e.name]
-        : [NSString stringWithFormat:@"\"%@\" will be deleted.", e.name];
+        : [NSString stringWithFormat:@"\"%@\" will be deleted.", e.name]);
     // Inside an app's own data container the worst case is that app losing
     // data; anywhere else the file may be one iOS needs to start up.
     NSString *canonical = fb_canonical_path(e.path);
     BOOL appData = [canonical hasPrefix:@"/private/var/mobile/Containers/Data/"] ||
                    [canonical hasPrefix:@"/private/var/mobile/Containers/Shared/AppGroup/"];
     NSString *message = appData
-        ? [what stringByAppendingString:@" This can't be undone."]
-        : [what stringByAppendingString:@" This can't be undone.\n\nOnly delete files you know are safe to remove: "
+        ? [what stringByAppendingString:CyanideLocalized(@" This can't be undone.")]
+        : [what stringByAppendingString:CyanideLocalized(@" This can't be undone.\n\nOnly delete files you know are safe to remove: "
                                         @"deleting something iOS needs can leave the device unable to start up, "
-                                        @"and only a full restore fixes that."];
+                                        @"and only a full restore fixes that.")];
     UIAlertController *ac = [UIAlertController alertControllerWithTitle:@"Delete?"
                                                                 message:message
                                                          preferredStyle:UIAlertControllerStyleAlert];
@@ -3629,13 +3629,13 @@ static const NSUInteger kFBSizeShownItems = 100;
         fb_alert(self, @"Removed from Cache Cleaner", [NSString stringWithFormat:@"%@ is no longer offered in the Cache Cleaner. Nothing was deleted.", e.name]);
         return;
     }
-    NSString *what = e.isDirectory
+    NSString *what = CyanideLocalized(e.isDirectory
         ? [NSString stringWithFormat:@"The Cache Cleaner will offer to empty \"%@\" of %@ (the folder itself stays).", e.name, c.displayName]
-        : [NSString stringWithFormat:@"The Cache Cleaner will offer to delete \"%@\" of %@.", e.name, c.displayName];
+        : [NSString stringWithFormat:@"The Cache Cleaner will offer to delete \"%@\" of %@.", e.name, c.displayName]);
     UIAlertController *ac = [UIAlertController alertControllerWithTitle:@"Add to Cache Cleaner?"
-        message:[what stringByAppendingString:@"\n\nAlways Select: it's selected after every scan and by Select All, like caches. "
+        message:[what stringByAppendingString:CyanideLocalized(@"\n\nAlways Select: it's selected after every scan and by Select All, like caches. "
                  @"Select by Hand: you pick it each time. You can change this later by touching and holding it in the Cache Cleaner.\n\n"
-                 @"Only add what the app can do without: anything it keeps there (drafts, downloads, logins) is gone once cleaned."]
+                 @"Only add what the app can do without: anything it keeps there (drafts, downloads, logins) is gone once cleaned.")]
         preferredStyle:UIAlertControllerStyleAlert];
     __weak typeof(self) weakSelf = self;
     void (^add)(BOOL) = ^(BOOL autoSelect) {
@@ -3720,7 +3720,7 @@ static const NSUInteger kFBSizeShownItems = 100;
         return cell;
     }
     if (e.searchLocation) {
-        cell.detailTextLabel.text = [@"in " stringByAppendingString:e.searchLocation];
+        cell.detailTextLabel.text = [CyanideLocalized(@"in ") stringByAppendingString:e.searchLocation];
     } else if (e.statFailed) {
         cell.detailTextLabel.text = @"(no information)";
     } else {

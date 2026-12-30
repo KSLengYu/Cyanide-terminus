@@ -49,7 +49,7 @@ typedef NS_ENUM(NSInteger, TDSection) {
 {
     if (self.busy) return;
     self.busy = YES;
-    self.status = [name stringByAppendingString:@"…"];
+    self.status = [CyanideLocalized(name) stringByAppendingString:@"…"];
     [self.tableView reloadData];
     __weak typeof(self) weakSelf = self;
     settings_mobile_file_tool_async("Tendies", work, ^(BOOL ok, NSString *message) {
@@ -95,10 +95,10 @@ typedef NS_ENUM(NSInteger, TDSection) {
     } done:^(BOOL ok, NSString *message) {
         typeof(self) me = weakSelf;
         if (!ok || !me) return;
-        NSString *body = [NSString stringWithFormat:
-            @"%lu wallpaper%@ added. Long-press the Lock Screen, tap +, and pick it from the gallery (Collections, or Photos for video wallpapers).%@",
-            (unsigned long)count, count == 1 ? @"" : @"s",
-            message.length ? [@"\n\n" stringByAppendingString:message] : @""];
+        NSString *body = [CyanideLocalized([NSString stringWithFormat:
+            @"%lu wallpaper%@ added. Long-press the Lock Screen, tap +, and pick it from the gallery (Collections, or Photos for video wallpapers).",
+            (unsigned long)count, count == 1 ? @"" : @"s"]) stringByAppendingString:
+            message.length ? [@"\n\n" stringByAppendingString:CyanideLocalized(message)] : @""];
         UIAlertController *ac = [UIAlertController alertControllerWithTitle:@"Wallpapers Installed" message:body
                                                              preferredStyle:UIAlertControllerStyleAlert];
         [ac addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil]];
@@ -143,9 +143,9 @@ typedef NS_ENUM(NSInteger, TDSection) {
 {
     if (section == TDSectionActions) {
         NSString *help = @"Adds .tendies wallpapers to the Lock Screen wallpaper gallery. PosterBoard restarts afterwards, so the Lock Screen may flash. Install a few at a time: PosterBoard gets slow with many custom wallpapers.";
-        return self.status.length ? [NSString stringWithFormat:@"%@\n\n%@", self.status, help] : help;
+        return self.status.length ? [NSString stringWithFormat:@"%@\n\n%@", CyanideLocalized(self.status), CyanideLocalized(help)] : help;
     }
-    return self.added.count ? [@"Swipe a wallpaper to remove it.\n\n" stringByAppendingString:kTDCredit] : kTDCredit;
+    return self.added.count ? [CyanideLocalized(@"Swipe a wallpaper to remove it.\n\n") stringByAppendingString:CyanideLocalized(kTDCredit)] : kTDCredit;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath

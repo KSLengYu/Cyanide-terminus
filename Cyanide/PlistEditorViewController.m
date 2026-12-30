@@ -448,8 +448,9 @@ static const NSUInteger kPLMaxDataEditBytes = 64 * 1024;
     if (self.isRoot) {
         NSString *fmt = self.doc.format == NSPropertyListBinaryFormat_v1_0 ? @"binary"
                       : self.doc.format == NSPropertyListXMLFormat_v1_0 ? @"XML" : @"OpenStep";
-        self.navigationItem.prompt = [NSString stringWithFormat:@"%@ (%@ plist%@)", self.doc.path, fmt,
-                                      self.doc.readOnly ? @", read as root" : @""];
+        self.navigationItem.prompt = [NSString stringWithFormat:@"%@ (%@ plist%@)", self.doc.path,
+                                      CyanideLocalized(fmt),
+                                      self.doc.readOnly ? CyanideLocalized(@", read as root") : @""];
     }
     UISearchController *sc = [[UISearchController alloc] initWithSearchResultsController:nil];
     sc.searchResultsUpdater = self;

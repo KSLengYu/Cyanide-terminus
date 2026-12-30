@@ -304,7 +304,7 @@ static const NSInteger kLaraHUDModeCount = sizeof(kLaraHUDModes) / sizeof(kLaraH
 {
     if (self.busy) return;
     self.busy = YES;
-    self.status = [name stringByAppendingString:@"…"];
+    self.status = [CyanideLocalized(name) stringByAppendingString:@"…"];
     [self.tableView reloadData];
     __weak typeof(self) weakSelf = self;
     settings_springboard_tool_async("Lara", work, ^(BOOL ok, NSString *message) {
@@ -546,9 +546,9 @@ static const NSInteger kLaraHUDModeCount = sizeof(kLaraHUDModes) / sizeof(kLaraH
             break;
     }
     NSMutableArray *parts = [NSMutableArray array];
-    if (self.status) [parts addObject:self.status];
-    [parts addObject:about];
-    [parts addObject:kLaraCredit];
+    if (self.status) [parts addObject:CyanideLocalized(self.status)];
+    [parts addObject:CyanideLocalized(about)];
+    [parts addObject:CyanideLocalized(kLaraCredit)];
     return [parts componentsJoinedByString:@"\n\n"];
 }
 
@@ -919,9 +919,10 @@ static const NSInteger kLaraHUDModeCount = sizeof(kLaraHUDModes) / sizeof(kLaraH
         [me.tableView reloadData];
         if (!ipa) { [sheet failWithMessage:failure]; return; }
         NSString *path = ipa;
-        NSString *summary = [NSString stringWithFormat:@"%@ is saved in Decrypted IPAs.%@%@", ipa.lastPathComponent,
-                             customBundleID.length ? [NSString stringWithFormat:@"\n\nCustom bundle ID: %@. Re-sign the IPA with a profile for that ID before installing.", customBundleID] : @"",
-                             error.length ? [@"\n\n" stringByAppendingString:error] : @""];
+        NSString *summary = [NSString stringWithFormat:@"%@%@%@",
+                             CyanideLocalized([NSString stringWithFormat:@"%@ is saved in Decrypted IPAs.", ipa.lastPathComponent]),
+                             customBundleID.length ? CyanideLocalized([NSString stringWithFormat:@"\n\nCustom bundle ID: %@. Re-sign the IPA with a profile for that ID before installing.", customBundleID]) : @"",
+                             error.length ? [@"\n\n" stringByAppendingString:CyanideLocalized(error)] : @""];
         [sheet finishWithMessage:summary onShare:^(UIViewController *presenter, UIView *source) {
             filebrowser_share_file(presenter, path, NO, nil, source, nil);
         }];

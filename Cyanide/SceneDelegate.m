@@ -665,7 +665,7 @@ static const double kQuietMinPhase = 0.35;   // a phase stays readable at least 
         self.quietStatus.text = noChange ? @"No change needed" : @"Finishing up…";
         scene_announce(self.quietTitle.text);
     } else {
-        self.quietStatus.text = [text stringByAppendingString:@"…"];
+        self.quietStatus.text = [CyanideLocalized(text) stringByAppendingString:@"…"];
         scene_announce(self.quietStatus.text);
     }
 }

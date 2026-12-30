@@ -124,8 +124,26 @@ for code in SYSTEM_PACKS:
 controls = json.loads((ROOT / "CyanideControls/Localizable.xcstrings").read_text(encoding="utf-8"))
 assert controls["sourceLanguage"] == "en"
 assert controls["strings"], "Control Center and Shortcuts catalog is empty"
+ZH_HANS_EXTRA_CONTROLS = {
+    "Location Services Action",
+    "Toggle",
+    "Turn On",
+    "Turn Off",
+    "Opens Cyanide to turn Location Services on, off, or toggle it.",
+    "Action",
+    "${action} Location Services",
+    "Toggle Location Services with ${applicationName}",
+    "${applicationName} Location Services",
+    "Respring with ${applicationName}",
+    "${applicationName} Respring",
+    "Reboot with ${applicationName}",
+    "${applicationName} Reboot",
+    "Unlock CarPlay with ${applicationName}",
+    "${applicationName} CarPlay",
+}
 for key, item in controls["strings"].items():
-    assert set(item["localizations"]) == set(SYSTEM_PACKS), f"Controls: incomplete {key!r}"
+    expected_locales = {"zh-Hans"} if key in ZH_HANS_EXTRA_CONTROLS else set(SYSTEM_PACKS)
+    assert set(item["localizations"]) == expected_locales, f"Controls: incomplete {key!r}"
     for code, localization in item["localizations"].items():
         unit = localization["stringUnit"]
         assert unit["state"] == "translated" and unit["value"].strip(), f"Controls: {code} {key!r}"

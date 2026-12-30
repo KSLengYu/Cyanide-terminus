@@ -3253,7 +3253,7 @@ static void settings_apply_heartbeat_start(NSString *label)
             g_apply_heartbeat_last = tick;
             int secs = (int)(tick - g_apply_heartbeat_since + 0.5);
             log_user("      … %s (%ds)\n", g_apply_heartbeat_label.UTF8String, secs);
-            settings_post_apply_status([NSString stringWithFormat:@"%@ (%ds)", g_apply_heartbeat_label, secs]);
+            settings_post_apply_status([NSString stringWithFormat:@"%@ (%ds)", CyanideLocalized(g_apply_heartbeat_label), secs]);
         });
         g_apply_heartbeat_timer = t;
         dispatch_resume(t);
@@ -8373,7 +8373,7 @@ static void settings_show_springboard_progress(NSString *toolName)
 static void settings_show_followup_progress(NSString *toolName)
 {
     NSString *detail = toolName.length
-        ? [NSString stringWithFormat:@"Continuing with %@…", toolName]
+        ? [NSString stringWithFormat:@"Continuing with %@…", CyanideLocalized(toolName)]
         : @"Starting the requested action…";
     settings_show_activity_progress(@"Kernel access ready", detail, 8.0);
 }
@@ -8483,11 +8483,13 @@ static void settings_run_exploit_with_log_reason(UIViewController *presenter, NS
     NSString *runButton = isTerminus ? @"Run Terminus" : @"Run Exploit";
     NSString *engine = isTerminus ? @"Terminus" : @"the exploit";
     NSString *a18Note = settings_device_is_a18_above()
-        ? @"\n\nOn A18 / M4 a run can reboot the device (about a 50/50 chance). If it does, just try again."
+        ? CyanideLocalized(@"\n\nOn A18 / M4 a run can reboot the device (about a 50/50 chance). If it does, just try again.")
         : @"";
-    NSString *message = [NSString stringWithFormat:@"%@Run %@ now? No tweaks are applied, and the log is shown while it runs. "
-                        @"It takes a minute; keep Cyanide open in the foreground.%@",
-                        reason.length ? [reason stringByAppendingString:@"\n\n"] : @"", engine, a18Note];
+    NSString *message = [NSString stringWithFormat:@"%@%@%@",
+                        reason.length ? [CyanideLocalized(reason) stringByAppendingString:@"\n\n"] : @"",
+                        CyanideLocalized([NSString stringWithFormat:@"Run %@ now? No tweaks are applied, and the log is shown while it runs. "
+                                          @"It takes a minute; keep Cyanide open in the foreground.", engine]),
+                        a18Note];
     UIAlertController *ac = [UIAlertController alertControllerWithTitle:runTitle message:message
                                                          preferredStyle:UIAlertControllerStyleAlert];
     [ac addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:^(UIAlertAction *a) {
@@ -8532,7 +8534,8 @@ void settings_ensure_explicit_krw_async(UIViewController *presenter,
                 @"%@ now? Only kernel access is acquired — no tweaks are applied. "
                 @"It takes about 30–60 seconds; keep Cyanide open in the foreground. "
                 @"A failed run can restart the device.",
-                toolName ?: @"This action", runButton];
+                toolName ? CyanideLocalized(toolName) : CyanideLocalized(@"This action"),
+                CyanideLocalized(runButton)];
             UIAlertController *ac = [UIAlertController alertControllerWithTitle:runTitle message:msg
                                                                  preferredStyle:UIAlertControllerStyleAlert];
             [ac addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:^(UIAlertAction *a) {
@@ -8593,7 +8596,7 @@ void settings_tool_needs_exploit(UIViewController *tool, UITableView *tableView,
                                  void (^retry)(void))
 {
     (void)tableView;
-    NSString *reason = [NSString stringWithFormat:@"%@ needs kernel access, and there is no saved session.", toolName];
+    NSString *reason = [NSString stringWithFormat:@"%@ needs kernel access, and there is no saved session.", CyanideLocalized(toolName)];
     void (^again)(void) = [retry copy];
     void (^done)(BOOL) = ^(BOOL ready) { if (ready && again) again(); };
     settings_offer_exploit_popup(tool, reason, toolName, done, 10);
@@ -9737,8 +9740,11 @@ static NSString *settings_location_sim_mode_summary(NSUserDefaults *d)
         ? @"Mode: Target simulation started"
         : @"Mode: Real location requested";
     NSString *note = simulationStarted ? @"\nUse Restore Real Location to stop it." : @"";
-    return [NSString stringWithFormat:@"%@%@\nTarget: %@", simulation, note,
-            settings_location_sim_target_summary(d)];
+    return [NSString stringWithFormat:@"%@%@\n%@%@",
+            CyanideLocalized(simulation),
+            note.length ? CyanideLocalized(note) : @"",
+            CyanideLocalized(@"Target: "),
+            CyanideLocalized(settings_location_sim_target_summary(d))];
 }
 
 static BOOL settings_apply_location_sim_from_defaults_locked(NSUserDefaults *d)
@@ -12119,8 +12125,10 @@ static void settings_run_actions_internal(BOOL pendingOnly, NSSet<NSString *> *r
             runSucceeded = YES;
             if (runWarnings.count) {
                 runPartial = YES;
-                runCompletionMessage = [NSString stringWithFormat:@"Finished with warnings. Did not apply: %@.",
-                                        [runWarnings componentsJoinedByString:@", "]];
+                NSMutableArray<NSString *> *locWarnings = [NSMutableArray arrayWithCapacity:runWarnings.count];
+                for (NSString *w in runWarnings) [locWarnings addObject:CyanideLocalized(w)];
+                runCompletionMessage = CyanideLocalized([NSString stringWithFormat:@"Finished with warnings. Did not apply: %@.",
+                                        [locWarnings componentsJoinedByString:@", "]]);
             } else {
                 runCompletionMessage = @"Done. All requested changes finished.";
             }
@@ -13209,9 +13217,9 @@ static NSString *pm_chip_name(NSString *machine) {
 
     for (NSNumber *opt in options) {
         double seconds = opt.doubleValue;
-        NSString *title = (seconds <= 0) ? @"Off"
+        NSString *title = CyanideLocalized((seconds <= 0) ? @"Off"
                                          : [NSString stringWithFormat:@"Every %d second%@", (int)seconds,
-                                            ((int)seconds == 1) ? @"" : @"s"];
+                                            ((int)seconds == 1) ? @"" : @"s"]);
         if (seconds == current) title = [title stringByAppendingString:@" ✓"];
         [ac addAction:[UIAlertAction actionWithTitle:title
                                                style:UIAlertActionStyleDefault
@@ -13602,8 +13610,8 @@ static NSString *pm_chip_name(NSString *machine) {
     // One incomplete pass is a normal hiccup; two in a row means the list on
     // screen is going stale -- say so instead of freezing silently.
     if (self.pmIncompletePasses >= 2)
-        self.navigationItem.prompt = [self.navigationItem.prompt
-            stringByAppendingString:@" · not updating (kernel reads failing)"];
+        self.navigationItem.prompt = [CyanideLocalized(self.navigationItem.prompt)
+            stringByAppendingString:CyanideLocalized(@" · not updating (kernel reads failing)")];
     [self.tableView reloadData];
 }
 
@@ -14928,7 +14936,7 @@ static NSArray<NSDictionary *> *pm_local_root_list(NSString *path, BOOL *incompl
         log_user("[FILES] root-token opendir %s failed errno=%d\n", path.fileSystemRepresentation, err);
         NSString *text = pm_local_errno_text("opendir", err);
         if (err == EACCES || err == EPERM)
-            text = [text stringByAppendingString:@" (sandbox is lifted; Unix owner permissions still block uid mobile)"];
+            text = [CyanideLocalized(text) stringByAppendingString:CyanideLocalized(@" (sandbox is lifted; Unix owner permissions still block uid mobile)")];
         if (errorOut) *errorOut = text;
         return nil;
     }
@@ -16488,7 +16496,7 @@ static NSString * const kGlassChoicePrefix = @"GlassChoice.";
             NSString *message = [NSString stringWithFormat:
                 @"OTA Updates edits launchd's disabled.plist and needs kernel access, and there is no active session.\n\n"
                 @"%@ now? Only kernel access is acquired — no tweaks are applied. It can take a minute, and a failed run can restart the device.",
-                exploitButton];
+                CyanideLocalized(exploitButton)];
             UIAlertController *ac = [UIAlertController alertControllerWithTitle:exploitTitle
                                                                         message:message
                                                                  preferredStyle:UIAlertControllerStyleAlert];
@@ -16627,25 +16635,25 @@ static NSString * const kGlassChoicePrefix = @"GlassChoice.";
             message = refusal;
         } else if (!ok || !badgeHandled) {
             NSMutableString *text = [NSMutableString string];
-            if (!ok) [text appendString:error ?: @"The update message couldn't be removed."];
+            if (!ok) [text appendString:CyanideLocalized(error ?: @"The update message couldn't be removed.")];
             if (!badgeHandled) {
                 if (text.length) [text appendString:@" "];
-                [text appendString:badgeError ?: @"The Settings badge setting couldn't be cleared."];
+                [text appendString:CyanideLocalized(badgeError ?: @"The Settings badge setting couldn't be cleared.")];
             }
-            message = text.length ? text : @"The update notice couldn't be removed. Check the log.";
+            message = text.length ? text : CyanideLocalized(@"The update notice couldn't be removed. Check the log.");
         } else {
             NSMutableString *text = [NSMutableString string];
             if (result.updateFollowUpsSeen > 0) {
-                [text appendFormat:@"Removed %d update message%s from Settings. ",
-                 result.updateFollowUpsCleared, result.updateFollowUpsCleared == 1 ? "" : "s"];
+                [text appendString:CyanideLocalized([NSString stringWithFormat:@"Removed %d update message%s from Settings. ",
+                 result.updateFollowUpsCleared, result.updateFollowUpsCleared == 1 ? "" : "s"])];
             }
             if (result.iconBadgeWasSet && result.iconBadgeCleared)
-                [text appendString:@"The Settings icon badge was cleared. "];
+                [text appendString:CyanideLocalized(@"The Settings icon badge was cleared. ")];
             else if (badgeWasSetBefore && badgeHandled)
-                [text appendString:@"The Settings badge setting was cleared. "];
+                [text appendString:CyanideLocalized(@"The Settings badge setting was cleared. ")];
             if (result.updateFollowUpsSeen > 0)
-                [text appendString:@"Open Settings again to see the change."];
-            message = text.length ? text : @"The update notice is clear.";
+                [text appendString:CyanideLocalized(@"Open Settings again to see the change.")];
+            message = text.length ? text : CyanideLocalized(@"The update notice is clear.");
         }
 
         dispatch_async(dispatch_get_main_queue(), ^{
@@ -16694,11 +16702,12 @@ static NSString * const kGlassChoicePrefix = @"GlassChoice.";
             else message = user == CYUpdateBlockAudience
                 ? @"Updates are blocked. This works from the next restart on."
                 : @"Only the update addresses are blocked, which isn't enough on iOS 27. Tap Block Updates.";
+            message = CyanideLocalized(message);
             if (services > 0 && !unreadable)
-                message = [message stringByAppendingString:@"\n\nAn earlier Cyanide version also listed update services as off. "
-                                                           @"iOS ignores that here. Allow Updates Again removes it."];
+                message = [message stringByAppendingString:CyanideLocalized(@"\n\nAn earlier Cyanide version also listed update services as off. "
+                                                           @"iOS ignores that here. Allow Updates Again removes it.")];
             if (others.length)
-                message = [message stringByAppendingFormat:@"\n\nUpdate settings not made by Cyanide, for example by a beta profile or another update blocker:%@", others];
+                message = [message stringByAppendingString:CyanideLocalized([NSString stringWithFormat:@"\n\nUpdate settings not made by Cyanide, for example by a beta profile or another update blocker:%@", others])];
             settings_simple_alert(self, @"OTA Updates", message);
         });
     });
@@ -16844,7 +16853,7 @@ static NSUInteger settings_tab_index_for_title(UITabBarController *tab, NSString
     UIImageSymbolConfiguration *cfg = [UIImageSymbolConfiguration configurationWithPointSize:17.0 weight:UIImageSymbolWeightSemibold];
     UIImage *chevron = [UIImage systemImageNamed:@"chevron.backward" withConfiguration:cfg];
     [btn setImage:chevron forState:UIControlStateNormal];
-    [btn setTitle:[@" " stringByAppendingString:label] forState:UIControlStateNormal];
+    [btn setTitle:[@" " stringByAppendingString:CyanideLocalized(label)] forState:UIControlStateNormal];
     btn.titleLabel.font = [UIFont systemFontOfSize:17.0 weight:UIFontWeightRegular];
     btn.tintColor = settings_cell_tint_color(self.view);
     btn.contentEdgeInsets = UIEdgeInsetsMake(0, 0, 0, 4);
@@ -17671,10 +17680,11 @@ static const NSInteger kPasscodePreviewRow = 1;
         @"kind": @"info",
         @"title": @"Selected Style",
         @"subtitle": theme
-            ? [NSString stringWithFormat:@"%@ · %lu/10 digits · %@",
+            ? [NSString stringWithFormat:@"%@ · %lu/10 %@ · %@",
                                        settings_passcode_selected_theme_display_name(),
                                        (unsigned long)presentDigits.count,
-                                       stateText]
+                                       CyanideLocalized(@"digits"),
+                                       CyanideLocalized(stateText)]
             : @"None selected. Import a style below, or tap a key in the preview.",
     }];
 
@@ -19133,11 +19143,13 @@ static NSString *settings_bundle_row_unavailable(NSDictionary *row)
                                          digits:(NSUInteger)digits
                                       remaining:(NSInteger)remaining
 {
-    NSString *warning = [NSString stringWithFormat:
+    NSString *warning = CyanideLocalized([NSString stringWithFormat:
         @"This erases %lu saved original(s) covering %lu digit(s). Restore Original Digits will not be able to put the stock keypad art back afterwards — use Export Originals first if you want to keep a copy.",
-        (unsigned long)backups, (unsigned long)digits];
+        (unsigned long)backups, (unsigned long)digits]);
     if (remaining <= 0) return warning;
-    return [NSString stringWithFormat:@"Delete becomes available in %lds…\n\n%@", (long)remaining, warning];
+    return [NSString stringWithFormat:@"%@\n\n%@",
+            CyanideLocalized([NSString stringWithFormat:@"Delete becomes available in %lds…", (long)remaining]),
+            warning];
 }
 
 - (void)presentPasscodeBackupDeletion
@@ -19316,25 +19328,25 @@ static NSString *settings_bundle_row_unavailable(NSDictionary *row)
                     (unsigned long)skipped];
             } else {
                 NSMutableArray<NSString *> *parts = [NSMutableArray array];
-                [parts addObject:[NSString stringWithFormat:@"Imported %lu original(s).", (unsigned long)added]];
+                [parts addObject:CyanideLocalized([NSString stringWithFormat:@"Imported %lu original(s).", (unsigned long)added])];
                 if (skipped > 0) {
-                    [parts addObject:[NSString stringWithFormat:@"%lu were already present and were kept.",
-                                                                (unsigned long)skipped]];
+                    [parts addObject:CyanideLocalized([NSString stringWithFormat:@"%lu were already present and were kept.",
+                                                                (unsigned long)skipped])];
                 }
                 if (failed > 0) {
-                    [parts addObject:[NSString stringWithFormat:@"%lu could not be copied or verified.",
-                                                                (unsigned long)failed]];
+                    [parts addObject:CyanideLocalized([NSString stringWithFormat:@"%lu could not be copied or verified.",
+                                                                (unsigned long)failed])];
                 }
                 if (unusable > 0) {
-                    [parts addObject:[NSString stringWithFormat:
+                    [parts addObject:CyanideLocalized([NSString stringWithFormat:
                         @"%lu cannot be matched to keypad files, so Restore Original Digits can't write them back.",
-                        (unsigned long)unusable]];
+                        (unsigned long)unusable])];
                 }
                 if (unzipFailures.count > 0) {
-                    [parts addObject:[NSString stringWithFormat:@"%lu archive(s) could not be opened.",
-                                                                (unsigned long)unzipFailures.count]];
+                    [parts addObject:CyanideLocalized([NSString stringWithFormat:@"%lu archive(s) could not be opened.",
+                                                                (unsigned long)unzipFailures.count])];
                 }
-                [parts addObject:@"Tap Restore Original Digits to write the imported originals back."];
+                [parts addObject:CyanideLocalized(@"Tap Restore Original Digits to write the imported originals back.")];
                 message = [parts componentsJoinedByString:@"\n\n"];
             }
 
@@ -19447,15 +19459,16 @@ static NSString *settings_bundle_row_unavailable(NSDictionary *row)
         ? @"Applies the selected digits to the Lock Screen keypad and verifies every write.\n\nLock and unlock (or respring) afterwards to see the change."
         : @"Writes the saved originals back over the keypad art and verifies each restore.";
 
+    message = CyanideLocalized(message);
     if (apply && settings_passcode_theme_backup_count() == 0 &&
         settings_passcode_originals_were_discarded()) {
-        message = [message stringByAppendingString:
-            @"\n\nWarning: the saved originals were deleted, so the keypad art on this device cannot be proven to be the stock art. Apply saves whatever is there now as the \"original\", so Restore brings that back instead of the factory art."];
+        message = [message stringByAppendingString:CyanideLocalized(
+            @"\n\nWarning: the saved originals were deleted, so the keypad art on this device cannot be proven to be the stock art. Apply saves whatever is there now as the \"original\", so Restore brings that back instead of the factory art.")];
     }
 
     if (!file_access_applies() && !settings_krw_available_without_exploit()) {
-        message = [message stringByAppendingString:
-            @"\n\nKernel access is not active yet: Cyanide runs the chain first, so this takes noticeably longer."];
+        message = [message stringByAppendingString:CyanideLocalized(
+            @"\n\nKernel access is not active yet: Cyanide runs the chain first, so this takes noticeably longer.")];
     }
 
     UIAlertController *confirm = [UIAlertController alertControllerWithTitle:title
@@ -21940,11 +21953,10 @@ void cyanide_present_contact(UIViewController *host)
     double current = settings_number_row_current_value(row, d);
     NSString *minText = settings_number_row_value_string(row, [row[@"min"] doubleValue], YES);
     NSString *maxText = settings_number_row_value_string(row, [row[@"max"] doubleValue], YES);
-    NSString *message = [NSString stringWithFormat:@"Enter %@ to %@.%@%@",
-                         minText,
-                         maxText,
-                         [row[@"subtitle"] length] > 0 ? @"\n\n" : @"",
-                         row[@"subtitle"] ?: @""];
+    NSString *rangeText = CyanideLocalized([NSString stringWithFormat:@"Enter %@ to %@.", minText, maxText]);
+    NSString *message = [row[@"subtitle"] length] > 0
+        ? [NSString stringWithFormat:@"%@\n\n%@", rangeText, CyanideLocalized(row[@"subtitle"])]
+        : rangeText;
 
     UIAlertController *ac = [UIAlertController
         alertControllerWithTitle:row[@"title"]

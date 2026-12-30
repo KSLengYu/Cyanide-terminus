@@ -125,7 +125,7 @@ static const MGModel kMGModels[] = {
 {
     if (self.busy) return;
     self.busy = YES;
-    self.status = [name stringByAppendingString:@"…"];
+    self.status = [CyanideLocalized(name) stringByAppendingString:@"…"];
     [self.tableView reloadData];
     __weak typeof(self) weakSelf = self;
     settings_kernel_file_tool_async("MobileGestalt", NO, work, ^(BOOL ok, NSString *message) {
@@ -241,11 +241,11 @@ static const MGModel kMGModels[] = {
 {
     NSMutableArray *parts = [NSMutableArray array];
     if (section == 0) {
-        if (self.status) [parts addObject:self.status];
-        else if (self.dirty) [parts addObject:@"Changes are not saved yet. Tap Apply Changes."];
-        [parts addObject:@"Changes what iOS believes this device can do, by editing the MobileGestalt cache. A wrong value can break features or, in rare cases, stop the device from starting until it is restored. Every write is backed up (Documents/MobileGestalt), and Restore Original undoes everything."];
+        if (self.status) [parts addObject:CyanideLocalized(self.status)];
+        else if (self.dirty) [parts addObject:CyanideLocalized(@"Changes are not saved yet. Tap Apply Changes.")];
+        [parts addObject:CyanideLocalized(@"Changes what iOS believes this device can do, by editing the MobileGestalt cache. A wrong value can break features or, in rare cases, stop the device from starting until it is restored. Every write is backed up (Documents/MobileGestalt), and Restore Original undoes everything.")];
     }
-    if (section == [self numberOfSectionsInTableView:tableView] - 1) [parts addObject:kMGCredit];
+    if (section == [self numberOfSectionsInTableView:tableView] - 1) [parts addObject:CyanideLocalized(kMGCredit)];
     return parts.count ? [parts componentsJoinedByString:@"\n\n"] : nil;
 }
 
@@ -305,7 +305,7 @@ static const MGModel kMGModels[] = {
             c.image = [UIImage systemImageNamed:@"theatermasks"];
             NSString *type = mg_product_type(self.mg);
             c.secondaryText = [type isEqualToString:mg_original_product_type()]
-                ? CyanideLocalized([NSString stringWithFormat:@"Original (%@)", type]) : [self modelTitle:type];
+                ? CyanideLocalized([NSString stringWithFormat:@"Original (%@)", type]) : CyanideLocalized([self modelTitle:type]);
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             break;
         }
@@ -550,7 +550,7 @@ static const MGModel kMGModels[] = {
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section
 {
     return [NSString stringWithFormat:@"%lu keys in CacheExtra. Long-press a row to copy it. %@",
-            (unsigned long)_keys.count, kMGCredit];
+            (unsigned long)_keys.count, CyanideLocalized(kMGCredit)];
 }
 
 - (NSString *)describe:(id)value
