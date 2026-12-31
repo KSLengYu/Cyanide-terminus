@@ -205,7 +205,7 @@
     NSMutableParagraphStyle *para = [[NSMutableParagraphStyle alloc] init];
     para.lineSpacing = 3.0;
     para.paragraphSpacing = 10.0;
-    _body.attributedText = [[NSAttributedString alloc] initWithString:CyanideLocalized(text) attributes:@{
+    _body.attributedText = [[NSAttributedString alloc] initWithString:text attributes:@{
         NSFontAttributeName: [UIFont preferredFontForTextStyle:UIFontTextStyleBody],
         NSForegroundColorAttributeName: UIColor.labelColor,
         NSParagraphStyleAttributeName: para,
@@ -602,7 +602,7 @@ static NSString * const kFooterID      = @"DocsFooter";
     if (isCode) {
         [cell configureCodeWithText:text filename:row[@"filename"]];
     } else {
-        [cell configureProseWithText:text];
+        [cell configureProseWithText:CyanideLocalized(text)];
     }
     return cell;
 }

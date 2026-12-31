@@ -1,66 +1,6 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "${action} Location Services": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${action}定位服务"
-          }
-        }
-      }
-    },
-    "${applicationName} CarPlay": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName} CarPlay"
-          }
-        }
-      }
-    },
-    "${applicationName} Location Services": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName} 定位服务"
-          }
-        }
-      }
-    },
-    "${applicationName} Reboot": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName} 重启"
-          }
-        }
-      }
-    },
-    "${applicationName} Respring": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName} 注销主屏幕"
-          }
-        }
-      }
-    },
-    "Action": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "操作"
-          }
-        }
-      }
-    },
     "Cancelled.": {
       "localizations": {
         "ar": {
@@ -166,7 +106,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "CarPlay"
+            "value": "CarPlay 车载"
           }
         },
         "es": {
@@ -320,7 +260,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "CarPlay 用时比预期更长。"
+            "value": "CarPlay 车载的响应时间比预期长。"
           }
         }
       }
@@ -342,7 +282,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "无需 Siri 的 CarPlay"
+            "value": "无需 Siri 使用 CarPlay 车载"
           }
         },
         "es": {
@@ -496,7 +436,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cyanide 无法接收此请求。"
+            "value": "Cyanide 无法处理此请求。"
           }
         }
       }
@@ -518,7 +458,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "允许在当前连接中关闭 Siri 时启动 CarPlay。"
+            "value": "关闭 Siri 时也能启动 CarPlay 车载，仅对当前连接有效。"
           }
         },
         "es": {
@@ -677,104 +617,6 @@
         }
       }
     },
-    "Location Services Action": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "定位服务操作"
-          }
-        }
-      }
-    },
-    "Location Services On": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ortungsdienste aktiviert"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Service de localisation activé"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "定位服务已开启"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Localización activada"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Localizzazione attiva"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "位置情報サービスはオンです"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "위치 서비스 켜짐"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usługi lokalizacji włączone"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Serviços de Localização ativados"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Службы геолокации включены"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เปิดบริการหาตำแหน่งที่ตั้งแล้ว"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Konum Servisleri açık"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dịch vụ định vị đã bật"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "خدمات الموقع قيد التشغيل"
-          }
-        }
-      }
-    },
     "Location Services is taking longer than expected.": {
       "localizations": {
         "ar": {
@@ -858,7 +700,95 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "定位服务用时比预期更长。"
+            "value": "定位服务的响应时间比预期长。"
+          }
+        }
+      }
+    },
+    "Location Services On": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ortungsdienste aktiviert"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service de localisation activé"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启定位服务"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Localización activada"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Localizzazione attiva"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置情報サービスはオンです"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "위치 서비스 켜짐"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usługi lokalizacji włączone"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serviços de Localização ativados"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Службы геолокации включены"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิดบริการหาตำแหน่งที่ตั้งแล้ว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konum Servisleri açık"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dịch vụ định vị đã bật"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خدمات الموقع قيد التشغيل"
           }
         }
       }
@@ -1058,7 +988,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开 Cyanide，以便在当前连接中关闭 Siri 时启动 CarPlay。"
+            "value": "打开 Cyanide，让 CarPlay 车载在 Siri 关闭时也能启动，仅对当前连接有效。"
           }
         },
         "es": {
@@ -1146,7 +1076,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开 Cyanide 以重新启动设备。需要先前运行 Cyanide 时获得的内核访问权限。"
+            "value": "打开 Cyanide 并重启设备。需要此前运行 Cyanide 时获得的内核访问权限。"
           }
         },
         "es": {
@@ -1234,7 +1164,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开 Cyanide 以重新启动 SpringBoard。运行中的插件会先停止。"
+            "value": "打开 Cyanide 并重新启动 SpringBoard。实时插件会先停止。"
           }
         },
         "es": {
@@ -1322,7 +1252,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开 Cyanide 以开启或关闭定位服务。"
+            "value": "打开 Cyanide 并开启或关闭定位服务。"
           }
         },
         "es": {
@@ -1389,16 +1319,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "يفتح Cyanide لتشغيل خدمات الموقع أو إيقافها."
-          }
-        }
-      }
-    },
-    "Opens Cyanide to turn Location Services on, off, or toggle it.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打开 Cyanide 以开启、关闭或切换定位服务。"
           }
         }
       }
@@ -1491,16 +1411,6 @@
         }
       }
     },
-    "Reboot with ${applicationName}": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "用 ${applicationName} 重启"
-          }
-        }
-      }
-    },
     "Reboots the device through Cyanide. Needs kernel access from an earlier run.": {
       "localizations": {
         "de": {
@@ -1518,7 +1428,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "通过 Cyanide 重新启动设备。需要先前运行时获得的内核访问权限。"
+            "value": "通过 Cyanide 重启设备。需要此前运行时获得的内核访问权限。"
           }
         },
         "es": {
@@ -1606,7 +1516,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "注销主屏幕"
+            "value": "注销"
           }
         },
         "es": {
@@ -1673,16 +1583,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "إعادة تشغيل SpringBoard"
-          }
-        }
-      }
-    },
-    "Respring with ${applicationName}": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "用 ${applicationName} 注销主屏幕"
           }
         }
       }
@@ -1946,7 +1846,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "重启用时比预期更长。"
+            "value": "重启所需的时间比预期长。"
           }
         }
       }
@@ -2034,47 +1934,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "注销主屏幕用时比预期更长。"
-          }
-        }
-      }
-    },
-    "Toggle": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "切换"
-          }
-        }
-      }
-    },
-    "Toggle Location Services with ${applicationName}": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "用 ${applicationName} 切换定位服务"
-          }
-        }
-      }
-    },
-    "Turn Off": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "关闭"
-          }
-        }
-      }
-    },
-    "Turn On": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开启"
+            "value": "注销所需的时间比预期长。"
           }
         }
       }
@@ -2167,12 +2027,72 @@
         }
       }
     },
-    "Unlock CarPlay with ${applicationName}": {
+    "Location Services Action": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "用 ${applicationName} 解锁 CarPlay"
+            "value": "定位服务操作"
+          }
+        }
+      }
+    },
+    "Toggle": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换"
+          }
+        }
+      }
+    },
+    "Turn On": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启"
+          }
+        }
+      }
+    },
+    "Turn Off": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭"
+          }
+        }
+      }
+    },
+    "Action": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "操作"
+          }
+        }
+      }
+    },
+    "${action} Location Services": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${action}定位服务"
+          }
+        }
+      }
+    },
+    "Opens Cyanide to turn Location Services on, off, or toggle it.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 Cyanide 并开启、关闭或切换定位服务。"
           }
         }
       }

@@ -4,8 +4,8 @@
 //
 
 #import "DaemonsViewController.h"
-#import "Localization/CyanideLanguage.h"
 #import "SettingsViewController.h"
+#import "Localization/CyanideLanguage.h"
 #import "tweaks/daemon_catalog.h"
 #import "kexploit/persistence.h"
 #import "installer/MainTabBarController.h"
@@ -116,7 +116,6 @@ static void daemons_invalidate_snapshot(NSDictionary * __strong *disabled,
 // Switch changes not saved yet: label -> @YES (disable) / @NO (enable), only
 // where that differs from disabled.plist. Written on Save.
 @property (nonatomic, strong) NSMutableDictionary<NSString *, NSNumber *> *staged;
-@property (nonatomic, copy) NSString *status;          // shown while not loaded / on error
 @property (nonatomic, assign) BOOL busy;
 @property (nonatomic, assign) BOOL snapshotValid;
 // A read collided with another action. Reload automatically when it ends.
@@ -141,11 +140,24 @@ static void daemons_invalidate_snapshot(NSDictionary * __strong *disabled,
 
 @implementation DaemonGroupViewController
 
+- (NSString *)warning
+{
+    NSMutableArray<NSString *> *parts = [NSMutableArray array];
+    if (self.group.caution) [parts addObject:CyanideLocalized(self.group.caution)];
+    NSArray<NSString *> *forced = daemons_force_enabled_labels(self.group);
+    if (forced.count)
+        [parts addObject:[NSString stringWithFormat:
+            CyanideLocalized(@"This iOS version force-enables %@: launchd starts them even when disabled.plist lists them. "
+            @"They cannot be turned off and are not offered here."),
+            [forced componentsJoinedByString:@", "]]];
+    return [parts componentsJoinedByString:@"\n"];
+}
+
 - (void)viewDidLoad
 {
     [super viewDidLoad];
+    CYShowNotice(self.tableView, [self warning]);
     self.title = self.group.title;
-    self.navigationItem.largeTitleDisplayMode = UINavigationItemLargeTitleDisplayModeNever;
 }
 
 - (void)viewWillAppear:(BOOL)animated
@@ -167,16 +179,7 @@ static void daemons_invalidate_snapshot(NSDictionary * __strong *disabled,
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section
 {
-    NSString *s = CyanideLocalized(self.group.summary);
-    if (self.group.caution) s = [s stringByAppendingFormat:@"\n\n⚠️ %@", CyanideLocalized(self.group.caution)];
-    NSArray<NSString *> *forced = daemons_force_enabled_labels(self.group);
-    if (forced.count) {
-        s = [s stringByAppendingString:CyanideLocalized([NSString stringWithFormat:
-            @"\n\n⚠️ This iOS version force-enables %@: launchd starts them even when disabled.plist lists them. "
-            @"They cannot be turned off and are not offered here.",
-            [forced componentsJoinedByString:@", "]])];
-    }
-    return [s stringByAppendingString:CyanideLocalized(@"\n\nSwitched on means the daemon may run. Changes are written when you tap Save and take effect after a restart. "
+    return [CyanideLocalized(self.group.summary) stringByAppendingString:CyanideLocalized(@"\n\nSwitched on means the daemon may run. Changes are written when you tap Save and take effect after a restart. "
                                       @"Most daemons only run while something needs them, so “not running” doesn't mean disabled. "
                                       @"Pull down on the list to refresh.")];
 }
@@ -232,7 +235,6 @@ static void daemons_invalidate_snapshot(NSDictionary * __strong *disabled,
 {
     [super viewDidLoad];
     self.title = @"Daemon Manager";
-    self.navigationItem.largeTitleDisplayMode = UINavigationItemLargeTitleDisplayModeAlways;
     self.staged = [NSMutableDictionary dictionary];
     self.navigationItem.rightBarButtonItem =
         [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemSave
@@ -375,16 +377,16 @@ static void daemons_invalidate_snapshot(NSDictionary * __strong *disabled,
     BOOL off = [self isLabelDisabled:label];
     // One process for several jobs: which job runs it is unknown.
     if (shared != nil)
-        return pid != nil ? CyanideLocalized([NSString stringWithFormat:@"%@ · Running · PID %@ · shared by %@ jobs", name, pid, shared])
-                          : CyanideLocalized([NSString stringWithFormat:@"%@ · Not running · shared by %@ jobs", name, shared]);
+        return pid != nil ? [NSString stringWithFormat:CyanideLocalized(@"%@ · Running · PID %@ · shared by %@ jobs"), name, pid, shared]
+                          : [NSString stringWithFormat:CyanideLocalized(@"%@ · Not running · shared by %@ jobs"), name, shared];
     BOOL changed = [daemons_changed_this_boot() containsObject:label];
     if (pid != nil && off && changed)
-        return CyanideLocalized([NSString stringWithFormat:@"%@ · Running · PID %@ · stops after restart", name, pid]);
+        return [NSString stringWithFormat:CyanideLocalized(@"%@ · Running · PID %@ · stops after restart"), name, pid];
     if (pid != nil && off) {
         *warning = YES;
-        return CyanideLocalized([NSString stringWithFormat:@"%@ · Running · PID %@ · still running although disabled", name, pid]);
+        return [NSString stringWithFormat:CyanideLocalized(@"%@ · Running · PID %@ · still running although disabled"), name, pid];
     }
-    if (pid != nil) return CyanideLocalized([NSString stringWithFormat:@"%@ · Running · PID %@", name, pid]);
+    if (pid != nil) return [NSString stringWithFormat:CyanideLocalized(@"%@ · Running · PID %@"), name, pid];
     if (off) return [name stringByAppendingString:CyanideLocalized(@" · Not running")];
     if (changed) return [name stringByAppendingString:CyanideLocalized(@" · Not running · can start again after restart")];
     return [name stringByAppendingString:CyanideLocalized(@" · Not running (starts when needed)")];
@@ -439,11 +441,11 @@ static void daemons_invalidate_snapshot(NSDictionary * __strong *disabled,
             me.actionWaitAttempts = 0;
             NSDictionary *failedDisabled = me.disabled;
             NSDictionary *failedRunning = me.running;
-            NSString *failureStatus = me.status;
+            NSString *failureStatus = nil;
             daemons_invalidate_snapshot(&failedDisabled, &failedRunning, me.staged, &failureStatus, message);
             me.disabled = failedDisabled;
             me.running = failedRunning;
-            me.status = failureStatus;
+            me.problem = failureStatus;
             me.snapshotValid = NO;
         }
         [me refreshUI];
@@ -467,7 +469,7 @@ static void daemons_invalidate_snapshot(NSDictionary * __strong *disabled,
     if (!self.viewIfLoaded.window) return;   // viewWillAppear resumes the wait
     if (self.actionWaitAttempts >= kDaemonsBusyRetryLimit) {
         self.waitingForAction = NO;
-        self.status = @"Another action is still running. Pull down to refresh when it has finished.";
+        self.problem = @"Another action is still running. Pull down to refresh when it has finished.";
         [self refreshUI];
         return;
     }
@@ -525,7 +527,7 @@ static void daemons_invalidate_snapshot(NSDictionary * __strong *disabled,
     if (off) [parts addObject:CyanideLocalized([NSString stringWithFormat:@"%lu daemon%@ will be disabled", (unsigned long)off, off == 1 ? @"" : @"s"])];
     if (on) [parts addObject:CyanideLocalized([NSString stringWithFormat:@"%lu will be enabled", (unsigned long)on])];
     NSString *message = [[parts componentsJoinedByString:@", "] stringByAppendingString:CyanideLocalized(@" after the next restart.")];
-    if (cautions.count) message = [message stringByAppendingFormat:@"\n\n⚠️ %@", [cautions componentsJoinedByString:@"\n\n⚠️ "]];
+    if (cautions.count) message = [message stringByAppendingFormat:@"\n\n%@", [cautions componentsJoinedByString:@"\n\n"]];
     UIAlertController *ac = [UIAlertController alertControllerWithTitle:@"Save Changes?" message:message
                                                          preferredStyle:UIAlertControllerStyleAlert];
     [ac addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
@@ -568,7 +570,7 @@ static void daemons_invalidate_snapshot(NSDictionary * __strong *disabled,
 - (void)handleFailure:(NSString *)message retry:(void (^)(void))retry from:(UIViewController *)presenter
 {
     if ([message isEqualToString:kSettingsFullExploitRequiredMessage]) {
-        if (!self.disabled) self.status = kSettingsNoKernelAccessHint;
+        if (!self.disabled) self.problem = kSettingsNoKernelAccessHint;
         [self refreshUI];
         UIViewController *owner = presenter ?: self;
         settings_ensure_explicit_krw_async(owner, @"Daemon Manager", ^(BOOL ready) {
@@ -639,29 +641,26 @@ static void daemons_invalidate_snapshot(NSDictionary * __strong *disabled,
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
-    return (NSInteger)[self groupsInSection:section].count + (section == 1 ? 1 : 0);
+    return (NSInteger)[self groupsInSection:section].count + (section == 1 ? 2 : 0);   // the switch, and the warning at the end
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section
 {
-    if (section == 1) return @"Advanced";
-    if (self.status) return self.status;
+    if (section == 1) return CyanideLocalized(@"Advanced");
+    if (self.status) return CyanideLocalized(self.status);
     if (self.staged.count)
-        return [NSString stringWithFormat:@"%lu unsaved change%@ — tap Save to apply", (unsigned long)self.staged.count,
-                self.staged.count == 1 ? @"" : @"s"];
-    return daemons_restart_pending() ? @"Restart the device to apply your changes" : nil;
+        return CyanideLocalized([NSString stringWithFormat:@"%lu unsaved change%@ — tap Save to apply", (unsigned long)self.staged.count,
+                self.staged.count == 1 ? @"" : @"s"]);
+    return daemons_restart_pending() ? CyanideLocalized(@"Restart the device to apply your changes") : nil;
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section
 {
     if (section == 0)
-        return @"Switched on means the service may run. Tap Save to write your changes to launchd's disabled.plist; "
+        return CyanideLocalized(@"Switched on means the service may run. Tap Save to write your changes to launchd's disabled.plist; "
                @"they take effect after the next restart. If something you need stops working, switch it back on, "
-               @"save and restart.";
-    return @"Services other parts of iOS rely on. Disabling them is more likely to cause problems.\n\n"
-           @"⚠️ Disabling system daemons is at your own risk. If iOS can't finish starting, only a restore "
-           @"fixes it: it erases the device unless you have a backup and installs the newest iOS, which Cyanide "
-           @"most likely doesn't support. Change one thing at a time.";
+               @"save and restart.");
+    return CyanideLocalized(@"Services other parts of iOS rely on. Disabling them is more likely to cause problems.");
 }
 
 - (UITableViewCell *)advancedSwitchCell
@@ -708,9 +707,13 @@ static void daemons_invalidate_snapshot(NSDictionary * __strong *disabled,
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
     if (indexPath.section == 1 && indexPath.row == 0) return [self advancedSwitchCell];
+    CYDaemonGroup *g = [self groupAtIndexPath:indexPath];
+    if (!g)
+        return CYNoticeCell(CyanideLocalized(@"Disabling system daemons is at your own risk. If iOS can't finish starting, only a restore "
+            @"fixes it: it erases the device unless you have a backup and installs the newest iOS, which Cyanide "
+            @"most likely doesn't support. Change one thing at a time."));
     UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"group"];
     if (!cell) cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"group"];
-    CYDaemonGroup *g = [self groupAtIndexPath:indexPath];
     NSArray<NSString *> *offered = daemons_offered_labels(g);
     NSArray<NSString *> *forced = daemons_force_enabled_labels(g);
     NSUInteger off = 0, unsaved = 0;
@@ -733,29 +736,27 @@ static void daemons_invalidate_snapshot(NSDictionary * __strong *disabled,
     }
     NSMutableArray *facts = [NSMutableArray array];
     if (off > 0 && off < g.labels.count)
-        [facts addObject:[NSString stringWithFormat:@"%lu of %lu disabled", (unsigned long)off, (unsigned long)g.labels.count]];
+        [facts addObject:CyanideLocalized([NSString stringWithFormat:@"%lu of %lu disabled", (unsigned long)off, (unsigned long)g.labels.count])];
     BOOL hasLegacy = NO;
     for (NSString *label in g.labels) hasLegacy |= daemon_catalog_is_legacy_label(label);
     if (hasLegacy) {
-        [facts addObject:@"legacy disabled entries; job presence not checked"];
+        [facts addObject:CyanideLocalized(@"legacy disabled entries; job presence not checked")];
     } else {
         BOOL allMissing = self.running != nil;
         for (NSString *label in g.labels) allMissing &= [self isLabelMissing:label];
         if (allMissing)
-            [facts addObject:@"not a job on this iOS version"];
+            [facts addObject:CyanideLocalized(@"not a job on this iOS version")];
         else if (self.running && ![self.running[g.labels.firstObject][@"unknown"] boolValue])
-            [facts addObject:running ? [NSString stringWithFormat:@"%lu running", (unsigned long)running] : @"not running"];
+            [facts addObject:CyanideLocalized(running ? [NSString stringWithFormat:@"%lu running", (unsigned long)running] : @"not running")];
     }
-    if (anyWarning) [facts addObject:@"still running although disabled"];
+    if (anyWarning) [facts addObject:CyanideLocalized(@"still running although disabled")];
     if (forced.count) {
-        [facts addObject:[NSString stringWithFormat:@"%lu force-enabled by iOS 27",
-                          (unsigned long)forced.count]];
+        [facts addObject:CyanideLocalized([NSString stringWithFormat:@"%lu force-enabled by iOS 27",
+                          (unsigned long)forced.count])];
     }
-    if (unsaved) [facts insertObject:@"unsaved" atIndex:0];
-    [facts addObject:g.summary];
-    NSMutableArray<NSString *> *localizedFacts = [NSMutableArray arrayWithCapacity:facts.count];
-    for (NSString *fact in facts) [localizedFacts addObject:CyanideLocalized(fact)];
-    c.secondaryText = [localizedFacts componentsJoinedByString:@" · "];
+    if (unsaved) [facts insertObject:CyanideLocalized(@"unsaved") atIndex:0];
+    [facts addObject:CyanideLocalized(g.summary)];
+    c.secondaryText = [facts componentsJoinedByString:@" · "];
     c.secondaryTextProperties.color = anyWarning ? UIColor.systemOrangeColor : UIColor.secondaryLabelColor;
     c.secondaryTextProperties.numberOfLines = 0;
     cell.contentConfiguration = c;

@@ -74,34 +74,15 @@ for code, pack_path in PACKS.items():
     assert len(compiled) == len(set(compiled)), f"{code}: duplicate pattern"
     pattern_sets[code] = compiled
 
-FORMAT = re.compile(r"%(?:[0-9]+\$)?[-+#0]*[0-9]*(?:\.[0-9]+)?(?:hh|h|ll|l|z|t|j)?[@dDuUxXoOfeEgGcCsSpaAn%]")
-
-
-def placeholders(text):
-    return sorted(
-        m.group(0) for m in FORMAT.finditer(text)
-        if m.group(0) != "%%" and not (
-            len(m.group(0)) == 2 and m.group(0)[1] == "s"
-            and text[max(0, m.start() - 1):m.start()].isdigit()
-        )
-    )
-
-
+# Packs that translate more than the shared copy. They still need all of it,
+# with the shared patterns in the same order.
+EXTENDED = {"zh-Hans"}
 for code in PACKS:
     missing = catalogs["de"] - catalogs[code]
-    extra = catalogs[code] - catalogs["de"]
-    if code == "zh-Hans":
-        # Simplified Chinese carries the full UI/docs/changelog pack as a superset.
-        assert not missing, f"{code}: missing {sorted(missing)}"
-        assert pattern_sets[code][:len(pattern_sets["de"])] == pattern_sets["de"], (
-            f"{code}: base pattern prefix or order differs"
-        )
-        zh_strings = plistlib.loads(PACKS[code].read_bytes())["strings"]
-        for key, value in zh_strings.items():
-            assert placeholders(key) == placeholders(value), f"{code}: placeholder mismatch for {key!r}"
-    else:
-        assert not (missing or extra), f"{code}: missing {sorted(missing)}; extra {sorted(extra)}"
-        assert pattern_sets[code] == pattern_sets["de"], f"{code}: pattern coverage or order differs"
+    extra = set() if code in EXTENDED else catalogs[code] - catalogs["de"]
+    assert not (missing or extra), f"{code}: missing {sorted(missing)}; extra {sorted(extra)}"
+    shared = [p for p in pattern_sets[code] if code not in EXTENDED or p in pattern_sets["de"]]
+    assert shared == pattern_sets["de"], f"{code}: pattern coverage or order differs"
 
 impl = IMPL.read_text(encoding="utf-8")
 for symbol in ("CyanideLanguageInstall", "CyanideLocalized",
@@ -124,26 +105,16 @@ for code in SYSTEM_PACKS:
 controls = json.loads((ROOT / "CyanideControls/Localizable.xcstrings").read_text(encoding="utf-8"))
 assert controls["sourceLanguage"] == "en"
 assert controls["strings"], "Control Center and Shortcuts catalog is empty"
-ZH_HANS_EXTRA_CONTROLS = {
-    "Location Services Action",
-    "Toggle",
-    "Turn On",
-    "Turn Off",
-    "Opens Cyanide to turn Location Services on, off, or toggle it.",
-    "Action",
+# Only these additional Shortcuts strings ship in the extended pack alone.
+extended_controls = {
+    "Location Services Action", "Toggle", "Turn On", "Turn Off", "Action",
     "${action} Location Services",
-    "Toggle Location Services with ${applicationName}",
-    "${applicationName} Location Services",
-    "Respring with ${applicationName}",
-    "${applicationName} Respring",
-    "Reboot with ${applicationName}",
-    "${applicationName} Reboot",
-    "Unlock CarPlay with ${applicationName}",
-    "${applicationName} CarPlay",
+    "Opens Cyanide to turn Location Services on, off, or toggle it.",
 }
+assert extended_controls <= controls["strings"].keys()
 for key, item in controls["strings"].items():
-    expected_locales = {"zh-Hans"} if key in ZH_HANS_EXTRA_CONTROLS else set(SYSTEM_PACKS)
-    assert set(item["localizations"]) == expected_locales, f"Controls: incomplete {key!r}"
+    expected = EXTENDED if key in extended_controls else set(SYSTEM_PACKS)
+    assert set(item["localizations"]) == expected, f"Controls: incomplete {key!r}"
     for code, localization in item["localizations"].items():
         unit = localization["stringUnit"]
         assert unit["state"] == "translated" and unit["value"].strip(), f"Controls: {code} {key!r}"

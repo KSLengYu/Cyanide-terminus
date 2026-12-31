@@ -9,13 +9,13 @@
 //
 
 #import "MobileGestaltViewController.h"
-#import "Localization/CyanideLanguage.h"
 #import "SettingsViewController.h"
 #import "LogTextView.h"
 #import "tweaks/mobilegestalt.h"
+#import "Localization/CyanideLanguage.h"
 
 static NSString * const kMGCredit =
-    @"Ported from lara by rooootdev. Keys from Nugget by leminlimez and SparseBox by khanhduytran0; China restrictions from GestaltX by huamidev.";
+    @"Ported from lara by rooootdev. Keys from Nugget by leminlimez and SparseBox by khanhduytran0; China restrictions from GestaltX by huamidev; region safety from Regitela by ichitaso.";
 
 typedef NS_ENUM(NSInteger, MGRowKind) {
     MGRowApply,
@@ -64,7 +64,6 @@ static const MGModel kMGModels[] = {
 @property (nonatomic, strong) NSMutableDictionary *mg;   // working copy; nil until loaded
 @property (nonatomic) BOOL dirty;
 @property (nonatomic) BOOL busy;
-@property (nonatomic, copy) NSString *status;
 @property (nonatomic, copy) NSArray<NSDictionary *> *sections;   // title, rows: [@[kind, index]]
 @end
 
@@ -79,7 +78,6 @@ static const MGModel kMGModels[] = {
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    self.navigationItem.largeTitleDisplayMode = UINavigationItemLargeTitleDisplayModeNever;
     [self buildSections];
     [self load];
 }
@@ -133,14 +131,14 @@ static const MGModel kMGModels[] = {
         if (!me) return;
         me.busy = NO;
         if ([message isEqualToString:kSettingsFullExploitRequiredMessage]) {
-            me.status = kSettingsNoKernelAccessHint;
+            me.problem = kSettingsNoKernelAccessHint;
             [me.tableView reloadData];
             settings_tool_needs_exploit(me, me.tableView, @"MobileGestalt", ^{
                 [weakSelf run:name work:work done:done];
             });
             return;
         }
-        me.status = ok ? nil : (message ?: @"It didn't work. Check the log.");
+        me.problem = ok ? nil : (message ?: @"It didn't work. Check the log.");
         if (done) done(ok, message);
         [me.tableView reloadData];
     });
@@ -234,7 +232,7 @@ static const MGModel kMGModels[] = {
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section
 {
     NSString *title = self.mg ? self.sections[section][@"title"] : nil;
-    return title.length ? title : nil;
+    return title.length ? CyanideLocalized(title) : nil;
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section
@@ -305,7 +303,7 @@ static const MGModel kMGModels[] = {
             c.image = [UIImage systemImageNamed:@"theatermasks"];
             NSString *type = mg_product_type(self.mg);
             c.secondaryText = [type isEqualToString:mg_original_product_type()]
-                ? CyanideLocalized([NSString stringWithFormat:@"Original (%@)", type]) : CyanideLocalized([self modelTitle:type]);
+                ? CyanideLocalized([NSString stringWithFormat:@"Original (%@)", type]) : [self modelTitle:type];
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             break;
         }
@@ -357,7 +355,7 @@ static const MGModel kMGModels[] = {
         if (!me) return;
         NSString *error = nil;
         if (!mg_tweak_set(me.mg, t, on, &error)) {
-            me.status = error ?: @"That didn't work.";
+            me.problem = error ?: @"That didn't work.";
             [me.tableView reloadData];
             return;
         }
@@ -504,7 +502,6 @@ static const MGModel kMGModels[] = {
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    self.navigationItem.largeTitleDisplayMode = UINavigationItemLargeTitleDisplayModeNever;
     self.navigationItem.rightBarButtonItem =
         [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemAction target:self action:@selector(export:)];
 }
@@ -549,7 +546,7 @@ static const MGModel kMGModels[] = {
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section
 {
-    return [NSString stringWithFormat:@"%lu keys in CacheExtra. Long-press a row to copy it. %@",
+    return [NSString stringWithFormat:CyanideLocalized(@"%lu keys in CacheExtra. Long-press a row to copy it. %@"),
             (unsigned long)_keys.count, CyanideLocalized(kMGCredit)];
 }
 

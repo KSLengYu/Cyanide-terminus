@@ -6,9 +6,9 @@
 //
 
 #import "AppPickerViewController.h"
-#import "Localization/CyanideLanguage.h"
 #import "FBAppContainers.h"
 #import "SettingsViewController.h"
+#import "Localization/CyanideLanguage.h"
 
 @interface CYPickerApp : NSObject
 @property (nonatomic, copy) NSString *bundleID;
@@ -35,7 +35,6 @@ typedef NS_ENUM(NSInteger, CYPickerSection) {
 @property (nonatomic, copy) NSArray<CYPickerApp *> *apps;            // all, sorted
 @property (nonatomic, copy) NSArray<NSArray<CYPickerApp *> *> *rows; // per section, filtered
 @property (nonatomic, strong) UISearchController *search;
-@property (nonatomic, copy, nullable) NSString *status;              // loading / access message
 @property (nonatomic) BOOL loading;
 @end
 
@@ -97,8 +96,8 @@ typedef NS_ENUM(NSInteger, CYPickerSection) {
             return;
         }
         BOOL needsFullRun = [message isEqualToString:kSettingsFullExploitRequiredMessage];
-        me.status = needsFullRun ? kSettingsNoKernelAccessHint
-                                 : (message ?: @"The app list isn't available.");
+        me.problem = needsFullRun ? kSettingsNoKernelAccessHint
+                                  : (message ?: @"The app list isn't available.");
         [me.tableView reloadData];
         if (needsFullRun) {
             settings_tool_needs_exploit(me, me.tableView, @"App Picker", ^{
@@ -198,25 +197,25 @@ typedef NS_ENUM(NSInteger, CYPickerSection) {
 {
     if (self.rows[section].count == 0) return nil;
     switch ((CYPickerSection)section) {
-        case CYPickerSectionMissing: return @"Selected, not installed";
-        case CYPickerSectionUser:    return @"Apps";
-        case CYPickerSectionSystem:  return @"System apps";
+        case CYPickerSectionMissing: return CyanideLocalized(@"Selected, not installed");
+        case CYPickerSectionUser:    return CyanideLocalized(@"Apps");
+        case CYPickerSectionSystem:  return CyanideLocalized(@"System apps");
         default: return nil;
     }
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section
 {
-    // Status first (loading / no access), else the caller's note, at the end.
+    // Status first (loading), else the caller's note, at the end.
     if (section != CYPickerSectionCount - 1) return nil;
-    if (self.status.length) return self.status;
+    if (self.status.length) return CyanideLocalized(self.status);
     NSUInteger count = self.selected.count;
     if (!self.allowsMultipleSelection) {
-        NSString *current = count ? [NSString stringWithFormat:@"Selected: %@", self.selected.firstObject] : @"No app selected.";
-        return self.footer.length ? [NSString stringWithFormat:@"%@\n\n%@", current, self.footer] : current;
+        NSString *current = CyanideLocalized(count ? [NSString stringWithFormat:@"Selected: %@", self.selected.firstObject] : @"No app selected.");
+        return self.footer.length ? [NSString stringWithFormat:@"%@\n\n%@", current, CyanideLocalized(self.footer)] : current;
     }
-    NSString *picked = count == 1 ? @"1 app selected." : [NSString stringWithFormat:@"%lu apps selected.", (unsigned long)count];
-    return self.footer.length ? [NSString stringWithFormat:@"%@\n\n%@", picked, self.footer] : picked;
+    NSString *picked = CyanideLocalized(count == 1 ? @"1 app selected." : [NSString stringWithFormat:@"%lu apps selected.", (unsigned long)count]);
+    return self.footer.length ? [NSString stringWithFormat:@"%@\n\n%@", picked, CyanideLocalized(self.footer)] : picked;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath

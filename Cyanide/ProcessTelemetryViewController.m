@@ -1,9 +1,9 @@
 #import "ProcessTelemetryViewController.h"
-#import "Localization/CyanideLanguage.h"
 
 #import "ProcessTelemetry.h"
 #import "SettingsViewController.h"
 #import "LogTextView.h"
+#import "Localization/CyanideLanguage.h"
 
 #import <mach/mach_time.h>
 
@@ -278,7 +278,6 @@ typedef NS_ENUM(NSInteger, CNProcSort) {
 {
     [super viewDidLoad];
     self.title = @"Process Viewer";
-    self.navigationItem.largeTitleDisplayMode = UINavigationItemLargeTitleDisplayModeAlways;
     self.allProcesses = @[];
     self.visibleProcesses = @[];
     self.filter = @"";
@@ -370,8 +369,10 @@ typedef NS_ENUM(NSInteger, CNProcSort) {
         self.summaryHeader.frame = frame;
         self.tableView.tableHeaderView = self.summaryHeader;
     }
-    self.headerTitleLabel.frame = CGRectMake(16, 10, width - 32, 20);
-    self.headerDetailLabel.frame = CGRectMake(16, 32, width - 32, 44);
+    UIEdgeInsets safe = self.view.safeAreaInsets;
+    CGFloat left = safe.left + 16, textWidth = width - safe.left - safe.right - 32;
+    self.headerTitleLabel.frame = CGRectMake(left, 10, textWidth, 20);
+    self.headerDetailLabel.frame = CGRectMake(left, 32, textWidth, 44);
 }
 
 - (void)buildEmptyState
@@ -419,7 +420,7 @@ typedef NS_ENUM(NSInteger, CNProcSort) {
                 style:UIBarButtonItemStylePlain
                target:self
                action:@selector(showAutoRefreshOptions:)];
-    self.timerItem.accessibilityLabel = @"Auto Refresh";
+    self.timerItem.accessibilityLabel = CyanideLocalized(@"Auto Refresh");
 
     NSArray<NSString *> *sortTitles = @[@"CPU", @"PID", @"Name", @"Memory", @"Threads"];
     NSMutableArray<UIMenuElement *> *sortElements = [NSMutableArray array];
@@ -792,9 +793,9 @@ typedef NS_ENUM(NSInteger, CNProcSort) {
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section
 {
     if (settings_kernel_process_viewer_available()) {
-        return @"Read-only view that doesn't need kernel access. CPU is the use between the last two snapshots; 100% is one full core. The total at the top covers all cores. Force Quit requires the Kernel Viewer.\n\nCredits: abooodix0 for the SysMetricMeasurement research.";
+        return CyanideLocalized(@"Read-only view that doesn't need kernel access. CPU is the use between the last two snapshots; 100% is one full core. The total at the top covers all cores. Force Quit requires the Kernel Viewer.\n\nCredits: abooodix0 for the SysMetricMeasurement research.");
     }
-    return @"Read-only view that doesn't need kernel access. CPU is the use between the last two snapshots; 100% is one full core. The total at the top covers all cores.\n\nCredits: abooodix0 for the SysMetricMeasurement research.";
+    return CyanideLocalized(@"Read-only view that doesn't need kernel access. CPU is the use between the last two snapshots; 100% is one full core. The total at the top covers all cores.\n\nCredits: abooodix0 for the SysMetricMeasurement research.");
 }
 
 @end
@@ -814,7 +815,6 @@ typedef NS_ENUM(NSInteger, CNProcSort) {
 {
     [super viewDidLoad];
     self.title = self.process.displayName;
-    self.navigationItem.largeTitleDisplayMode = UINavigationItemLargeTitleDisplayModeNever;
     self.tableView.rowHeight = UITableViewAutomaticDimension;
     self.tableView.estimatedRowHeight = 56;
 
@@ -993,8 +993,8 @@ typedef NS_ENUM(NSInteger, CNProcSort) {
             NSString *name = thread.name.length ? thread.name :
                 [NSString stringWithFormat:@"Thread %llu", (unsigned long long)thread.threadID];
             NSString *value = [NSString stringWithFormat:
-                @"%@ · QoS %@ · priority %d/%d\nuser %.3f s · system %.3f s",
-                CNThreadStateName(thread.state), CNQoSName(thread.effectiveQoS),
+                CyanideLocalized(@"%@ · QoS %@ · priority %d/%d\nuser %.3f s · system %.3f s"),
+                CNThreadStateName(thread.state), CyanideLocalized(CNQoSName(thread.effectiveQoS)),
                 thread.basePriority, thread.scheduledPriority,
                 CNTicksToSeconds(thread.userTimeTicks),
                 CNTicksToSeconds(thread.systemTimeTicks)];
@@ -1025,12 +1025,12 @@ typedef NS_ENUM(NSInteger, CNProcSort) {
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section
 {
-    return self.sections[(NSUInteger)section].title;
+    return CyanideLocalized(self.sections[(NSUInteger)section].title);
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section
 {
-    return self.sections[(NSUInteger)section].footer;
+    return CyanideLocalized(self.sections[(NSUInteger)section].footer);
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
