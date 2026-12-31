@@ -547,7 +547,7 @@ static const NSInteger kLaraHUDModeCount = sizeof(kLaraHUDModes) / sizeof(kLaraH
     }
     NSMutableArray *parts = [NSMutableArray array];
     if (self.status) [parts addObject:CyanideLocalized(self.status)];
-    [parts addObject:CyanideLocalized(about)];
+    if (about) [parts addObject:CyanideLocalized(about)];
     [parts addObject:CyanideLocalized(kLaraCredit)];
     return [parts componentsJoinedByString:@"\n\n"];
 }

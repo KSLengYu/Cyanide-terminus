@@ -195,15 +195,34 @@ void CyanideLanguageSetCode(NSString *code) {
 #pragma mark - UIKit hooks
 
 static void CYSwizzleInstance(Class cls, SEL original, SEL replacement) {
-    Method a = class_getInstanceMethod(cls, original);
-    Method b = class_getInstanceMethod(cls, replacement);
-    if (a && b) method_exchangeImplementations(a, b);
+    Method origMethod = class_getInstanceMethod(cls, original);
+    Method replMethod = class_getInstanceMethod(cls, replacement);
+    if (!origMethod || !replMethod) return;
+    if (class_addMethod(cls, original,
+                        method_getImplementation(replMethod),
+                        method_getTypeEncoding(replMethod))) {
+        class_replaceMethod(cls, replacement,
+                            method_getImplementation(origMethod),
+                            method_getTypeEncoding(origMethod));
+    } else {
+        method_exchangeImplementations(origMethod, replMethod);
+    }
 }
 
 static void CYSwizzleClass(Class cls, SEL original, SEL replacement) {
-    Method a = class_getClassMethod(cls, original);
-    Method b = class_getClassMethod(cls, replacement);
-    if (a && b) method_exchangeImplementations(a, b);
+    Class meta = object_getClass((id)cls);
+    Method origMethod = class_getClassMethod(cls, original);
+    Method replMethod = class_getClassMethod(cls, replacement);
+    if (!meta || !origMethod || !replMethod) return;
+    if (class_addMethod(meta, original,
+                        method_getImplementation(replMethod),
+                        method_getTypeEncoding(replMethod))) {
+        class_replaceMethod(meta, replacement,
+                            method_getImplementation(origMethod),
+                            method_getTypeEncoding(origMethod));
+    } else {
+        method_exchangeImplementations(origMethod, replMethod);
+    }
 }
 
 @implementation UILabel (CyanideLanguage)
@@ -225,39 +244,39 @@ static void CYSwizzleClass(Class cls, SEL original, SEL replacement) {
 @end
 
 @implementation UINavigationItem (CyanideLanguage)
-- (void)cy_language_setTitle:(NSString *)title {
-    [self cy_language_setTitle:CyanideLocalized(title)];
+- (void)cy_navitem_setTitle:(NSString *)title {
+    [self cy_navitem_setTitle:CyanideLocalized(title)];
 }
-- (void)cy_language_setPrompt:(NSString *)prompt {
-    [self cy_language_setPrompt:CyanideLocalized(prompt)];
+- (void)cy_navitem_setPrompt:(NSString *)prompt {
+    [self cy_navitem_setPrompt:CyanideLocalized(prompt)];
 }
 @end
 
 @implementation UIBarButtonItem (CyanideLanguage)
-- (instancetype)cy_language_initWithTitle:(NSString *)title
-                                   style:(UIBarButtonItemStyle)style
-                                  target:(id)target
-                                  action:(SEL)action {
-    return [self cy_language_initWithTitle:CyanideLocalized(title)
-                                    style:style target:target action:action];
+- (instancetype)cy_barbutton_initWithTitle:(NSString *)title
+                                     style:(UIBarButtonItemStyle)style
+                                    target:(id)target
+                                    action:(SEL)action {
+    return [self cy_barbutton_initWithTitle:CyanideLocalized(title)
+                                      style:style target:target action:action];
 }
-- (void)cy_language_setTitle:(NSString *)title {
-    [self cy_language_setTitle:CyanideLocalized(title)];
+- (void)cy_barbutton_setTitle:(NSString *)title {
+    [self cy_barbutton_setTitle:CyanideLocalized(title)];
 }
 @end
 
 @implementation UITabBarItem (CyanideLanguage)
-- (instancetype)cy_language_initWithTitle:(NSString *)title image:(UIImage *)image tag:(NSInteger)tag {
-    return [self cy_language_initWithTitle:CyanideLocalized(title) image:image tag:tag];
+- (instancetype)cy_tabbar_initWithTitle:(NSString *)title image:(UIImage *)image tag:(NSInteger)tag {
+    return [self cy_tabbar_initWithTitle:CyanideLocalized(title) image:image tag:tag];
 }
-- (instancetype)cy_language_initWithTitle:(NSString *)title
-                                   image:(UIImage *)image
-                           selectedImage:(UIImage *)selectedImage {
-    return [self cy_language_initWithTitle:CyanideLocalized(title)
-                                    image:image selectedImage:selectedImage];
+- (instancetype)cy_tabbar_initWithTitle:(NSString *)title
+                                  image:(UIImage *)image
+                          selectedImage:(UIImage *)selectedImage {
+    return [self cy_tabbar_initWithTitle:CyanideLocalized(title)
+                                   image:image selectedImage:selectedImage];
 }
-- (void)cy_language_setTitle:(NSString *)title {
-    [self cy_language_setTitle:CyanideLocalized(title)];
+- (void)cy_tabbar_setTitle:(NSString *)title {
+    [self cy_tabbar_setTitle:CyanideLocalized(title)];
 }
 @end
 
@@ -276,12 +295,12 @@ static void CYSwizzleClass(Class cls, SEL original, SEL replacement) {
 @end
 
 @implementation UISearchBar (CyanideLanguage)
-- (void)cy_language_setPlaceholder:(NSString *)placeholder {
-    [self cy_language_setPlaceholder:CyanideLocalized(placeholder)];
+- (void)cy_searchbar_setPlaceholder:(NSString *)placeholder {
+    [self cy_searchbar_setPlaceholder:CyanideLocalized(placeholder)];
 }
-- (void)cy_language_setScopeButtonTitles:(NSArray<NSString *> *)titles {
+- (void)cy_searchbar_setScopeButtonTitles:(NSArray<NSString *> *)titles {
     if (!titles) {
-        [self cy_language_setScopeButtonTitles:nil];
+        [self cy_searchbar_setScopeButtonTitles:nil];
         return;
     }
     NSMutableArray<NSString *> *translated = [NSMutableArray arrayWithCapacity:titles.count];
@@ -289,13 +308,13 @@ static void CYSwizzleClass(Class cls, SEL original, SEL replacement) {
         [translated addObject:[item isKindOfClass:NSString.class]
                                ? CyanideLocalized(item) : item];
     }
-    [self cy_language_setScopeButtonTitles:translated];
+    [self cy_searchbar_setScopeButtonTitles:translated];
 }
 @end
 
 @implementation UITextField (CyanideLanguage)
-- (void)cy_language_setPlaceholder:(NSString *)placeholder {
-    [self cy_language_setPlaceholder:CyanideLocalized(placeholder)];
+- (void)cy_textfield_setPlaceholder:(NSString *)placeholder {
+    [self cy_textfield_setPlaceholder:CyanideLocalized(placeholder)];
 }
 @end
 
@@ -309,18 +328,15 @@ static void CYSwizzleClass(Class cls, SEL original, SEL replacement) {
 @end
 
 @implementation UIAlertController (CyanideLanguage)
-+ (instancetype)cy_language_alertControllerWithTitle:(NSString *)title
-                                            message:(NSString *)message
-                                     preferredStyle:(UIAlertControllerStyle)preferredStyle {
-    return [self cy_language_alertControllerWithTitle:CyanideLocalized(title)
-                                              message:CyanideLocalized(message)
-                                       preferredStyle:preferredStyle];
++ (instancetype)cy_alert_alertControllerWithTitle:(NSString *)title
+                                          message:(NSString *)message
+                                   preferredStyle:(UIAlertControllerStyle)preferredStyle {
+    return [self cy_alert_alertControllerWithTitle:CyanideLocalized(title)
+                                             message:CyanideLocalized(message)
+                                      preferredStyle:preferredStyle];
 }
-- (void)cy_language_setTitle:(NSString *)title {
-    [self cy_language_setTitle:CyanideLocalized(title)];
-}
-- (void)cy_language_setMessage:(NSString *)message {
-    [self cy_language_setMessage:CyanideLocalized(message)];
+- (void)cy_alert_setMessage:(NSString *)message {
+    [self cy_alert_setMessage:CyanideLocalized(message)];
 }
 @end
 
@@ -369,38 +385,36 @@ void CyanideLanguageInstall(void) {
         CYSwizzleInstance(UIViewController.class, @selector(setTitle:),
                           @selector(cy_language_setTitle:));
         CYSwizzleInstance(UINavigationItem.class, @selector(setTitle:),
-                          @selector(cy_language_setTitle:));
+                          @selector(cy_navitem_setTitle:));
         CYSwizzleInstance(UINavigationItem.class, @selector(setPrompt:),
-                          @selector(cy_language_setPrompt:));
+                          @selector(cy_navitem_setPrompt:));
         CYSwizzleInstance(UIBarButtonItem.class, @selector(initWithTitle:style:target:action:),
-                          @selector(cy_language_initWithTitle:style:target:action:));
+                          @selector(cy_barbutton_initWithTitle:style:target:action:));
         CYSwizzleInstance(UIBarButtonItem.class, @selector(setTitle:),
-                          @selector(cy_language_setTitle:));
+                          @selector(cy_barbutton_setTitle:));
         CYSwizzleInstance(UITabBarItem.class, @selector(initWithTitle:image:tag:),
-                          @selector(cy_language_initWithTitle:image:tag:));
+                          @selector(cy_tabbar_initWithTitle:image:tag:));
         CYSwizzleInstance(UITabBarItem.class, @selector(initWithTitle:image:selectedImage:),
-                          @selector(cy_language_initWithTitle:image:selectedImage:));
+                          @selector(cy_tabbar_initWithTitle:image:selectedImage:));
         CYSwizzleInstance(UITabBarItem.class, @selector(setTitle:),
-                          @selector(cy_language_setTitle:));
+                          @selector(cy_tabbar_setTitle:));
         CYSwizzleInstance(UISegmentedControl.class, @selector(initWithItems:),
                           @selector(cy_language_initWithItems:));
         CYSwizzleInstance(UISegmentedControl.class, @selector(setTitle:forSegmentAtIndex:),
                           @selector(cy_language_setTitle:forSegmentAtIndex:));
         CYSwizzleInstance(UISearchBar.class, @selector(setPlaceholder:),
-                          @selector(cy_language_setPlaceholder:));
+                          @selector(cy_searchbar_setPlaceholder:));
         CYSwizzleInstance(UISearchBar.class, @selector(setScopeButtonTitles:),
-                          @selector(cy_language_setScopeButtonTitles:));
+                          @selector(cy_searchbar_setScopeButtonTitles:));
         CYSwizzleInstance(UITextField.class, @selector(setPlaceholder:),
-                          @selector(cy_language_setPlaceholder:));
+                          @selector(cy_textfield_setPlaceholder:));
         CYSwizzleClass(UIAlertAction.class, @selector(actionWithTitle:style:handler:),
                        @selector(cy_language_actionWithTitle:style:handler:));
         CYSwizzleClass(UIAlertController.class,
                        @selector(alertControllerWithTitle:message:preferredStyle:),
-                       @selector(cy_language_alertControllerWithTitle:message:preferredStyle:));
-        CYSwizzleInstance(UIAlertController.class, @selector(setTitle:),
-                          @selector(cy_language_setTitle:));
+                       @selector(cy_alert_alertControllerWithTitle:message:preferredStyle:));
         CYSwizzleInstance(UIAlertController.class, @selector(setMessage:),
-                          @selector(cy_language_setMessage:));
+                          @selector(cy_alert_setMessage:));
         CYSwizzleClass(UIContextualAction.class,
                        @selector(contextualActionWithStyle:title:handler:),
                        @selector(cy_language_contextualActionWithStyle:title:handler:));
