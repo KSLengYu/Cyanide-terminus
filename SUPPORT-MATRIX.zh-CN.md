@@ -8,11 +8,10 @@
 
 | 状态 | 设备/构建组合数 | 机型数 |
 | --- | ---: | ---: |
-| 已支持 | 161 | 36 |
-| 实验模式 | 43 | 28 |
-| 测试版：仅文件工具 | 158 | 34 |
-| 已拦截：无配置测试版 | 226 | 34 |
-| 已拦截：缺 ANE 载体方案 | 3 | 3 |
+| 已支持 | 163 | 37 |
+| 实验模式 | 323 | 83 |
+| 测试版：仅文件工具 | 383 | 34 |
+| 已拦截：缺 ANE 载体方案 | 28 | 8 |
 
 “已支持”代表在白名单内，是否经实机验证请看“已实测”列。实验模式需在“不支持”弹窗中手动开启，可能失败，欢迎提交日志。相同内核组表示多个机型共用同一内核，修好其中一台即覆盖整组。
 
@@ -55,14 +54,55 @@
 | iPhone SE (2020) | iPhone12,8 | A13 | 已支持 | 1be74162 (1 机型) | 否 |
 | iPhone 14 Plus | iPhone14,8 | A15 | 已支持 | 0225a7b5 (2 机型) | 否 |
 | iPad Air 5 | iPad13,17 | M1 | 已支持 | bf2d964f (2 机型) | 是 |
-| iPad Air (4th generation) | iPad13,1 | A14 | 实验模式 | 66379122 (1 机型) | 否 |
-| iPad mini (A17 Pro) | iPad16,1 | A17 Pro | 实验模式 | a2c56100 (1 机型) | 否 |
-| iPad Pro 11-inch (M5) | iPad17,1 | M5 | 实验模式 | 65a477ef (1 机型) | 否 |
-| iPad Pro 11-inch (4th generation) | iPad14,3 | M2 | 实验模式 | 72894b15 (1 机型) | 否 |
-| iPad Air 11-inch (M3) | iPad15,3 | M3 | 实验模式 | 946ff385 (1 机型) | 否 |
-| iPad Pro 11-inch (3rd generation) | iPad13,5 | M1 | 实验模式 | d4833e16 (1 机型) | 否 |
-| iPad Pro 13-inch (M4) | iPad16,5 | M4 | 实验模式 | e1518e1d (1 机型) | 否 |
+| iPad (9th generation) Wi-Fi | iPad12,1 | A13 | 实验模式 | be4b5742 (2 机型) | 否 |
+| iPad Air (4th generation) | iPad13,1 | A14 | 实验模式 | 66379122 (2 机型) | 否 |
+| iPad mini (6th generation) Wi-Fi | iPad14,1 | A15 | 实验模式 | 1e1bf008 (2 机型) | 否 |
+| iPad mini (A17 Pro) | iPad16,1 | A17 Pro | 实验模式 | a2c56100 (2 机型) | 否 |
+| iPad Pro 11-inch (M5) | iPad17,1 | M5 | 实验模式 | 65a477ef (4 机型) | 否 |
+| iPad (9th generation) Wi-Fi + Cellular | iPad12,2 | A13 | 实验模式 | be4b5742 (2 机型) | 否 |
+| iPad Air (4th generation) Wi-Fi + Cellular | iPad13,2 | A14 | 实验模式 | 66379122 (2 机型) | 否 |
+| iPad mini (6th generation) Wi-Fi + Cellular | iPad14,2 | A15 | 实验模式 | 1e1bf008 (2 机型) | 否 |
+| iPad mini (A17 Pro) Wi-Fi + Cellular | iPad16,2 | A17 Pro | 实验模式 | a2c56100 (2 机型) | 否 |
+| iPad Pro 11-inch Wi-Fi + Cellular (M5) | iPad17,2 | M5 | 实验模式 | 65a477ef (4 机型) | 否 |
+| iPad Pro 11-inch (4th generation) | iPad14,3 | M2 | 实验模式 | 72894b15 (4 机型) | 否 |
+| iPad Air 11-inch (M3) | iPad15,3 | M3 | 实验模式 | 946ff385 (4 机型) | 否 |
+| iPad Pro 11-inch (M4) Wi-Fi | iPad16,3 | M4 | 实验模式 | e1518e1d (4 机型) | 否 |
+| iPad Pro 13-inch Wi-Fi (M5) | iPad17,3 | M5 | 实验模式 | 65a477ef (4 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) Wi-Fi | iPad13,4 | M1 | 实验模式 | d4833e16 (8 机型) | 否 |
+| iPad Pro 11-inch (4th generation) Wi-Fi + Cellular | iPad14,4 | M2 | 实验模式 | 72894b15 (4 机型) | 否 |
+| iPad Air 11-inch (M3) Wi-Fi + Cellular | iPad15,4 | M3 | 实验模式 | 946ff385 (4 机型) | 否 |
+| iPad Pro 11-inch (M4) Wi-Fi + Cellular | iPad16,4 | M4 | 实验模式 | e1518e1d (4 机型) | 否 |
+| iPad Pro 13-inch Wi-Fi + Cellular (M5) | iPad17,4 | M5 | 实验模式 | 65a477ef (4 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) | iPad13,5 | M1 | 实验模式 | d4833e16 (8 机型) | 否 |
+| iPad Pro 12.9-inch (6th generation) Wi-Fi | iPad14,5 | M2 | 实验模式 | 72894b15 (4 机型) | 否 |
+| iPad Air 13-inch (M3) Wi-Fi | iPad15,5 | M3 | 实验模式 | 946ff385 (4 机型) | 否 |
+| iPad Pro 13-inch (M4) | iPad16,5 | M4 | 实验模式 | e1518e1d (4 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) Wi-Fi + Cellular | iPad13,6 | M1 | 实验模式 | d4833e16 (8 机型) | 否 |
+| iPad Pro 12.9-inch (6th generation) Wi-Fi + Cellular | iPad14,6 | M2 | 实验模式 | 72894b15 (4 机型) | 否 |
+| iPad Air 13-inch (M3) Wi-Fi + Cellular | iPad15,6 | M3 | 实验模式 | 946ff385 (4 机型) | 否 |
+| iPad Pro 13-inch (M4) Wi-Fi + Cellular | iPad16,6 | M4 | 实验模式 | e1518e1d (4 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) Wi-Fi + Cellular (1 or 2 TB) | iPad13,7 | M1 | 实验模式 | d4833e16 (8 机型) | 否 |
+| iPad (A16) Wi-Fi | iPad15,7 | A16 | 实验模式 | 677f0232 (1 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) Wi-Fi | iPad13,8 | M1 | 实验模式 | d4833e16 (8 机型) | 否 |
+| iPad Air 11-inch (M2) Wi-Fi | iPad14,8 | M2 | 实验模式 | e37dfba3 (2 机型) | 否 |
+| iPad (A16) Wi-Fi + Cellular | iPad15,8 | A16 | 实验模式 | 727bdcaf (1 机型) | 否 |
+| iPad Air 11-inch (M4) Wi-Fi | iPad16,8 | M4 | 实验模式 | 5ef030f8 (4 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) Wi-Fi (1 or 2 TB) | iPad13,9 | M1 | 实验模式 | d4833e16 (8 机型) | 否 |
+| iPad Air 11-inch (M2) Wi-Fi + Cellular | iPad14,9 | M2 | 实验模式 | e37dfba3 (2 机型) | 否 |
+| iPad Air 11-inch (M4) Wi-Fi + Cellular | iPad16,9 | M4 | 实验模式 | 5ef030f8 (4 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) Wi-Fi + Cellular | iPad13,10 | M1 | 实验模式 | d4833e16 (8 机型) | 否 |
+| iPad Air 13-inch (M2) Wi-Fi | iPad14,10 | M2 | 实验模式 | cbc1e547 (2 机型) | 否 |
+| iPad Air 13-inch (M4) Wi-Fi | iPad16,10 | M4 | 实验模式 | 5ef030f8 (4 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) Wi-Fi + Cellular (1 or 2 TB) | iPad13,11 | M1 | 实验模式 | d4833e16 (8 机型) | 否 |
+| iPad Air 13-inch (M2) Wi-Fi + Cellular | iPad14,11 | M2 | 实验模式 | cbc1e547 (2 机型) | 否 |
+| iPad Air 13-inch (M4) Wi-Fi + Cellular | iPad16,11 | M4 | 实验模式 | 5ef030f8 (4 机型) | 否 |
 | iPad Air 5 | iPad13,16 | M1 | 实验模式 | bf2d964f (2 机型) | 否 |
+| iPad (10th generation) Wi-Fi | iPad13,18 | A14 | 实验模式 | 15587818 (2 机型) | 否 |
+| iPad (10th generation) Wi-Fi + Cellular | iPad13,19 | A14 | 实验模式 | 15587818 (2 机型) | 否 |
+| iPad Pro 11-inch (2nd generation) Wi-Fi | iPad8,9 | A12Z | 已拦截：缺 ANE 载体方案 | b1f88ad4 (4 机型) | 否 |
+| iPad Pro 11-inch (2nd generation) Wi-Fi + Cellular | iPad8,10 | A12Z | 已拦截：缺 ANE 载体方案 | b1f88ad4 (4 机型) | 否 |
+| iPad Pro 12.9-inch (4th generation) Wi-Fi | iPad8,11 | A12Z | 已拦截：缺 ANE 载体方案 | b1f88ad4 (4 机型) | 否 |
+| iPad Pro 12.9-inch (4th generation) Wi-Fi + Cellular | iPad8,12 | A12Z | 已拦截：缺 ANE 载体方案 | b1f88ad4 (4 机型) | 否 |
 
 ### iOS 27.0 RC (`24A435`)
 
@@ -96,10 +136,62 @@
 | iPhone SE (3rd generation) | iPhone14,6 | A15 | 已支持 | 3eff9377 (1 机型) | 否 |
 | iPhone 14 | iPhone14,7 | A15 | 已支持 | 018e3b06 (2 机型) | 否 |
 | iPhone 14 Plus | iPhone14,8 | A15 | 已支持 | 018e3b06 (2 机型) | 否 |
-| iPad Air 11-inch (M2) | iPad14,8 | M2 | 实验模式 | 65d43236 (1 机型) | 否 |
+| iPad (9th generation) Wi-Fi | iPad12,1 | A13 | 实验模式 | 0ad327bd (2 机型) | 否 |
+| iPad Air (4th generation) Wi-Fi | iPad13,1 | A14 | 实验模式 | 9fb9e942 (2 机型) | 否 |
+| iPad mini (6th generation) Wi-Fi | iPad14,1 | A15 | 实验模式 | 9f774d45 (2 机型) | 否 |
+| iPad mini (A17 Pro) Wi-Fi | iPad16,1 | A17 Pro | 实验模式 | 4cad5cf0 (2 机型) | 否 |
+| iPad Pro 11-inch Wi-Fi (M5) | iPad17,1 | M5 | 实验模式 | 87398eaf (4 机型) | 否 |
+| iPad (9th generation) Wi-Fi + Cellular | iPad12,2 | A13 | 实验模式 | 0ad327bd (2 机型) | 否 |
+| iPad Air (4th generation) Wi-Fi + Cellular | iPad13,2 | A14 | 实验模式 | 9fb9e942 (2 机型) | 否 |
+| iPad mini (6th generation) Wi-Fi + Cellular | iPad14,2 | A15 | 实验模式 | 9f774d45 (2 机型) | 否 |
+| iPad mini (A17 Pro) Wi-Fi + Cellular | iPad16,2 | A17 Pro | 实验模式 | 4cad5cf0 (2 机型) | 否 |
+| iPad Pro 11-inch Wi-Fi + Cellular (M5) | iPad17,2 | M5 | 实验模式 | 87398eaf (4 机型) | 否 |
+| iPhone 18 Pro | iPhone19,2 | A20 Pro | 实验模式 | a67e89ac (2 机型) | 否 |
+| iPad Pro 11-inch (4th generation) Wi-Fi | iPad14,3 | M2 | 实验模式 | e625763c (4 机型) | 否 |
+| iPad Air 11-inch (M3) Wi-Fi | iPad15,3 | M3 | 实验模式 | 73f0b171 (4 机型) | 否 |
+| iPad Pro 11-inch (M4) Wi-Fi | iPad16,3 | M4 | 实验模式 | e93dad04 (4 机型) | 否 |
+| iPad Pro 13-inch Wi-Fi (M5) | iPad17,3 | M5 | 实验模式 | 87398eaf (4 机型) | 否 |
+| iPhone 18 Pro Max (US) | iPhone19,3 | A20 Pro | 实验模式 | d453b3c3 (1 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) Wi-Fi | iPad13,4 | M1 | 实验模式 | 337f389b (8 机型) | 否 |
+| iPad Pro 11-inch (4th generation) Wi-Fi + Cellular | iPad14,4 | M2 | 实验模式 | e625763c (4 机型) | 否 |
+| iPad Air 11-inch (M3) Wi-Fi + Cellular | iPad15,4 | M3 | 实验模式 | 73f0b171 (4 机型) | 否 |
+| iPad Pro 11-inch (M4) Wi-Fi + Cellular | iPad16,4 | M4 | 实验模式 | e93dad04 (4 机型) | 否 |
+| iPad Pro 13-inch Wi-Fi + Cellular (M5) | iPad17,4 | M5 | 实验模式 | 87398eaf (4 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) Wi-Fi (1 or 2 TB) | iPad13,5 | M1 | 实验模式 | 337f389b (8 机型) | 否 |
+| iPad Pro 12.9-inch (6th generation) Wi-Fi | iPad14,5 | M2 | 实验模式 | e625763c (4 机型) | 否 |
+| iPad Air 13-inch (M3) Wi-Fi | iPad15,5 | M3 | 实验模式 | 73f0b171 (4 机型) | 否 |
+| iPad Pro 13-inch (M4) Wi-Fi | iPad16,5 | M4 | 实验模式 | e93dad04 (4 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) Wi-Fi + Cellular | iPad13,6 | M1 | 实验模式 | 337f389b (8 机型) | 否 |
+| iPad Pro 12.9-inch (6th generation) Wi-Fi + Cellular | iPad14,6 | M2 | 实验模式 | e625763c (4 机型) | 否 |
+| iPad Air 13-inch (M3) Wi-Fi + Cellular | iPad15,6 | M3 | 实验模式 | 73f0b171 (4 机型) | 否 |
+| iPad Pro 13-inch (M4) Wi-Fi + Cellular | iPad16,6 | M4 | 实验模式 | e93dad04 (4 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) Wi-Fi + Cellular (1 or 2 TB) | iPad13,7 | M1 | 实验模式 | 337f389b (8 机型) | 否 |
+| iPad (A16) Wi-Fi | iPad15,7 | A16 | 实验模式 | d3479eff (1 机型) | 否 |
+| iPhone 18 Pro Max (Global) | iPhone19,7 | A20 Pro | 实验模式 | a67e89ac (2 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) Wi-Fi | iPad13,8 | M1 | 实验模式 | 337f389b (8 机型) | 否 |
+| iPad Air 11-inch (M2) | iPad14,8 | M2 | 实验模式 | 65d43236 (2 机型) | 否 |
+| iPad (A16) Wi-Fi + Cellular | iPad15,8 | A16 | 实验模式 | baecaaf9 (1 机型) | 否 |
+| iPad Air 11-inch (M4) Wi-Fi | iPad16,8 | M4 | 实验模式 | 90831799 (4 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) Wi-Fi (1 or 2 TB) | iPad13,9 | M1 | 实验模式 | 337f389b (8 机型) | 否 |
+| iPad Air 11-inch (M2) Wi-Fi + Cellular | iPad14,9 | M2 | 实验模式 | 65d43236 (2 机型) | 否 |
+| iPad Air 11-inch (M4) Wi-Fi + Cellular | iPad16,9 | M4 | 实验模式 | 90831799 (4 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) Wi-Fi + Cellular | iPad13,10 | M1 | 实验模式 | 337f389b (8 机型) | 否 |
+| iPad Air 13-inch (M2) Wi-Fi | iPad14,10 | M2 | 实验模式 | 66197232 (2 机型) | 否 |
+| iPad Air 13-inch (M4) Wi-Fi | iPad16,10 | M4 | 实验模式 | 90831799 (4 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) Wi-Fi + Cellular (1 or 2 TB) | iPad13,11 | M1 | 实验模式 | 337f389b (8 机型) | 否 |
+| iPad Air 13-inch (M2) Wi-Fi + Cellular | iPad14,11 | M2 | 实验模式 | 66197232 (2 机型) | 否 |
+| iPad Air 13-inch (M4) Wi-Fi + Cellular | iPad16,11 | M4 | 实验模式 | 90831799 (4 机型) | 否 |
+| iPad Air (5th generation) Wi-Fi | iPad13,16 | M1 | 实验模式 | ac886523 (2 机型) | 否 |
+| iPad Air (5th generation) Wi-Fi + Cellular | iPad13,17 | M1 | 实验模式 | ac886523 (2 机型) | 否 |
+| iPad (10th generation) Wi-Fi | iPad13,18 | A14 | 实验模式 | 3384d5ab (2 机型) | 否 |
+| iPad (10th generation) Wi-Fi + Cellular | iPad13,19 | A14 | 实验模式 | 3384d5ab (2 机型) | 否 |
 | iPhone 11 Pro | iPhone12,3 | A13 | 已拦截：缺 ANE 载体方案 | 51876a9d (2 机型) | 否 |
 | iPhone 11 Pro Max | iPhone12,5 | A13 | 已拦截：缺 ANE 载体方案 | 51876a9d (2 机型) | 否 |
 | iPhone SE (2020) | iPhone12,8 | A13 | 已拦截：缺 ANE 载体方案 | 271414e4 (1 机型) | 否 |
+| iPad Pro 11-inch (2nd generation) Wi-Fi | iPad8,9 | A12Z | 已拦截：缺 ANE 载体方案 | 3cf759d1 (4 机型) | 否 |
+| iPad Pro 11-inch (2nd generation) Wi-Fi + Cellular | iPad8,10 | A12Z | 已拦截：缺 ANE 载体方案 | 3cf759d1 (4 机型) | 否 |
+| iPad Pro 12.9-inch (4th generation) Wi-Fi | iPad8,11 | A12Z | 已拦截：缺 ANE 载体方案 | 3cf759d1 (4 机型) | 否 |
+| iPad Pro 12.9-inch (4th generation) Wi-Fi + Cellular | iPad8,12 | A12Z | 已拦截：缺 ANE 载体方案 | 3cf759d1 (4 机型) | 否 |
 
 ### iOS 27.0.1 (`24A446`)
 
@@ -140,20 +232,55 @@
 | iPhone SE (2020) | iPhone12,8 | A13 | 已支持 | db2e20b3 (1 机型) | 否 |
 | iPhone 14 Plus | iPhone14,8 | A15 | 已支持 | c28f4fc9 (2 机型) | 否 |
 | iPad Air 5 | iPad13,17 | M1 | 已支持 | a89069cb (2 机型) | 是 |
-| iPad (9th generation) | iPad12,1 | A13 | 实验模式 | b05907a1 (1 机型) | 否 |
-| iPad mini (6th generation) | iPad14,1 | A15 | 实验模式 | c9e98916 (1 机型) | 否 |
-| iPad Pro 11-inch (M5) | iPad17,1 | M5 | 实验模式 | 38e6d9fa (1 机型) | 否 |
-| iPad Pro 11-inch (M4) | iPad16,3 | M4 | 实验模式 | c4f690dc (2 机型) | 否 |
-| iPad Pro 11-inch (3rd generation) | iPad13,4 | M1 | 实验模式 | d6715b58 (3 机型) | 否 |
-| iPad Pro 11-inch (4th generation) | iPad14,4 | M2 | 实验模式 | 9bb7bb12 (2 机型) | 否 |
-| iPad Pro 12.9-inch (6th generation) | iPad14,5 | M2 | 实验模式 | 9bb7bb12 (2 机型) | 否 |
-| iPad Pro 11-inch (3rd generation) | iPad13,6 | M1 | 实验模式 | d6715b58 (3 机型) | 否 |
-| iPad Pro 13-inch (M4) | iPad16,6 | M4 | 实验模式 | c4f690dc (2 机型) | 否 |
+| iPad (9th generation) | iPad12,1 | A13 | 实验模式 | b05907a1 (2 机型) | 否 |
+| iPad Air (4th generation) Wi-Fi | iPad13,1 | A14 | 实验模式 | 9264df4d (2 机型) | 否 |
+| iPad mini (6th generation) | iPad14,1 | A15 | 实验模式 | c9e98916 (2 机型) | 否 |
+| iPad mini (A17 Pro) Wi-Fi | iPad16,1 | A17 Pro | 实验模式 | 4bc5a005 (2 机型) | 否 |
+| iPad Pro 11-inch (M5) | iPad17,1 | M5 | 实验模式 | 38e6d9fa (4 机型) | 否 |
+| iPad (9th generation) Wi-Fi + Cellular | iPad12,2 | A13 | 实验模式 | b05907a1 (2 机型) | 否 |
+| iPad Air (4th generation) Wi-Fi + Cellular | iPad13,2 | A14 | 实验模式 | 9264df4d (2 机型) | 否 |
+| iPad mini (6th generation) Wi-Fi + Cellular | iPad14,2 | A15 | 实验模式 | c9e98916 (2 机型) | 否 |
+| iPad mini (A17 Pro) Wi-Fi + Cellular | iPad16,2 | A17 Pro | 实验模式 | 4bc5a005 (2 机型) | 否 |
+| iPad Pro 11-inch Wi-Fi + Cellular (M5) | iPad17,2 | M5 | 实验模式 | 38e6d9fa (4 机型) | 否 |
+| iPad Pro 11-inch (4th generation) Wi-Fi | iPad14,3 | M2 | 实验模式 | 9bb7bb12 (4 机型) | 否 |
+| iPad Air 11-inch (M3) Wi-Fi | iPad15,3 | M3 | 实验模式 | f1971acf (4 机型) | 否 |
+| iPad Pro 11-inch (M4) | iPad16,3 | M4 | 实验模式 | c4f690dc (4 机型) | 否 |
+| iPad Pro 13-inch Wi-Fi (M5) | iPad17,3 | M5 | 实验模式 | 38e6d9fa (4 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) | iPad13,4 | M1 | 实验模式 | d6715b58 (8 机型) | 否 |
+| iPad Pro 11-inch (4th generation) | iPad14,4 | M2 | 实验模式 | 9bb7bb12 (4 机型) | 否 |
+| iPad Air 11-inch (M3) Wi-Fi + Cellular | iPad15,4 | M3 | 实验模式 | f1971acf (4 机型) | 否 |
+| iPad Pro 11-inch (M4) Wi-Fi + Cellular | iPad16,4 | M4 | 实验模式 | c4f690dc (4 机型) | 否 |
+| iPad Pro 13-inch Wi-Fi + Cellular (M5) | iPad17,4 | M5 | 实验模式 | 38e6d9fa (4 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) Wi-Fi (1 or 2 TB) | iPad13,5 | M1 | 实验模式 | d6715b58 (8 机型) | 否 |
+| iPad Pro 12.9-inch (6th generation) | iPad14,5 | M2 | 实验模式 | 9bb7bb12 (4 机型) | 否 |
+| iPad Air 13-inch (M3) Wi-Fi | iPad15,5 | M3 | 实验模式 | f1971acf (4 机型) | 否 |
+| iPad Pro 13-inch (M4) Wi-Fi | iPad16,5 | M4 | 实验模式 | c4f690dc (4 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) | iPad13,6 | M1 | 实验模式 | d6715b58 (8 机型) | 否 |
+| iPad Pro 12.9-inch (6th generation) Wi-Fi + Cellular | iPad14,6 | M2 | 实验模式 | 9bb7bb12 (4 机型) | 否 |
+| iPad Air 13-inch (M3) Wi-Fi + Cellular | iPad15,6 | M3 | 实验模式 | f1971acf (4 机型) | 否 |
+| iPad Pro 13-inch (M4) | iPad16,6 | M4 | 实验模式 | c4f690dc (4 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) Wi-Fi + Cellular (1 or 2 TB) | iPad13,7 | M1 | 实验模式 | d6715b58 (8 机型) | 否 |
 | iPad (A16) | iPad15,7 | A16 | 实验模式 | 1a7a9f4b (1 机型) | 否 |
-| iPad Pro 12.9-inch (5th generation) | iPad13,8 | M1 | 实验模式 | d6715b58 (3 机型) | 否 |
-| iPad Air 11-inch (M2) | iPad14,8 | M2 | 实验模式 | cfedf802 (1 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) | iPad13,8 | M1 | 实验模式 | d6715b58 (8 机型) | 否 |
+| iPad Air 11-inch (M2) | iPad14,8 | M2 | 实验模式 | cfedf802 (2 机型) | 否 |
+| iPad (A16) Wi-Fi + Cellular | iPad15,8 | A16 | 实验模式 | 2ce1d35c (1 机型) | 否 |
+| iPad Air 11-inch (M4) Wi-Fi | iPad16,8 | M4 | 实验模式 | 498ab27f (4 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) Wi-Fi (1 or 2 TB) | iPad13,9 | M1 | 实验模式 | d6715b58 (8 机型) | 否 |
+| iPad Air 11-inch (M2) Wi-Fi + Cellular | iPad14,9 | M2 | 实验模式 | cfedf802 (2 机型) | 否 |
+| iPad Air 11-inch (M4) Wi-Fi + Cellular | iPad16,9 | M4 | 实验模式 | 498ab27f (4 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) Wi-Fi + Cellular | iPad13,10 | M1 | 实验模式 | d6715b58 (8 机型) | 否 |
+| iPad Air 13-inch (M2) Wi-Fi | iPad14,10 | M2 | 实验模式 | a080ebb3 (2 机型) | 否 |
+| iPad Air 13-inch (M4) Wi-Fi | iPad16,10 | M4 | 实验模式 | 498ab27f (4 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) Wi-Fi + Cellular (1 or 2 TB) | iPad13,11 | M1 | 实验模式 | d6715b58 (8 机型) | 否 |
+| iPad Air 13-inch (M2) Wi-Fi + Cellular | iPad14,11 | M2 | 实验模式 | a080ebb3 (2 机型) | 否 |
+| iPad Air 13-inch (M4) Wi-Fi + Cellular | iPad16,11 | M4 | 实验模式 | 498ab27f (4 机型) | 否 |
 | iPad Air 5 | iPad13,16 | M1 | 实验模式 | a89069cb (2 机型) | 否 |
-| iPad (10th generation) | iPad13,18 | A14 | 实验模式 | 03c2bad0 (1 机型) | 否 |
+| iPad (10th generation) | iPad13,18 | A14 | 实验模式 | 03c2bad0 (2 机型) | 否 |
+| iPad (10th generation) Wi-Fi + Cellular | iPad13,19 | A14 | 实验模式 | 03c2bad0 (2 机型) | 否 |
+| iPad Pro 11-inch (2nd generation) Wi-Fi | iPad8,9 | A12Z | 已拦截：缺 ANE 载体方案 | ab36a00c (4 机型) | 否 |
+| iPad Pro 11-inch (2nd generation) Wi-Fi + Cellular | iPad8,10 | A12Z | 已拦截：缺 ANE 载体方案 | ab36a00c (4 机型) | 否 |
+| iPad Pro 12.9-inch (4th generation) Wi-Fi | iPad8,11 | A12Z | 已拦截：缺 ANE 载体方案 | ab36a00c (4 机型) | 否 |
+| iPad Pro 12.9-inch (4th generation) Wi-Fi + Cellular | iPad8,12 | A12Z | 已拦截：缺 ANE 载体方案 | ab36a00c (4 机型) | 否 |
 
 ### iOS 27.1 (`24A94232`)
 
@@ -201,12 +328,67 @@
 | iPhone 18 Pro Max | iPhone19,7 | A20 | 已支持 | 1aaf47db (3 机型) | 否 |
 | iPhone SE (2020) | iPhone12,8 | A13 | 已支持 | 0352db00 (1 机型) | 否 |
 | iPhone 14 Plus | iPhone14,8 | A15 | 已支持 | c81fb9d2 (2 机型) | 否 |
-| iPad Air (4th generation) | iPad13,1 | A14 | 实验模式 | 926c7e8e (1 机型) | 否 |
+| iPad (9th generation) Wi-Fi | iPad12,1 | A13 | 实验模式 | 250337d4 (2 机型) | 否 |
+| iPad Air (4th generation) | iPad13,1 | A14 | 实验模式 | 926c7e8e (2 机型) | 否 |
+| iPad mini (6th generation) Wi-Fi | iPad14,1 | A15 | 实验模式 | b34df4ae (2 机型) | 否 |
+| iPad mini (A17 Pro) Wi-Fi | iPad16,1 | A17 Pro | 实验模式 | 784cdb7d (2 机型) | 否 |
+| iPad Pro 11-inch Wi-Fi (M5) | iPad17,1 | M5 | 实验模式 | e5e9b429 (4 机型) | 否 |
 | iPhone 12 mini | iPhone13,1 | A14 | 实验模式 | 5edba8ba (4 机型) | 否 |
+| iPad (9th generation) Wi-Fi + Cellular | iPad12,2 | A13 | 实验模式 | 250337d4 (2 机型) | 否 |
+| iPad Air (4th generation) Wi-Fi + Cellular | iPad13,2 | A14 | 实验模式 | 926c7e8e (2 机型) | 否 |
+| iPad mini (6th generation) Wi-Fi + Cellular | iPad14,2 | A15 | 实验模式 | b34df4ae (2 机型) | 否 |
+| iPad mini (A17 Pro) Wi-Fi + Cellular | iPad16,2 | A17 Pro | 实验模式 | 784cdb7d (2 机型) | 否 |
+| iPad Pro 11-inch Wi-Fi + Cellular (M5) | iPad17,2 | M5 | 实验模式 | e5e9b429 (4 机型) | 否 |
 | iPhone 12 | iPhone13,2 | A14 | 实验模式 | 5edba8ba (4 机型) | 否 |
+| iPad Pro 11-inch (4th generation) Wi-Fi | iPad14,3 | M2 | 实验模式 | fecb9b3b (4 机型) | 否 |
+| iPad Air 11-inch (M3) Wi-Fi | iPad15,3 | M3 | 实验模式 | e8a7c1e7 (4 机型) | 否 |
+| iPad Pro 11-inch (M4) Wi-Fi | iPad16,3 | M4 | 实验模式 | 5035b45d (4 机型) | 否 |
+| iPad Pro 13-inch Wi-Fi (M5) | iPad17,3 | M5 | 实验模式 | e5e9b429 (4 机型) | 否 |
 | iPhone 12 Pro | iPhone13,3 | A14 | 实验模式 | 5edba8ba (4 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) Wi-Fi | iPad13,4 | M1 | 实验模式 | 3d062cb7 (8 机型) | 否 |
+| iPad Pro 11-inch (4th generation) Wi-Fi + Cellular | iPad14,4 | M2 | 实验模式 | fecb9b3b (4 机型) | 否 |
+| iPad Air 11-inch (M3) Wi-Fi + Cellular | iPad15,4 | M3 | 实验模式 | e8a7c1e7 (4 机型) | 否 |
+| iPad Pro 11-inch (M4) Wi-Fi + Cellular | iPad16,4 | M4 | 实验模式 | 5035b45d (4 机型) | 否 |
+| iPad Pro 13-inch Wi-Fi + Cellular (M5) | iPad17,4 | M5 | 实验模式 | e5e9b429 (4 机型) | 否 |
 | iPhone 12 Pro Max | iPhone13,4 | A14 | 实验模式 | 5edba8ba (4 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) Wi-Fi (1 or 2 TB) | iPad13,5 | M1 | 实验模式 | 3d062cb7 (8 机型) | 否 |
+| iPad Pro 12.9-inch (6th generation) Wi-Fi | iPad14,5 | M2 | 实验模式 | fecb9b3b (4 机型) | 否 |
+| iPad Air 13-inch (M3) Wi-Fi | iPad15,5 | M3 | 实验模式 | e8a7c1e7 (4 机型) | 否 |
+| iPad Pro 13-inch (M4) Wi-Fi | iPad16,5 | M4 | 实验模式 | 5035b45d (4 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) Wi-Fi + Cellular | iPad13,6 | M1 | 实验模式 | 3d062cb7 (8 机型) | 否 |
+| iPad Pro 12.9-inch (6th generation) Wi-Fi + Cellular | iPad14,6 | M2 | 实验模式 | fecb9b3b (4 机型) | 否 |
+| iPad Air 13-inch (M3) Wi-Fi + Cellular | iPad15,6 | M3 | 实验模式 | e8a7c1e7 (4 机型) | 否 |
+| iPad Pro 13-inch (M4) Wi-Fi + Cellular | iPad16,6 | M4 | 实验模式 | 5035b45d (4 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) Wi-Fi + Cellular (1 or 2 TB) | iPad13,7 | M1 | 实验模式 | 3d062cb7 (8 机型) | 否 |
 | iPad (A16) | iPad15,7 | A16 | 实验模式 | 0ed8204d (1 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) Wi-Fi | iPad13,8 | M1 | 实验模式 | 3d062cb7 (8 机型) | 否 |
+| iPad Air 11-inch (M2) Wi-Fi | iPad14,8 | M2 | 实验模式 | 567d330f (2 机型) | 否 |
+| iPad (A16) Wi-Fi + Cellular | iPad15,8 | A16 | 实验模式 | 4bcc88b6 (1 机型) | 否 |
+| iPad Air 11-inch (M4) Wi-Fi | iPad16,8 | M4 | 实验模式 | 5454229b (4 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) Wi-Fi (1 or 2 TB) | iPad13,9 | M1 | 实验模式 | 3d062cb7 (8 机型) | 否 |
+| iPad Air 11-inch (M2) Wi-Fi + Cellular | iPad14,9 | M2 | 实验模式 | 567d330f (2 机型) | 否 |
+| iPad Air 11-inch (M4) Wi-Fi + Cellular | iPad16,9 | M4 | 实验模式 | 5454229b (4 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) Wi-Fi + Cellular | iPad13,10 | M1 | 实验模式 | 3d062cb7 (8 机型) | 否 |
+| iPad Air 13-inch (M2) Wi-Fi | iPad14,10 | M2 | 实验模式 | e7584b45 (2 机型) | 否 |
+| iPad Air 13-inch (M4) Wi-Fi | iPad16,10 | M4 | 实验模式 | 5454229b (4 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) Wi-Fi + Cellular (1 or 2 TB) | iPad13,11 | M1 | 实验模式 | 3d062cb7 (8 机型) | 否 |
+| iPad Air 13-inch (M2) Wi-Fi + Cellular | iPad14,11 | M2 | 实验模式 | e7584b45 (2 机型) | 否 |
+| iPad Air 13-inch (M4) Wi-Fi + Cellular | iPad16,11 | M4 | 实验模式 | 5454229b (4 机型) | 否 |
+| iPad Air (5th generation) Wi-Fi | iPad13,16 | M1 | 实验模式 | febeeaad (2 机型) | 否 |
+| iPad Air (5th generation) Wi-Fi + Cellular | iPad13,17 | M1 | 实验模式 | febeeaad (2 机型) | 否 |
+| iPad (10th generation) Wi-Fi | iPad13,18 | A14 | 实验模式 | 412bfafa (2 机型) | 否 |
+| iPad (10th generation) Wi-Fi + Cellular | iPad13,19 | A14 | 实验模式 | 412bfafa (2 机型) | 否 |
+| iPad Pro 11-inch (2nd generation) Wi-Fi | iPad8,9 | A12Z | 已拦截：缺 ANE 载体方案 | ba094e2d (4 机型) | 否 |
+| iPad Pro 11-inch (2nd generation) Wi-Fi + Cellular | iPad8,10 | A12Z | 已拦截：缺 ANE 载体方案 | ba094e2d (4 机型) | 否 |
+| iPad Pro 12.9-inch (4th generation) Wi-Fi | iPad8,11 | A12Z | 已拦截：缺 ANE 载体方案 | ba094e2d (4 机型) | 否 |
+| iPad Pro 12.9-inch (4th generation) Wi-Fi + Cellular | iPad8,12 | A12Z | 已拦截：缺 ANE 载体方案 | ba094e2d (4 机型) | 否 |
+
+### iOS 27.2 (`24B8120`)
+
+| 设备 | 型号 | 芯片 | 状态 | 内核组 | 已实测 |
+| --- | --- | --- | --- | --- | --- |
+| iPad mini (A20 Pro) Wi-Fi | iPad19,1 | A20 Pro | 实验模式 | dfae4cac (2 机型) | 否 |
+| iPad mini (A20 Pro) Wi-Fi + Cellular | iPad19,2 | A20 Pro | 实验模式 | dfae4cac (2 机型) | 否 |
 
 ### iOS 27.2 (`24B91020`)
 
@@ -218,8 +400,90 @@
 
 | 设备 | 型号 | 芯片 | 状态 | 内核组 | 已实测 |
 | --- | --- | --- | --- | --- | --- |
-| iPhone 15 Pro Max | iPhone16,2 | A17 Pro | 实验模式 | acc820ae (1 机型) | 否 |
-| iPhone 16 Pro Max | iPhone17,2 | A18 Pro | 实验模式 | 56789572 (1 机型) | 否 |
+| iPad (9th generation) Wi-Fi | iPad12,1 | A13 | 实验模式 | 6c41e147 (2 机型) | 否 |
+| iPad Air (4th generation) Wi-Fi | iPad13,1 | A14 | 实验模式 | 04463462 (2 机型) | 否 |
+| iPad mini (6th generation) Wi-Fi | iPad14,1 | A15 | 实验模式 | 76419263 (2 机型) | 否 |
+| iPad mini (A17 Pro) Wi-Fi | iPad16,1 | A17 Pro | 实验模式 | c5a8ba8f (2 机型) | 否 |
+| iPad Pro 11-inch Wi-Fi (M5) | iPad17,1 | M5 | 实验模式 | 394b224e (4 机型) | 否 |
+| iPhone 11 | iPhone12,1 | A13 | 实验模式 | b94f15a2 (1 机型) | 否 |
+| iPhone 12 mini | iPhone13,1 | A14 | 实验模式 | 5562f67a (4 机型) | 否 |
+| iPhone 15 Pro | iPhone16,1 | A17 Pro | 实验模式 | acc820ae (2 机型) | 否 |
+| iPhone 16 Pro | iPhone17,1 | A18 Pro | 实验模式 | 56789572 (3 机型) | 否 |
+| iPhone 17 Pro | iPhone18,1 | A19 Pro | 实验模式 | 0049f3e0 (2 机型) | 否 |
+| iPad (9th generation) Wi-Fi + Cellular | iPad12,2 | A13 | 实验模式 | 6c41e147 (2 机型) | 否 |
+| iPad Air (4th generation) Wi-Fi + Cellular | iPad13,2 | A14 | 实验模式 | 04463462 (2 机型) | 否 |
+| iPad mini (6th generation) Wi-Fi + Cellular | iPad14,2 | A15 | 实验模式 | 76419263 (2 机型) | 否 |
+| iPad mini (A17 Pro) Wi-Fi + Cellular | iPad16,2 | A17 Pro | 实验模式 | c5a8ba8f (2 机型) | 否 |
+| iPad Pro 11-inch Wi-Fi + Cellular (M5) | iPad17,2 | M5 | 实验模式 | 394b224e (4 机型) | 否 |
+| iPhone 12 | iPhone13,2 | A14 | 实验模式 | 5562f67a (4 机型) | 否 |
+| iPhone 13 Pro | iPhone14,2 | A15 | 实验模式 | c87e374c (4 机型) | 否 |
+| iPhone 14 Pro | iPhone15,2 | A16 | 实验模式 | 088f48d4 (2 机型) | 否 |
+| iPhone 15 Pro Max | iPhone16,2 | A17 Pro | 实验模式 | acc820ae (2 机型) | 否 |
+| iPhone 16 Pro Max | iPhone17,2 | A18 Pro | 实验模式 | 56789572 (3 机型) | 否 |
+| iPhone 17 Pro Max | iPhone18,2 | A19 Pro | 实验模式 | 0049f3e0 (2 机型) | 否 |
+| iPhone 18 Pro | iPhone19,2 | A20 Pro | 实验模式 | bb198b08 (1 机型) | 否 |
+| iPad Pro 11-inch (4th generation) Wi-Fi | iPad14,3 | M2 | 实验模式 | ddd7c7b8 (4 机型) | 否 |
+| iPad Air 11-inch (M3) Wi-Fi | iPad15,3 | M3 | 实验模式 | cabc4aff (4 机型) | 否 |
+| iPad Pro 11-inch (M4) Wi-Fi | iPad16,3 | M4 | 实验模式 | 911bd1f0 (4 机型) | 否 |
+| iPad Pro 13-inch Wi-Fi (M5) | iPad17,3 | M5 | 实验模式 | 394b224e (4 机型) | 否 |
+| iPhone 11 Pro | iPhone12,3 | A13 | 实验模式 | 11aea386 (2 机型) | 否 |
+| iPhone 12 Pro | iPhone13,3 | A14 | 实验模式 | 5562f67a (4 机型) | 否 |
+| iPhone 13 Pro Max | iPhone14,3 | A15 | 实验模式 | c87e374c (4 机型) | 否 |
+| iPhone 14 Pro Max | iPhone15,3 | A16 | 实验模式 | 088f48d4 (2 机型) | 否 |
+| iPhone 16 | iPhone17,3 | A18 | 实验模式 | 7cb4a9ed (1 机型) | 否 |
+| iPhone 17 | iPhone18,3 | A19 | 实验模式 | a09a7e5d (1 机型) | 否 |
+| iPhone 18 Pro Max (US) | iPhone19,3 | A20 Pro | 实验模式 | 8c4048e2 (1 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) Wi-Fi | iPad13,4 | M1 | 实验模式 | 8542512d (8 机型) | 否 |
+| iPad Pro 11-inch (4th generation) Wi-Fi + Cellular | iPad14,4 | M2 | 实验模式 | ddd7c7b8 (4 机型) | 否 |
+| iPad Air 11-inch (M3) Wi-Fi + Cellular | iPad15,4 | M3 | 实验模式 | cabc4aff (4 机型) | 否 |
+| iPad Pro 11-inch (M4) Wi-Fi + Cellular | iPad16,4 | M4 | 实验模式 | 911bd1f0 (4 机型) | 否 |
+| iPad Pro 13-inch Wi-Fi + Cellular (M5) | iPad17,4 | M5 | 实验模式 | 394b224e (4 机型) | 否 |
+| iPhone 12 Pro Max | iPhone13,4 | A14 | 实验模式 | 5562f67a (4 机型) | 否 |
+| iPhone 13 mini | iPhone14,4 | A15 | 实验模式 | c87e374c (4 机型) | 否 |
+| iPhone 15 | iPhone15,4 | A16 | 实验模式 | d9b2373e (2 机型) | 否 |
+| iPhone 16 Plus | iPhone17,4 | A18 | 实验模式 | 56789572 (3 机型) | 否 |
+| iPhone Air | iPhone18,4 | A19 Pro | 实验模式 | 757680bd (1 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) Wi-Fi (1 or 2 TB) | iPad13,5 | M1 | 实验模式 | 8542512d (8 机型) | 否 |
+| iPad Pro 12.9-inch (6th generation) Wi-Fi | iPad14,5 | M2 | 实验模式 | ddd7c7b8 (4 机型) | 否 |
+| iPad Air 13-inch (M3) Wi-Fi | iPad15,5 | M3 | 实验模式 | cabc4aff (4 机型) | 否 |
+| iPad Pro 13-inch (M4) Wi-Fi | iPad16,5 | M4 | 实验模式 | 911bd1f0 (4 机型) | 否 |
+| iPhone 11 Pro Max | iPhone12,5 | A13 | 实验模式 | 11aea386 (2 机型) | 否 |
+| iPhone 13 | iPhone14,5 | A15 | 实验模式 | c87e374c (4 机型) | 否 |
+| iPhone 15 Plus | iPhone15,5 | A16 | 实验模式 | d9b2373e (2 机型) | 否 |
+| iPhone 16e | iPhone17,5 | A18 | 实验模式 | cbb31748 (1 机型) | 否 |
+| iPhone 17e | iPhone18,5 | A19 | 实验模式 | f69e656b (1 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) Wi-Fi + Cellular | iPad13,6 | M1 | 实验模式 | 8542512d (8 机型) | 否 |
+| iPad Pro 12.9-inch (6th generation) Wi-Fi + Cellular | iPad14,6 | M2 | 实验模式 | ddd7c7b8 (4 机型) | 否 |
+| iPad Air 13-inch (M3) Wi-Fi + Cellular | iPad15,6 | M3 | 实验模式 | cabc4aff (4 机型) | 否 |
+| iPad Pro 13-inch (M4) Wi-Fi + Cellular | iPad16,6 | M4 | 实验模式 | 911bd1f0 (4 机型) | 否 |
+| iPhone SE (3rd generation) | iPhone14,6 | A15 | 实验模式 | 2d36dcb8 (1 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) Wi-Fi + Cellular (1 or 2 TB) | iPad13,7 | M1 | 实验模式 | 8542512d (8 机型) | 否 |
+| iPad (A16) Wi-Fi | iPad15,7 | A16 | 实验模式 | f8a30a87 (1 机型) | 否 |
+| iPhone 14 | iPhone14,7 | A15 | 实验模式 | 7afbff54 (2 机型) | 否 |
+| iPhone 18 Pro Max (Global) | iPhone19,7 | A20 Pro | 实验模式 | 25534b6c (1 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) Wi-Fi | iPad13,8 | M1 | 实验模式 | 8542512d (8 机型) | 否 |
+| iPad Air 11-inch (M2) Wi-Fi | iPad14,8 | M2 | 实验模式 | fc6a4550 (2 机型) | 否 |
+| iPad (A16) Wi-Fi + Cellular | iPad15,8 | A16 | 实验模式 | ebeb909c (1 机型) | 否 |
+| iPad Air 11-inch (M4) Wi-Fi | iPad16,8 | M4 | 实验模式 | 3f33932e (4 机型) | 否 |
+| iPhone SE (2nd generation) | iPhone12,8 | A13 | 实验模式 | fe215138 (1 机型) | 否 |
+| iPhone 14 Plus | iPhone14,8 | A15 | 实验模式 | 7afbff54 (2 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) Wi-Fi (1 or 2 TB) | iPad13,9 | M1 | 实验模式 | 8542512d (8 机型) | 否 |
+| iPad Air 11-inch (M2) Wi-Fi + Cellular | iPad14,9 | M2 | 实验模式 | fc6a4550 (2 机型) | 否 |
+| iPad Air 11-inch (M4) Wi-Fi + Cellular | iPad16,9 | M4 | 实验模式 | 3f33932e (4 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) Wi-Fi + Cellular | iPad13,10 | M1 | 实验模式 | 8542512d (8 机型) | 否 |
+| iPad Air 13-inch (M2) Wi-Fi | iPad14,10 | M2 | 实验模式 | ef2d1d53 (2 机型) | 否 |
+| iPad Air 13-inch (M4) Wi-Fi | iPad16,10 | M4 | 实验模式 | 3f33932e (4 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) Wi-Fi + Cellular (1 or 2 TB) | iPad13,11 | M1 | 实验模式 | 8542512d (8 机型) | 否 |
+| iPad Air 13-inch (M2) Wi-Fi + Cellular | iPad14,11 | M2 | 实验模式 | ef2d1d53 (2 机型) | 否 |
+| iPad Air 13-inch (M4) Wi-Fi + Cellular | iPad16,11 | M4 | 实验模式 | 3f33932e (4 机型) | 否 |
+| iPad Air (5th generation) Wi-Fi | iPad13,16 | M1 | 实验模式 | 3a36b20e (2 机型) | 否 |
+| iPad Air (5th generation) Wi-Fi + Cellular | iPad13,17 | M1 | 实验模式 | 3a36b20e (2 机型) | 否 |
+| iPad (10th generation) Wi-Fi | iPad13,18 | A14 | 实验模式 | 9b30c234 (2 机型) | 否 |
+| iPad (10th generation) Wi-Fi + Cellular | iPad13,19 | A14 | 实验模式 | 9b30c234 (2 机型) | 否 |
+| iPad Pro 11-inch (2nd generation) Wi-Fi | iPad8,9 | A12Z | 已拦截：缺 ANE 载体方案 | 3455f77b (4 机型) | 否 |
+| iPad Pro 11-inch (2nd generation) Wi-Fi + Cellular | iPad8,10 | A12Z | 已拦截：缺 ANE 载体方案 | 3455f77b (4 机型) | 否 |
+| iPad Pro 12.9-inch (4th generation) Wi-Fi | iPad8,11 | A12Z | 已拦截：缺 ANE 载体方案 | 3455f77b (4 机型) | 否 |
+| iPad Pro 12.9-inch (4th generation) Wi-Fi + Cellular | iPad8,12 | A12Z | 已拦截：缺 ANE 载体方案 | 3455f77b (4 机型) | 否 |
 
 ### iOS 27.2.1 (`24B156`)
 
@@ -255,17 +519,67 @@
 | iPhone 18 Pro Max | iPhone19,7 | A20 | 已支持 | 61c13ee6 (3 机型) | 否 |
 | iPhone SE (2020) | iPhone12,8 | A13 | 已支持 | 5d69eb50 (1 机型) | 否 |
 | iPhone 14 Plus | iPhone14,8 | A15 | 已支持 | 3bdfeb70 (2 机型) | 否 |
-| iPad (9th generation) | iPad12,1 | A13 | 实验模式 | 19a5fc8c (1 机型) | 否 |
-| iPad mini (A17 Pro) | iPad16,1 | A17 Pro | 实验模式 | a7dc6ed0 (1 机型) | 否 |
-| iPad Pro 11-inch (M5) | iPad17,1 | M5 | 实验模式 | 26766ede (2 机型) | 否 |
+| iPad (9th generation) | iPad12,1 | A13 | 实验模式 | 19a5fc8c (2 机型) | 否 |
+| iPad Air (4th generation) Wi-Fi | iPad13,1 | A14 | 实验模式 | bf127336 (2 机型) | 否 |
+| iPad mini (6th generation) Wi-Fi | iPad14,1 | A15 | 实验模式 | 7e59e4da (2 机型) | 否 |
+| iPad mini (A17 Pro) | iPad16,1 | A17 Pro | 实验模式 | a7dc6ed0 (2 机型) | 否 |
+| iPad Pro 11-inch (M5) | iPad17,1 | M5 | 实验模式 | 26766ede (4 机型) | 否 |
 | iPhone 12 mini | iPhone13,1 | A14 | 实验模式 | 2f50ac8d (4 机型) | 否 |
+| iPad (9th generation) Wi-Fi + Cellular | iPad12,2 | A13 | 实验模式 | 19a5fc8c (2 机型) | 否 |
+| iPad Air (4th generation) Wi-Fi + Cellular | iPad13,2 | A14 | 实验模式 | bf127336 (2 机型) | 否 |
+| iPad mini (6th generation) Wi-Fi + Cellular | iPad14,2 | A15 | 实验模式 | 7e59e4da (2 机型) | 否 |
+| iPad mini (A17 Pro) Wi-Fi + Cellular | iPad16,2 | A17 Pro | 实验模式 | a7dc6ed0 (2 机型) | 否 |
+| iPad Pro 11-inch Wi-Fi + Cellular (M5) | iPad17,2 | M5 | 实验模式 | 26766ede (4 机型) | 否 |
 | iPhone 12 | iPhone13,2 | A14 | 实验模式 | 2f50ac8d (4 机型) | 否 |
-| iPad Pro 11-inch (M4) | iPad16,3 | M4 | 实验模式 | 44577280 (1 机型) | 否 |
+| iPad Air 11-inch (M3) Wi-Fi | iPad15,3 | M3 | 实验模式 | cf4d34ab (4 机型) | 否 |
+| iPad Pro 11-inch (M4) | iPad16,3 | M4 | 实验模式 | 44577280 (4 机型) | 否 |
+| iPad Pro 13-inch Wi-Fi (M5) | iPad17,3 | M5 | 实验模式 | 26766ede (4 机型) | 否 |
 | iPhone 12 Pro | iPhone13,3 | A14 | 实验模式 | 2f50ac8d (4 机型) | 否 |
-| iPad Pro 13-inch (M5) | iPad17,4 | M5 | 实验模式 | 26766ede (2 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) Wi-Fi | iPad13,4 | M1 | 实验模式 | 5b4570a8 (8 机型) | 否 |
+| iPad Pro 11-inch (4th generation) Wi-Fi + Cellular | iPad14,4 | M2 | 实验模式 | 728da17f (4 机型) | 否 |
+| iPad Air 11-inch (M3) Wi-Fi + Cellular | iPad15,4 | M3 | 实验模式 | cf4d34ab (4 机型) | 否 |
+| iPad Pro 11-inch (M4) Wi-Fi + Cellular | iPad16,4 | M4 | 实验模式 | 44577280 (4 机型) | 否 |
+| iPad Pro 13-inch (M5) | iPad17,4 | M5 | 实验模式 | 26766ede (4 机型) | 否 |
 | iPhone 12 Pro Max | iPhone13,4 | A14 | 实验模式 | 2f50ac8d (4 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) Wi-Fi (1 or 2 TB) | iPad13,5 | M1 | 实验模式 | 5b4570a8 (8 机型) | 否 |
+| iPad Pro 12.9-inch (6th generation) Wi-Fi | iPad14,5 | M2 | 实验模式 | 728da17f (4 机型) | 否 |
+| iPad Air 13-inch (M3) Wi-Fi | iPad15,5 | M3 | 实验模式 | cf4d34ab (4 机型) | 否 |
+| iPad Pro 13-inch (M4) Wi-Fi | iPad16,5 | M4 | 实验模式 | 44577280 (4 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) Wi-Fi + Cellular | iPad13,6 | M1 | 实验模式 | 5b4570a8 (8 机型) | 否 |
+| iPad Pro 12.9-inch (6th generation) Wi-Fi + Cellular | iPad14,6 | M2 | 实验模式 | 728da17f (4 机型) | 否 |
+| iPad Air 13-inch (M3) Wi-Fi + Cellular | iPad15,6 | M3 | 实验模式 | cf4d34ab (4 机型) | 否 |
+| iPad Pro 13-inch (M4) Wi-Fi + Cellular | iPad16,6 | M4 | 实验模式 | 44577280 (4 机型) | 否 |
+| iPad Pro 11-inch (3rd generation) Wi-Fi + Cellular (1 or 2 TB) | iPad13,7 | M1 | 实验模式 | 5b4570a8 (8 机型) | 否 |
 | iPad (A16) | iPad15,7 | A16 | 实验模式 | 348c924b (1 机型) | 否 |
-| iPad (10th generation) | iPad13,18 | A14 | 实验模式 | 932bb799 (1 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) Wi-Fi | iPad13,8 | M1 | 实验模式 | 5b4570a8 (8 机型) | 否 |
+| iPad Air 11-inch (M2) Wi-Fi | iPad14,8 | M2 | 实验模式 | d20ff07e (2 机型) | 否 |
+| iPad (A16) Wi-Fi + Cellular | iPad15,8 | A16 | 实验模式 | 4a85e230 (1 机型) | 否 |
+| iPad Air 11-inch (M4) Wi-Fi | iPad16,8 | M4 | 实验模式 | 1d03338f (4 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) Wi-Fi (1 or 2 TB) | iPad13,9 | M1 | 实验模式 | 5b4570a8 (8 机型) | 否 |
+| iPad Air 11-inch (M2) Wi-Fi + Cellular | iPad14,9 | M2 | 实验模式 | d20ff07e (2 机型) | 否 |
+| iPad Air 11-inch (M4) Wi-Fi + Cellular | iPad16,9 | M4 | 实验模式 | 1d03338f (4 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) Wi-Fi + Cellular | iPad13,10 | M1 | 实验模式 | 5b4570a8 (8 机型) | 否 |
+| iPad Air 13-inch (M2) Wi-Fi | iPad14,10 | M2 | 实验模式 | 2e4e3038 (2 机型) | 否 |
+| iPad Air 13-inch (M4) Wi-Fi | iPad16,10 | M4 | 实验模式 | 1d03338f (4 机型) | 否 |
+| iPad Pro 12.9-inch (5th generation) Wi-Fi + Cellular (1 or 2 TB) | iPad13,11 | M1 | 实验模式 | 5b4570a8 (8 机型) | 否 |
+| iPad Air 13-inch (M2) Wi-Fi + Cellular | iPad14,11 | M2 | 实验模式 | 2e4e3038 (2 机型) | 否 |
+| iPad Air 13-inch (M4) Wi-Fi + Cellular | iPad16,11 | M4 | 实验模式 | 1d03338f (4 机型) | 否 |
+| iPad Air (5th generation) Wi-Fi | iPad13,16 | M1 | 实验模式 | a0809863 (2 机型) | 否 |
+| iPad Air (5th generation) Wi-Fi + Cellular | iPad13,17 | M1 | 实验模式 | a0809863 (2 机型) | 否 |
+| iPad (10th generation) | iPad13,18 | A14 | 实验模式 | 932bb799 (2 机型) | 否 |
+| iPad (10th generation) Wi-Fi + Cellular | iPad13,19 | A14 | 实验模式 | 932bb799 (2 机型) | 否 |
+| iPad Pro 11-inch (4th generation) Wi-Fi | iPad14,3 | M2 | 已拦截：缺 ANE 载体方案 | 728da17f (4 机型) | 否 |
+| iPad Pro 11-inch (2nd generation) Wi-Fi | iPad8,9 | A12Z | 已拦截：缺 ANE 载体方案 | b07e095a (4 机型) | 否 |
+| iPad Pro 11-inch (2nd generation) Wi-Fi + Cellular | iPad8,10 | A12Z | 已拦截：缺 ANE 载体方案 | b07e095a (4 机型) | 否 |
+| iPad Pro 12.9-inch (4th generation) Wi-Fi | iPad8,11 | A12Z | 已拦截：缺 ANE 载体方案 | b07e095a (4 机型) | 否 |
+| iPad Pro 12.9-inch (4th generation) Wi-Fi + Cellular | iPad8,12 | A12Z | 已拦截：缺 ANE 载体方案 | b07e095a (4 机型) | 否 |
+
+### iOS 27.2.1 (`24B8156`)
+
+| 设备 | 型号 | 芯片 | 状态 | 内核组 | 已实测 |
+| --- | --- | --- | --- | --- | --- |
+| iPad mini (A20 Pro) Wi-Fi | iPad19,1 | A20 Pro | 实验模式 | f04b9aef (2 机型) | 否 |
+| iPad mini (A20 Pro) Wi-Fi + Cellular | iPad19,2 | A20 Pro | 实验模式 | f04b9aef (2 机型) | 否 |
 
 ### iOS 27.2.1 (`24B91034`)
 
@@ -275,21 +589,23 @@
 
 ### iOS 27 测试版
 
-仅支持内核访问和文件工具，插件不可用。
+Kernel access and tools that change files only; tweaks don't work there.
 
 | 构建号 | 状态 | 设备 |
 | --- | --- | --- |
-| `24A5355q` | 已拦截：无配置测试版 | iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max, iPhone 12, iPhone 12 Pro, iPhone 12 Pro Max, iPhone 12 mini, iPhone 13, iPhone 13 Pro, iPhone 13 Pro Max, iPhone 13 mini, iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max, iPhone 15, iPhone 15 Plus, iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16, iPhone 16 Plus, iPhone 16 Pro, iPhone 16 Pro Max, iPhone 16e, iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 17e, iPhone Air, iPhone SE (2020), iPhone SE (3rd generation) |
-| `24A5370h` | 已拦截：无配置测试版 | iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max, iPhone 12, iPhone 12 Pro, iPhone 12 Pro Max, iPhone 12 mini, iPhone 13, iPhone 13 Pro, iPhone 13 Pro Max, iPhone 13 mini, iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max, iPhone 15, iPhone 15 Plus, iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16, iPhone 16 Plus, iPhone 16 Pro, iPhone 16 Pro Max, iPhone 16e, iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 17e, iPhone Air, iPhone SE (2020), iPhone SE (3rd generation) |
-| `24A5380h` | 已拦截：无配置测试版 | iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max, iPhone 12, iPhone 12 Pro, iPhone 12 Pro Max, iPhone 12 mini, iPhone 13, iPhone 13 Pro, iPhone 13 Pro Max, iPhone 13 mini, iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max, iPhone 15, iPhone 15 Plus, iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16, iPhone 16 Plus, iPhone 16 Pro, iPhone 16 Pro Max, iPhone 16e, iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 17e, iPhone Air, iPhone SE (2020), iPhone SE (3rd generation) |
-| `24A5390f` | 已拦截：无配置测试版 | iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max, iPhone 12, iPhone 12 Pro, iPhone 12 Pro Max, iPhone 12 mini, iPhone 13, iPhone 13 Pro, iPhone 13 Pro Max, iPhone 13 mini, iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max, iPhone 15, iPhone 15 Plus, iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16, iPhone 16 Plus, iPhone 16 Pro, iPhone 16 Pro Max, iPhone 16e, iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 17e, iPhone Air, iPhone SE (2020), iPhone SE (3rd generation) |
+| `24A5355q` | 测试版：仅文件工具 | iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max, iPhone 12, iPhone 12 Pro, iPhone 12 Pro Max, iPhone 12 mini, iPhone 13, iPhone 13 Pro, iPhone 13 Pro Max, iPhone 13 mini, iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max, iPhone 15, iPhone 15 Plus, iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16, iPhone 16 Plus, iPhone 16 Pro, iPhone 16 Pro Max, iPhone 16e, iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 17e, iPhone Air, iPhone SE (2020), iPhone SE (3rd generation) |
+| `24A5370h` | 测试版：仅文件工具 | iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max, iPhone 12, iPhone 12 Pro, iPhone 12 Pro Max, iPhone 12 mini, iPhone 13, iPhone 13 Pro, iPhone 13 Pro Max, iPhone 13 mini, iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max, iPhone 15, iPhone 15 Plus, iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16, iPhone 16 Plus, iPhone 16 Pro, iPhone 16 Pro Max, iPhone 16e, iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 17e, iPhone Air, iPhone SE (2020), iPhone SE (3rd generation) |
+| `24A5380h` | 测试版：仅文件工具 | iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max, iPhone 12, iPhone 12 Pro, iPhone 12 Pro Max, iPhone 12 mini, iPhone 13, iPhone 13 Pro, iPhone 13 Pro Max, iPhone 13 mini, iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max, iPhone 15, iPhone 15 Plus, iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16, iPhone 16 Plus, iPhone 16 Pro, iPhone 16 Pro Max, iPhone 16e, iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 17e, iPhone Air, iPhone SE (2020), iPhone SE (3rd generation) |
+| `24A5390f` | 测试版：仅文件工具 | iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max, iPhone 12, iPhone 12 Pro, iPhone 12 Pro Max, iPhone 12 mini, iPhone 13, iPhone 13 Pro, iPhone 13 Pro Max, iPhone 13 mini, iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max, iPhone 15, iPhone 15 Plus, iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16, iPhone 16 Plus, iPhone 16 Pro, iPhone 16 Pro Max, iPhone 16e, iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 17e, iPhone Air, iPhone SE (2020), iPhone SE (3rd generation) |
+| `24A5390f` | 已支持 | iPad17,3 |
 | `24A5408d` | 测试版：仅文件工具 | iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max, iPhone 12, iPhone 12 Pro, iPhone 12 Pro Max, iPhone 12 mini, iPhone 13, iPhone 13 Pro, iPhone 13 Pro Max, iPhone 13 mini, iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max, iPhone 15, iPhone 15 Plus, iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16, iPhone 16 Plus, iPhone 16 Pro, iPhone 16 Pro Max, iPhone 16e, iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 17e, iPhone Air, iPhone SE (2020), iPhone SE (3rd generation) |
 | `24A5418b` | 测试版：仅文件工具 | iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max, iPhone 12, iPhone 12 Pro, iPhone 12 Pro Max, iPhone 12 mini, iPhone 13, iPhone 13 Pro, iPhone 13 Pro Max, iPhone 13 mini, iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max, iPhone 15, iPhone 15 Plus, iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16, iPhone 16 Plus, iPhone 16 Pro, iPhone 16 Pro Max, iPhone 16e, iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 17e, iPhone Air, iPhone SE (2020), iPhone SE (3rd generation) |
 | `24A5424a` | 测试版：仅文件工具 | iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max, iPhone 12, iPhone 12 Pro, iPhone 12 Pro Max, iPhone 12 mini, iPhone 13, iPhone 13 Pro, iPhone 13 Pro Max, iPhone 13 mini, iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max, iPhone 15, iPhone 15 Plus, iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16, iPhone 16 Plus, iPhone 16 Pro, iPhone 16 Pro Max, iPhone 16e, iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 17e, iPhone Air, iPhone SE (2020), iPhone SE (3rd generation) |
 | `24A5430a` | 测试版：仅文件工具 | iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max, iPhone 12, iPhone 12 Pro, iPhone 12 Pro Max, iPhone 12 mini, iPhone 13, iPhone 13 Pro, iPhone 13 Pro Max, iPhone 13 mini, iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max, iPhone 15, iPhone 15 Plus, iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16, iPhone 16 Plus, iPhone 16 Pro, iPhone 16 Pro Max, iPhone 16e, iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 17e, iPhone Air, iPhone SE (2020), iPhone SE (3rd generation) |
-| `24B5084k` | 已拦截：无配置测试版 | iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max, iPhone 12, iPhone 12 Pro, iPhone 12 Pro Max, iPhone 12 mini, iPhone 13, iPhone 13 Pro, iPhone 13 Pro Max, iPhone 13 mini, iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max, iPhone 15, iPhone 15 Plus, iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16, iPhone 16 Plus, iPhone 16 Pro, iPhone 16 Pro Max, iPhone 16e, iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 17e, iPhone 18 Pro, iPhone 18 Pro Max, iPhone 18 Pro Max (US), iPhone Air, iPhone SE (2020), iPhone SE (3rd generation) |
-| `24B5089g` | 已拦截：无配置测试版 | iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max, iPhone 12, iPhone 12 Pro, iPhone 12 Pro Max, iPhone 12 mini, iPhone 13, iPhone 13 Pro, iPhone 13 Pro Max, iPhone 13 mini, iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max, iPhone 15, iPhone 15 Plus, iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16, iPhone 16 Plus, iPhone 16 Pro, iPhone 16 Pro Max, iPhone 16e, iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 17e, iPhone 18 Pro, iPhone 18 Pro Max, iPhone 18 Pro Max (US), iPhone Air, iPhone SE (2020), iPhone SE (3rd generation) |
-| `24B5099f` | 已拦截：无配置测试版 | iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max, iPhone 12, iPhone 12 Pro, iPhone 12 Pro Max, iPhone 12 mini, iPhone 13, iPhone 13 Pro, iPhone 13 Pro Max, iPhone 13 mini, iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max, iPhone 15, iPhone 15 Plus, iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16, iPhone 16 Plus, iPhone 16 Pro, iPhone 16 Pro Max, iPhone 16e, iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 17e, iPhone 18 Pro, iPhone 18 Pro Max, iPhone 18 Pro Max (US), iPhone Air, iPhone SE (2020), iPhone SE (3rd generation) |
+| `24B5084k` | 测试版：仅文件工具 | iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max, iPhone 12, iPhone 12 Pro, iPhone 12 Pro Max, iPhone 12 mini, iPhone 13, iPhone 13 Pro, iPhone 13 Pro Max, iPhone 13 mini, iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max, iPhone 15, iPhone 15 Plus, iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16, iPhone 16 Plus, iPhone 16 Pro, iPhone 16 Pro Max, iPhone 16e, iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 17e, iPhone 18 Pro, iPhone 18 Pro Max, iPhone 18 Pro Max (US), iPhone Air, iPhone SE (2020), iPhone SE (3rd generation) |
+| `24B5089g` | 测试版：仅文件工具 | iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max, iPhone 12, iPhone 12 Pro, iPhone 12 Pro Max, iPhone 12 mini, iPhone 13, iPhone 13 Pro, iPhone 13 Pro Max, iPhone 13 mini, iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max, iPhone 15, iPhone 15 Plus, iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16, iPhone 16 Plus, iPhone 16 Pro, iPhone 16e, iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 17e, iPhone 18 Pro, iPhone 18 Pro Max, iPhone 18 Pro Max (US), iPhone Air, iPhone SE (2020), iPhone SE (3rd generation) |
+| `24B5089g` | 已支持 | iPhone 16 Pro Max |
+| `24B5099f` | 测试版：仅文件工具 | iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max, iPhone 12, iPhone 12 Pro, iPhone 12 Pro Max, iPhone 12 mini, iPhone 13, iPhone 13 Pro, iPhone 13 Pro Max, iPhone 13 mini, iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max, iPhone 15, iPhone 15 Plus, iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16, iPhone 16 Plus, iPhone 16 Pro, iPhone 16 Pro Max, iPhone 16e, iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 17e, iPhone 18 Pro, iPhone 18 Pro Max, iPhone 18 Pro Max (US), iPhone Air, iPhone SE (2020), iPhone SE (3rd generation) |
 | `24B5110a` | 测试版：仅文件工具 | iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max, iPhone 12, iPhone 12 Pro, iPhone 12 Pro Max, iPhone 12 mini, iPhone 13, iPhone 13 Pro, iPhone 13 Pro Max, iPhone 13 mini, iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max, iPhone 15, iPhone 15 Plus, iPhone 15 Pro, iPhone 15 Pro Max, iPhone 16, iPhone 16 Plus, iPhone 16 Pro, iPhone 16 Pro Max, iPhone 16e, iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 17e, iPhone 18 Pro, iPhone 18 Pro Max, iPhone 18 Pro Max (US), iPhone Air, iPhone SE (2020), iPhone SE (3rd generation) |
 
 <!-- support-matrix end -->
